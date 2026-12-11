@@ -565,6 +565,39 @@ body.present .ph.tz-ph.tz-l{height:calc(var(--u)*22)}
 .funk .card{padding:calc(var(--u)*1.2);gap:4px}
 .funk .small{line-height:1.3}
 .crisis{grid-template-columns:repeat(5,1fr);gap:8px}
+/* oʻqish: proyektor uchun kontrast va oʻlcham */
+.grey .small,.white .small{color:#515154}
+.dark .small{color:#a1a1a6}
+body.present .small{font-size:max(15px,calc(var(--u)*1.5))}
+body.present .num{font-size:max(14px,calc(var(--u)*1.3));opacity:.6}
+body.present .izoh:not([open]){display:none}
+.hero .in{grid-template-columns:1.25fr 1fr}
+/* bosqichma-bosqich ochilish */
+[data-step]{transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),filter .5s}
+body.present [data-step]:not(.on){opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px);pointer-events:none}
+/* inqiroz */
+.crisis-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.clock{font-size:max(44px,calc(var(--u)*7.5));font-weight:800;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums;color:#fff}
+.loss{text-align:right;font-weight:700;color:#ff6b5e;font-size:max(15px,calc(var(--u)*1.6))}
+.loss b{display:block;white-space:nowrap;font-size:max(30px,calc(var(--u)*4.6));letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.crisis .card{background:#1c1c1e;border:1px solid #2c2c2e;border-top:0;position:relative}
+.crisis .card .t{font-size:max(13px,calc(var(--u)*1.3));color:#ff6b5e;font-weight:700;font-variant-numeric:tabular-nums}
+.crisis .card .t::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#ff3b30;margin-right:.45em;vertical-align:.08em;box-shadow:0 0 12px #ff3b30}
+#s-inqiroz.boom{animation:quake .55s cubic-bezier(.36,.07,.19,.97) both}
+#s-inqiroz.boom::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(255,59,48,.28));animation:redglow 1.4s ease-out both}
+#s-inqiroz.boom h2{color:#ff6b5e;transition:color .3s}
+@keyframes quake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+@keyframes redglow{from{opacity:0}30%{opacity:1}to{opacity:.6}}
+/* shartnoma: XATO muhri */
+.deal .cl{position:relative}
+.stamp{position:absolute;right:-6px;top:-8px;font-style:normal;font-weight:900;letter-spacing:.12em;color:#ff3b30;border:3px solid #ff3b30;border-radius:6px;padding:1px 8px;font-size:max(13px,calc(var(--u)*1.35));transform:rotate(-10deg);animation:stamp .35s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;background:rgba(255,255,255,.85)}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(2.4)}}
+.score.win{animation:pulse .6s ease 2;color:#30d158}
+/* yakun: toʻliq ekran stadion */
+.slide.bleed{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 45%,rgba(0,0,0,.15) 100%),url(img/tz/stadion.jpg) center/cover no-repeat}
+.bleed .quote{max-width:16ch}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){[data-step]{filter:none!important}}
 .crisis .card{border-top:3px solid #ff6b5e}
 @media (max-width:900px){.crisis{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.funk{grid-template-columns:repeat(2,1fr)}}
@@ -733,17 +766,19 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 
 <section class="slide dark" id="s-inqiroz">
   <div class="in">
-    <span class="eyebrow" style="color:#ff6b5e">Kulminatsiya · dushanba, 09:00 · 25 xodim</span>
-    <h2>Doʻkon oʻsdi. Va hammasi buzildi.</h2>
-    <div class="grid crisis">
-      <div class="card"><div class="k c">1</div><h3>Buyurtma yoʻqoldi</h3><p class="small">Toʻyga 3 qavatli tort. Telefonni kim olgani nomaʼlum, yozilmagan</p></div>
-      <div class="card"><div class="k c">2</div><h3>Ikki kuryer bitta manzilda</h3><p class="small">Uchinchi buyurtma umuman ketmadi. «Men oʻyladimki, u olib ketadi»</p></div>
-      <div class="card"><div class="k c">3</div><h3>Jiyan kech keladi</h3><p class="small">3 oydan beri. Hech kim gapira olmaydi: «Xafa boʻladi»</p></div>
-      <div class="card"><div class="k c">4</div><h3>«Vaʼda qilgandingiz»</h3><p class="small">Qandolatchi koʻproq maosh talab qilyapti. Qogʻozda hech narsa yoʻq</p></div>
-      <div class="card"><div class="k c">5</div><h3>Kuryer yana ketdi</h3><p class="small">Bu oy uchinchisi. Har biri bir haftada</p></div>
+    <div class="crisis-top">
+      <div><span class="eyebrow" style="color:#ff6b5e">Malikaning doʻkoni · dushanba · 25 xodim</span><h2>Doʻkon oʻsdi. Va hammasi buzildi.</h2></div>
+      <div style="display:flex;gap:calc(var(--u)*4);align-items:flex-end"><div class="loss">Yoʻqotildi<b><span id="cr-loss">0</span> soʻm</b></div><div class="clock" id="cr-clock">09:00</div></div>
     </div>
-    <div class="datab"><b>Siz Malika boʻlsangiz, ertaga birinchi nima qilasiz?</b> Har jamoa bitta javob aytadi. Javoblarni doskaga yozamiz — dars oxirida qaytamiz.</div>
-    <details class="izoh"><summary>Batafsil izoh</summary><p>Bu darsning eng keskin nuqtasi. Javob bermang va «toʻgʻri» variantni aytmang. Doskaga oʻquvchilar javobini yozing va saqlang. Keyingi toʻrtta «Yechim» boʻlimi shu beshta muammoga javob: 1 — tuzilma, 2 — rol va yoʻriqnoma, 3 — jamoa qoidalari va shartnoma, 4 — shartnoma, 5 — ishga olish tizimi. «Chiqish» slaydida oʻquvchilar shu muammolarni oʻzlari yechadi.</p></details>
+    <div class="grid crisis">
+      <div class="card" data-step data-time="09:07" data-loss="1800000"><span class="t">09:07</span><h3>Buyurtma yoʻqoldi</h3><p class="small">Toʻyga 3 qavatli tort. Telefonni kim olgani nomaʼlum, yozilmagan</p></div>
+      <div class="card" data-step data-time="09:18" data-loss="450000"><span class="t">09:18</span><h3>Ikki kuryer bitta manzilda</h3><p class="small">Uchinchi buyurtma umuman ketmadi. «Men oʻyladimki, u olib ketadi»</p></div>
+      <div class="card" data-step data-time="09:26"><span class="t">09:26</span><h3>Jiyan yana kech keldi</h3><p class="small">3 oydan beri. Hech kim gapira olmaydi: «Xafa boʻladi»</p></div>
+      <div class="card" data-step data-time="09:34"><span class="t">09:34</span><h3>«Vaʼda qilgandingiz»</h3><p class="small">Qandolatchi koʻproq maosh talab qilyapti. Qogʻozda hech narsa yoʻq</p></div>
+      <div class="card" data-step data-time="09:47" data-loss="600000" data-boom><span class="t">09:47</span><h3>Kuryer yana ketdi</h3><p class="small">Bu oy uchinchisi. Yangisini topish va oʻrgatish — yana pul</p></div>
+    </div>
+    <div class="datab" data-step><b>Siz Malika boʻlsangiz, ertaga birinchi nima qilasiz?</b> Har jamoa bitta javob aytadi. Javoblarni doskaga yozamiz — dars oxirida qaytamiz.</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Har bosishda bitta xabar keladi: soat yuradi, yoʻqotish oʻsadi, oxirgisida ekran silkinadi. Summalar oʻylab topilgan misol. Bu darsning eng keskin nuqtasi. Javob bermang va «toʻgʻri» variantni aytmang. Doskaga oʻquvchilar javobini yozing va saqlang. Keyingi toʻrtta «Yechim» boʻlimi shu beshta muammoga javob: 1 — tuzilma, 2 — rol va yoʻriqnoma, 3 — jamoa qoidalari va shartnoma, 4 — shartnoma, 5 — ishga olish tizimi. «Chiqish» slaydida oʻquvchilar shu muammolarni oʻzlari yechadi.</p></details>
   </div>
 </section>
 
@@ -1202,11 +1237,11 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<section class="slide dark">
+<section class="slide dark bleed">
   <div class="in">
     <span class="eyebrow">Yakun · bir rahbarning fikri</span>
-    <div class="top2" style="grid-template-columns:1.3fr 1fr"><p class="quote xl">Oilada oʻrningni tugʻilib olasan. Jamoada esa uni har kuni ishlab olasan.</p><div class="ph tz-ph " data-src="img/tz/stadion.jpg" data-cap="Stadion"></div></div>
-    <div class="datab"><b>Rozimisiz?</b> Bir jumlada javob bering. Bu darsning oxirgi soʻzi — sizniki.</div>
+    <p class="quote xl">Oilada oʻrningni tugʻilib olasan. Jamoada esa uni har kuni ishlab olasan.</p>
+    <div class="datab" data-step style="max-width:60ch"><b>Rozimisiz?</b> Bir jumlada javob bering. Bu darsning oxirgi soʻzi — sizniki.</div>
   </div>
 </section>
 </main>
@@ -1481,16 +1516,34 @@ function deal() {
   $$('#deal .cl').forEach(x => x.remove());
   $('#deal').insertAdjacentHTML('beforeend', DEAL.map(([t, bad], i) => `<button type="button" class="cl" data-i="${i}"><span class="tx">${esc(t)}</span></button>`).join(''));
   $('#deal-n').textContent = 0;
+  $('#deal-n').closest('.score').classList.remove('win');
 }
 $('#deal').onclick = e => {
   const b = e.target.closest('button.cl'); if (!b || b.querySelector('small')) return;
   const bad = DEAL[+b.dataset.i][1];
   b.classList.add(bad ? 'x' : 'v');
-  b.insertAdjacentHTML('beforeend', `<small>${bad ? esc(bad) : 'Bu qator toʻgʻri'}</small>`);
-  $('#deal-n').textContent = $$('#deal .cl.x').length;
+  b.insertAdjacentHTML('beforeend', `<small>${bad ? esc(bad) : 'Bu qator toʻgʻri'}</small>${bad ? '<em class="stamp">XATO</em>' : ''}`);
+  const n = $$('#deal .cl.x').length; $('#deal-n').textContent = n;
+  if (n === DEAL.filter(r => r[1]).length) { $('#deal-n').closest('.score').classList.add('win'); confetti() }
 };
 $('#deal-reset').onclick = deal;
 deal();
+
+/* ---------- konfetti: gʻalaba lahzasi ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.id = 'confetti'; document.body.append(c);
+  const x = c.getContext('2d'), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; x.scale(d, d);
+  const col = ['#0a2fb8', '#2ac3ff', '#ffffff', '#30d158', '#ffd60a'];
+  const ps = Array.from({ length: 160 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .55, vx: (Math.random() - .5) * 18, vy: -Math.random() * 18 - 6, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: col[Math.random() * col.length | 0] }));
+  const t0 = performance.now();
+  const f = t => {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    ps.forEach(p => { p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore() });
+    t - t0 < 2600 ? requestAnimationFrame(f) : c.remove();
+  };
+  requestAnimationFrame(f);
+}
 
 /* ---------- ishga olish tartibi ---------- */
 let next = 0;
@@ -1505,6 +1558,7 @@ $('#order').onclick = e => {
   if (+b.dataset.i === next) {
     b.classList.add('ok'); $('i', b).textContent = ++next;
     $('#order-msg').textContent = next === STEPS.length ? '✓ Barchasi toʻgʻri!' : next + ' / ' + STEPS.length;
+    if (next === STEPS.length) confetti();
   } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad') }
 };
 $('#order-reset').onclick = order;
@@ -1527,8 +1581,30 @@ $$('[data-href]').forEach(el => el.textContent = links[el.dataset.href].replace(
 const slides = $$('.deck .slide');
 slides.forEach((s, i) => { const n = document.createElement('span'); n.className = 'num'; n.textContent = String(i + 1).padStart(2, '0') + ' / ' + slides.length; s.append(n) });
 let cur = 0;
+function step() {
+  const el = $('[data-step]:not(.on)', slides[cur]); if (!el) return false;
+  el.classList.add('on');
+  if (el.dataset.time) $('#cr-clock').textContent = el.dataset.time;
+  if (el.dataset.loss) countTo($('#cr-loss'), crLoss += +el.dataset.loss);
+  if (el.hasAttribute('data-boom')) { const s = slides[cur]; s.classList.remove('boom'); void s.offsetWidth; s.classList.add('boom') }
+  return true;
+}
+let crLoss = 0;
+const nf = n => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+function countTo(el, to) {
+  const from = +el.dataset.v || 0, t0 = performance.now(); el.dataset.v = to;
+  const tick = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = nf(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick) };
+  requestAnimationFrame(tick);
+}
+function resetSteps(s) {
+  $$('[data-step]', s).forEach(x => x.classList.remove('on'));
+  s.classList.remove('boom');
+  if (s.id === 's-inqiroz') { crLoss = 0; $('#cr-clock').textContent = '09:00'; const l = $('#cr-loss'); l.textContent = '0'; l.dataset.v = 0 }
+}
 function show(i) {
+  const prev = cur;
   cur = Math.max(0, Math.min(slides.length - 1, i));
+  if (cur !== prev || !slides[cur].classList.contains('cur')) resetSteps(slides[cur]);
   slides.forEach((s, j) => { s.classList.toggle('cur', j === cur); s.classList.toggle('active', j === cur) });
   $$('video').forEach(v => { if (!slides[cur].contains(v)) v.pause() });
   $('#prog').style.width = ((cur + 1) / slides.length * 100) + '%';
@@ -1557,7 +1633,7 @@ document.addEventListener('keydown', e => {
   if (!p) { if (e.key === 'p' || e.key === 'P') present(true); return }
   const vid = $('video', slides[cur]);
   if (vid && (e.key === ' ' || e.key === 'k')) { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); return }
-  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1) }
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); step() || show(cur + 1) }
   else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1) }
   else if (e.key === 'Home') show(0);
   else if (e.key === 'End') show(slides.length - 1);
@@ -1566,7 +1642,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => {
   if (!document.body.classList.contains('present') || e.target.closest('button,a,input,select,label,details,.qr,.pitch,.deal,video')) return;
-  show(cur + (e.clientX > innerWidth / 3 ? 1 : -1));
+  if (e.clientX > innerWidth / 3) step() || show(cur + 1); else show(cur - 1);
 });
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (document.body.classList.contains('present')) return;
@@ -1595,7 +1671,9 @@ async function pullPoll2() {
     const c = await pollCounts(), t1 = Math.max(1, sum(c[1])), t2 = Math.max(1, sum(c[2]));
     const pct = (n, t) => Math.round(n / t * 100);
     $('#b-sorov2').innerHTML = OPTS.map((o, i) => `<div class="r"><span>${o}</span><div class="two"><span><i class="a" style="width:${pct(c[1][i], t1)}%"></i>${pct(c[1][i], t1)}%</span><span><i class="b" style="width:${pct(c[2][i], t2)}%"></i>${pct(c[2][i], t2)}%</span></div></div>`).join('');
-    $('#sorov2-info').textContent = `Boshida ${sum(c[1])} kishi, hozir ${sum(c[2])} kishi`;
+    const fj = i => Math.round(c[i][1] / Math.max(1, sum(c[i])) * 100);
+    $('#sorov2-info').innerHTML = sum(c[2]) < 3 ? `Javoblar kutilmoqda: ${sum(c[2])} / 3` : `⚽ Futbol jamoasi: <b style="font-size:1.6em;color:#fff">${fj(1)}% → ${fj(2)}%</b><br>Boshida ${sum(c[1])} kishi, hozir ${sum(c[2])} kishi`;
+    $('#b-sorov2').style.visibility = sum(c[2]) < 3 ? 'hidden' : '';
   } catch { $('#sorov2-info').textContent = 'Jonli natija uchun internet kerak.' }
 }
 const dedupe = rows => { const seen = new Set(); return rows.filter(r => { const k = r.team.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }) };
