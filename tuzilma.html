@@ -491,6 +491,8 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .pitch .pl:hover{transform:translate(-50%,-50%) scale(1.08)}
 .pitch .pl.sel{background:var(--cyan);color:#001b33}
 .pitch .pl.cap{background:#ffd60a;color:#1d1d1f}
+.pitch .pl.empty{background:rgba(0,0,0,.25);border-style:dashed;color:#fff}
+.pitch .pl.empty.sel{background:#ff453a}
 .pitch.mini .pl{font-size:0;padding:0;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);min-width:14px;min-height:14px;pointer-events:none}
 .pitch.mini .pl.cap{background:#ffd60a}
 .side{display:flex;flex-wrap:wrap;gap:6px}
@@ -555,7 +557,7 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .jobcard ol li{margin:2px 0}
 .rows.nar .row{grid-template-columns:2em 1fr;gap:calc(var(--u)*1.2)}
 body.present .deal{padding:calc(var(--u)*2) calc(var(--u)*2.4)}
-body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
+body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,calc(var(--u)*52))}
 </style>
 </head>
 <body>
@@ -793,6 +795,18 @@ body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
     <div class="treebox tree" id="dorg-sub"></div>
     <p class="small" id="dorg-note"></p>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Bu maktabning 1-dekabrdagi haqiqiy tuzilmasi, ismlarsiz. Uchta narsaga eʼtibor bering. Birinchisi: CEO maktabni bevosita boshqarmaydi, direktor orqali boshqaradi. Bu Malikaning 25 kishilik bosqichi bilan bir xil. Ikkinchisi: marketing boʻlimida rahbar oʻrni hozir boʻsh. Lavozim bor, odam yoʻq — bu ishga olishning birinchi bosqichi: ehtiyoj. Uchinchisi: maʼnaviyat boʻlimida oʻrinbosarga 11 kishi toʻgʻridan-toʻgʻri boʻysunadi. Oʻquvchilardan soʻrang: 5–8 qoidasiga koʻra bu yerda nima qilish mumkin edi?</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-datamaydon">
+  <div class="in">
+    <span class="eyebrow">DATA maktabi maydonda · oʻyinchini bosing</span>
+    <h2>Shu tuzilma futbol jamoasi boʻlsa</h2>
+    <div class="split" style="grid-template-columns:1.4fr 1fr">
+      <div style="display:flex;flex-direction:column;gap:10px"><div class="pitch" id="dpitch"><div class="box l"></div><div class="box r"></div></div><div class="side" id="dside"></div></div>
+      <div class="pinfo" id="dinfo"><p class="small">Maydondagi yoki chetdagi oʻyinchini tanlang. Punktir chiziqli oʻyinchi — boʻsh oʻrin.</p></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Oʻtgan slayddagi tuzilmani maydonga qoʻydik. Klub egasi va murabbiy maydonga tushmaydi: CEO va direktor tizimni boshqaradi. Darvozabon — moliya, chunki pul xatosi oxirgi himoyada toʻxtatiladi. Himoya — maktab har kuni xavfsiz va toza ishlashi uchun javob beradiganlar. Yarim himoya — oʻqituvchilar: maktabning asosiy oʻyini shu yerda. Hujum — yangi oʻquvchini olib keladiganlar. Hujumdagi punktirli oʻyinchiga eʼtibor bering: marketing rahbari oʻrni boʻsh. Jamoa 10 kishi bilan oʻynayapti. Sinfdan soʻrang: bu oʻrinni kim bilan, qanday bosqichlardan oʻtkazib toʻldirasiz?</p></details>
   </div>
 </section>
 
@@ -1198,7 +1212,7 @@ const ROLES = {
   shf: ['Shifokor', 'Psixolog, xodimlar farovonligi', 'Charchagan oʻyinchi gol urmaydi. Xodim salomatligi ham natijaning bir qismi.'],
   tah: ['Tahlilchi', 'Analitik', 'Raqamlar: kim qancha yugurdi, qancha sotildi, voronkaning qayerida teshik bor.']
 };
-const FIELD = [['darv', 9, 50], ['him', 22, 14], ['him', 22, 38], ['him', 22, 62], ['him', 22, 86], ['yh', 45, 22], ['sar', 45, 50], ['yh', 45, 78], ['huj', 70, 18], ['huj', 74, 50], ['huj', 70, 82]];
+const FIELD = [['darv', 10.5, 50], ['him', 22, 14], ['him', 22, 38], ['him', 22, 62], ['him', 22, 86], ['yh', 45, 22], ['sar', 45, 50], ['yh', 45, 78], ['huj', 70, 18], ['huj', 74, 50], ['huj', 70, 82]];
 const SIDE = ['ega', 'mur', 'sd', 'sk', 'shf', 'tah'];
 
 /* Malika doʻkoni: [lavozim, soni, ota indeksi] */
@@ -1297,6 +1311,36 @@ function dorg(k) {
 }
 $('#dorg-btn').onclick = e => { const b = e.target.closest('button'); if (b) dorg(b.dataset.k) };
 dorg('Operativ boʻlimlar');
+
+/* ---------- DATA maktabi maydonda: [nom, pozitsiya, x, y, izoh, sinf] ---------- */
+const DPLAY = [
+  ['Moliya', 'Darvozabon', 9, 50, 'Pul qayerga ketayotganini kuzatadi. Xato toʻlov yoki qarz gol boʻlishidan oldin shu yerda toʻxtatiladi. 2 kishi.'],
+  ['Xoʻjalik', 'Himoyachi', 22, 14, 'Bino, avtobuslar, qoʻriqlash, yotoqxona. Ota-ona ularni koʻrmaydi, lekin ular boʻlmasa maktab ochilmaydi.'],
+  ['Oshxona', 'Himoyachi', 22, 38, 'Shef povar va 12 kishi. Har kuni bir xil sifat: bitta kun yomon ovqat — oʻnlab shikoyat.'],
+  ['Tyutorlar', 'Himoyachi', 22, 62, '6 ta tyutor, har biri 2 sinfga. Oʻquvchining kayfiyati va intizomi — maydon orqasidagi himoya.'],
+  ['Ofis va IT', 'Himoyachi', 22, 86, 'Ofis menejeri, tizim admini, sanitarlar. Kompyuter va internet ishlamasa, dars ham, toʻlov ham toʻxtaydi.'],
+  ['Oʻquv fanlari', 'Yarim himoyachi', 45, 22, 'Asosiy fanlar oʻqituvchilari. Maktabning asosiy oʻyini — dars — shu yerda boʻladi.'],
+  ['Akademik oʻrinbosar', 'Sardor', 45, 50, 'Oʻqituvchilar orasidagi lider. Rejani hammaga tushuntiradi va maydonda oʻyinni boshqaradi.', 'cap'],
+  ['Ixtisoslashgan', 'Yarim himoyachi', 45, 78, 'Ingliz tili, matematika, IT, toʻgaraklar. Maktabni boshqalardan ajratib turadigan «texnik» oʻyinchilar.'],
+  ['Marketing rahbari', 'Hujumchi · oʻrin boʻsh', 70, 18, 'Bu oʻrin hozir boʻsh. SMM, mobilograf va community menejer bor, lekin ularni boshqaradigan rahbar yoʻq. Jamoa 10 kishi bilan oʻynayapti.', 'empty'],
+  ['Qabul', 'Markaziy hujumchi', 74, 50, 'Gol — bu yangi oʻquvchi. Qabul boʻlimi rahbari ota-ona bilan uchrashib, shartnomagacha olib boradi.'],
+  ['Sotuv menejerlari', 'Hujumchi', 70, 82, '4 kishi. Qoʻngʻiroq qiladi, yozadi, uchrashuvga chaqiradi — toʻpni darvozaga yaqinlashtiradi.']
+];
+const DSIDE = [
+  ['CEO', 'Klub egasi', 'Yoʻnalish, pul va katta qarorlar. Maydonga tushmaydi — direktor orqali boshqaradi.'],
+  ['Direktor', 'Bosh murabbiy', 'Taktika va tarkib: kim qayerda oʻynaydi, kim zaxirada. Natija uchun javob beradi.'],
+  ['HR', 'Sport direktori va skaut', 'Bitta mutaxassis: kim kerakligini aniqlaydi, eʼlon beradi, shartnoma tuzadi.'],
+  ['Psixolog, hamshira, logoped', 'Jamoa shifokori', 'Oʻquvchilar sogʻligʻi va ruhiy holati. Charchagan va kasal oʻyinchi oʻynay olmaydi.'],
+  ['Dietolog', 'Ovqatlanish murabbiyi', 'Oshxona menyusini nazorat qiladi. Futbolchilarda ham alohida dietolog boʻladi.']
+];
+$('#dpitch').insertAdjacentHTML('beforeend', DPLAY.map(([n, , x, y, , c], i) => `<button type="button" class="pl ${c || ''}" data-i="${i}" style="left:${x}%;top:${y}%">${n}</button>`).join(''));
+$('#dside').innerHTML = DSIDE.map(([n], i) => `<button type="button" data-s="${i}">${n}</button>`).join('');
+$('#s-datamaydon').addEventListener('click', e => {
+  const b = e.target.closest('[data-i],[data-s]'); if (!b) return;
+  const [n, pos, t] = b.dataset.i ? (a => [a[0], a[1], a[4]])(DPLAY[+b.dataset.i]) : DSIDE[+b.dataset.s];
+  $$('#dpitch .pl, #dside button').forEach(x => x.classList.toggle('sel', x === b));
+  $('#dinfo').innerHTML = `<span class="lbl">${esc(pos)}</span><div class="k">${esc(n)}</div><p class="t">${esc(t)}</p>`;
+});
 
 /* ---------- ochiladigan kartalar ---------- */
 function reveal(el, list, names) {
