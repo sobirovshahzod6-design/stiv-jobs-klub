@@ -500,7 +500,7 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .pinfo .k{font-size:max(24px,calc(var(--u)*3.4));font-weight:800;color:var(--cyan);letter-spacing:-.02em;line-height:1.05}
 /* tashkiliy daraxt */
 .treebox{overflow-x:auto;padding:4px 0}
-.tree ul{position:relative;display:flex;justify-content:center;margin:0;padding:calc(var(--u)*1.6) 0 0}
+.tree ul{position:relative;display:flex;justify-content:safe center;margin:0;padding:calc(var(--u)*1.6) 0 0}
 .tree>ul{padding-top:0}
 .tree li{list-style:none;position:relative;padding:calc(var(--u)*1.6) 3px 0;text-align:center}
 .tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:calc(var(--u)*1.6);border-top:2px solid #6e6e73}
@@ -781,6 +781,18 @@ body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
     </div>
     <p class="small">Manba: Durbin, 2026-yil 12-dekabr holatiga faol xodimlar.</p>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Oʻquvchilardan soʻrang: «Siz maktabda qaysi boʻlimlarni koʻrasiz va qaysilarini koʻrmaysiz?» Odatda ular oʻqituvchini koʻradi, lekin oshxona, xoʻjalik, qabul va moliya boʻlimlari ham bor. Maktab ishlashi uchun ular ham kerak. Futbolda ham maydonda 11 kishi oʻynaydi, lekin klubda yuzlab odam ishlaydi.</p></details>
+  </div>
+</section>
+
+<section class="slide grey" id="s-dataorg">
+  <div class="in">
+    <span class="eyebrow">Haqiqiy misol · DATA maktabi tuzilmasi · 2026-yil 1-dekabr</span>
+    <h2>Bloklarni bosib, ichini oching</h2>
+    <div class="treebox tree" id="dorg-top"></div>
+    <div class="grow" id="dorg-btn"></div>
+    <div class="treebox tree" id="dorg-sub"></div>
+    <p class="small" id="dorg-note"></p>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Bu maktabning 1-dekabrdagi haqiqiy tuzilmasi, ismlarsiz. Uchta narsaga eʼtibor bering. Birinchisi: CEO maktabni bevosita boshqarmaydi, direktor orqali boshqaradi. Bu Malikaning 25 kishilik bosqichi bilan bir xil. Ikkinchisi: marketing boʻlimida rahbar oʻrni hozir boʻsh. Lavozim bor, odam yoʻq — bu ishga olishning birinchi bosqichi: ehtiyoj. Uchinchisi: maʼnaviyat boʻlimida oʻrinbosarga 11 kishi toʻgʻridan-toʻgʻri boʻysunadi. Oʻquvchilardan soʻrang: 5–8 qoidasiga koʻra bu yerda nima qilish mumkin edi?</p></details>
   </div>
 </section>
 
@@ -1090,7 +1102,7 @@ body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
   DATA xalqaro maktabi · Biznes klub · 7–10-sinflar · har shanba<br>
   <a href="index.html">Stiv Jobs</a> · <a href="startup.html">Startup</a> · <a href="ai.html">AI</a> · <a href="tadbirkor.html">Tadbirkor</a> · <a href="shaxsiyat.html">Shaxsiyat</a> · <a href="cjm.html">CJM</a> · <a href="tuzilma.html">Tuzilma</a><br>
   <a href="#sorov1">Soʻrovnoma</a> · <a href="#tuzilma">Jamoa tuzilmasi</a> · <a href="#yoriqnoma">Yoʻriqnoma</a> · <a href="#uy">Uyga vazifa</a><br>
-  <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr. Malika tort doʻkoni — oʻylab topilgan misol. Video parcha: «Okeanning 11 doʻsti» filmi, oʻzbekcha dublyaj, faqat taʼlim maqsadida.</span>
+  <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr; tuzilma — ichki xarita, 2026-yil 1-dekabr. Malika tort doʻkoni — oʻylab topilgan misol. Video parcha: «Okeanning 11 doʻsti» filmi, oʻzbekcha dublyaj, faqat taʼlim maqsadida.</span>
 </footer>
 
 <div class="hud"><i id="prog"></i></div>
@@ -1265,6 +1277,26 @@ grow('1');
 
 /* ---------- DATA boʻlimlari ---------- */
 $('#b-data').innerHTML = DEPTS.map(([n, c]) => `<div class="r"><span>${n}</span><i style="width:${c / 15 * 100}%"></i><b>${c}</b></div>`).join('');
+
+/* ---------- DATA maktabi tuzilmasi (xmind, 2026-12-01; ismlarsiz) ---------- */
+const DORG_TOP = [['CEO, asoschi', 1, -1], ['Maktab direktori', 1, 0], ['Operativ boʻlimlar', 1, 1], ['Maʼnaviyat va yoshlar', 1, 1], ['Akademik boshqarma', 1, 1], ['Oshxona', 1, 1], ['Xoʻjalik ishlari', 1, 1]];
+const DORG = {
+  'Operativ boʻlimlar': [[['Maktab direktori', 1, -1], ['Moliya boʻlimi rahbari', 1, 0], ['Moliya mutaxassisi', 1, 1], ['Qabul boʻlimi rahbari', 1, 0], ['Sotuv menejeri', 4, 3], ['Marketing rahbari', 1, 0, 'oʻrin boʻsh'], ['Mobilograf', 1, 5], ['SMM menejer', 1, 5], ['Community menejer', 1, 5], ['HR mutaxassisi', 1, 0]], 'Pul, mijoz, reklama va xodimlar. Maktabning «oʻyinni tashkil qiluvchi» qismi.'],
+  'Maʼnaviyat va yoshlar': [[['Direktor oʻrinbosari', 1, -1], ['Tyutor', 6, 0, 'har biri 2 sinfga'], ['Psixolog', 1, 0], ['Logoped', 1, 0], ['Hamshira', 1, 0], ['Dietolog', 1, 0, 'oshxona nazorati'], ['Kutubxonachi', 1, 0]], 'Oʻquvchining sogʻligʻi, kayfiyati va tarbiyasi.'],
+  'Akademik boshqarma': [[['Birinchi oʻrinbosar', 1, -1, 'oʻquv ishlari'], ['Oʻquv fanlari', 1, 0], ['Aniq fanlar', 1, 1], ['Gumanitar', 1, 1], ['Tillar', 1, 1], ['Boshlangʻich', 1, 1, '8 sinf'], ['Inklyuziv', 1, 1], ['Ixtisoslashgan', 1, 0], ['Ingliz tili', 1, 7], ['Matematika', 1, 7], ['IT', 1, 7], ['Toʻgaraklar', 1, 7]], 'Eng katta blok: barcha oʻqituvchilar shu yerda. Bu klubning «maydondagi asosiy tarkibi».'],
+  'Oshxona': [[['Shef povar', 1, -1], ['Qandolatchi', 1, 0], ['Yordamchi povar', 3, 0], ['Idish yuvuvchi', 4, 0], ['Ofitsiant', 4, 0]], 'Har kuni yuzlab oʻquvchini ovqatlantiradi. Bitta odam kelmasa, tushlik kechikadi.'],
+  'Xoʻjalik ishlari': [[['Direktor oʻrinbosari', 1, -1, 'xoʻjalik'], ['Avtobus haydovchisi', 4, 0], ['Ofis menejeri', 1, 0], ['Texnik, tizim admini', 1, 2], ['Sanitar', 4, 2], ['Qoʻriqchi', 1, 0], ['Yotoqxona xodimi', 4, 0]], 'Bino, transport, tozalik va xavfsizlik. Koʻrinmaydi, lekin ularsiz maktab bir kun ham ishlamaydi.']
+};
+$('#dorg-top').innerHTML = tree(fromArr(DORG_TOP));
+$('#dorg-btn').innerHTML = Object.keys(DORG).map(k => `<button type="button" data-k="${k}">${k}</button>`).join('');
+function dorg(k) {
+  const [rows, note] = DORG[k], r = fromArr(rows);
+  $$('#dorg-btn button').forEach(b => b.classList.toggle('sel', b.dataset.k === k));
+  $('#dorg-sub').innerHTML = tree(r);
+  $('#dorg-note').textContent = note;
+}
+$('#dorg-btn').onclick = e => { const b = e.target.closest('button'); if (b) dorg(b.dataset.k) };
+dorg('Operativ boʻlimlar');
 
 /* ---------- ochiladigan kartalar ---------- */
 function reveal(el, list, names) {
