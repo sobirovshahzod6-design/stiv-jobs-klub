@@ -553,6 +553,7 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .rowf .del{grid-column:1/-1;justify-self:end;border:0;background:none;color:#c00;font-weight:700;padding:0}
 .jobcard ol{margin:0;padding-left:1.2em}
 .jobcard ol li{margin:2px 0}
+.rows.nar .row{grid-template-columns:2em 1fr;gap:calc(var(--u)*1.2)}
 body.present .deal{padding:calc(var(--u)*2) calc(var(--u)*2.4)}
 body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
 </style>
@@ -724,6 +725,23 @@ body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
       <div class="pinfo" id="pinfo"><p class="small">Maydondagi yoki chetdagi rolni tanlang</p></div>
     </div>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Avval oʻquvchilardan soʻrang: «Hujumchi biznesda kim?» Keyin bosib tekshiring. Eʼtibor bering: klub egasi va murabbiy maydonga tushmaydi. Asoschi ham hamma ishni oʻzi qilsa, jamoa oʻynashni oʻrganmaydi. Sardor — lavozim emas, rol. Bu haqida keyinroq gaplashamiz.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-kino">
+  <div class="in">
+    <span class="eyebrow">Kino · «Okeanning 11 doʻsti» · 1 daqiqa</span>
+    <h2>Har kim oʻz joyida</h2>
+    <div class="split" style="grid-template-columns:1.6fr 1fr">
+      <video src="img/tz/okean.mp4" poster="img/tz/okean.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:calc(var(--u)*1.4);background:#000"></video>
+      <div class="rows nar">
+        <div class="row"><b>1</b><p class="t">Rejani kim tuzdi va kim tushuntirdi?</p></div>
+        <div class="row"><b>2</b><p class="t">Har kimning vazifasi nima edi?</p></div>
+        <div class="row"><b>3</b><p class="t">Ular ishni qanday kelishib oldi?</p></div>
+        <div class="row on"><b>4</b><p class="t">Bitta odam oʻz joyida boʻlmasa nima boʻladi?</p></div>
+      </div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Videodan oldin savollarni oʻqing, keyin koʻrsating. Asosiy fikr: jamoada hamma bir xil ishni qilmaydi. Har kimning aniq joyi va vazifasi bor, reja esa hammaga birdek tushuntiriladi. Bitta odam joyida boʻlmasa, butun reja buziladi. Biznesda bu tashkiliy tuzilma va lavozim yoʻriqnomasi deyiladi. Filmdagi ishning oʻzi — oʻgʻirlik, uni misol qilmaymiz. Biz faqat jamoa qanday tashkil qilinganiga qaraymiz.</p></details>
   </div>
 </section>
 
@@ -1072,7 +1090,7 @@ body.present #s-maydon .pitch{width:min(100%,calc(var(--u)*52))}
   DATA xalqaro maktabi · Biznes klub · 7–10-sinflar · har shanba<br>
   <a href="index.html">Stiv Jobs</a> · <a href="startup.html">Startup</a> · <a href="ai.html">AI</a> · <a href="tadbirkor.html">Tadbirkor</a> · <a href="shaxsiyat.html">Shaxsiyat</a> · <a href="cjm.html">CJM</a> · <a href="tuzilma.html">Tuzilma</a><br>
   <a href="#sorov1">Soʻrovnoma</a> · <a href="#tuzilma">Jamoa tuzilmasi</a> · <a href="#yoriqnoma">Yoʻriqnoma</a> · <a href="#uy">Uyga vazifa</a><br>
-  <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr. Malika tort doʻkoni — oʻylab topilgan misol.</span>
+  <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr. Malika tort doʻkoni — oʻylab topilgan misol. Video parcha: «Okeanning 11 doʻsti» filmi, oʻzbekcha dublyaj, faqat taʼlim maqsadida.</span>
 </footer>
 
 <div class="hud"><i id="prog"></i></div>
@@ -1304,6 +1322,7 @@ let cur = 0;
 function show(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, j) => { s.classList.toggle('cur', j === cur); s.classList.toggle('active', j === cur) });
+  $$('video').forEach(v => v.pause());
   $('#prog').style.width = ((cur + 1) / slides.length * 100) + '%';
   onSlide(slides[cur]);
 }
@@ -1336,7 +1355,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'i' || e.key === 'I') { const d = $('.izoh', slides[cur]); if (d) d.open = !d.open }
 });
 document.addEventListener('click', e => {
-  if (!document.body.classList.contains('present') || e.target.closest('button,a,input,select,label,details,.qr,.pitch,.deal')) return;
+  if (!document.body.classList.contains('present') || e.target.closest('button,a,input,select,label,details,.qr,.pitch,.deal,video')) return;
   show(cur + (e.clientX > innerWidth / 3 ? 1 : -1));
 });
 const io = new IntersectionObserver(es => es.forEach(e => {
