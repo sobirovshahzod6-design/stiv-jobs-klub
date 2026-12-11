@@ -777,7 +777,10 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
     <span class="eyebrow">Kino · «Okeanning 11 doʻsti» · 1 daqiqa</span>
     <h2>Har kim oʻz joyida</h2>
     <div class="split" style="grid-template-columns:1.6fr 1fr">
-      <video src="img/tz/okean.mp4" poster="img/tz/okean.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:calc(var(--u)*1.4);background:#000"></video>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <video src="img/tz/okean.mp4" poster="img/tz/okean.jpg" controls playsinline preload="auto" style="width:100%;border-radius:calc(var(--u)*1.4);background:#000"></video>
+        <a class="small" href="img/tz/okean.mp4" target="_blank" rel="noopener" style="color:var(--mute)">Video qotsa — alohida oynada ochish ↗</a>
+      </div>
       <div class="rows nar">
         <div class="row"><b>1</b><p class="t">Rejani kim tuzdi va kim tushuntirdi?</p></div>
         <div class="row"><b>2</b><p class="t">Har kimning vazifasi nima edi?</p></div>
@@ -1527,7 +1530,7 @@ let cur = 0;
 function show(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, j) => { s.classList.toggle('cur', j === cur); s.classList.toggle('active', j === cur) });
-  $$('video').forEach(v => v.pause());
+  $$('video').forEach(v => { if (!slides[cur].contains(v)) v.pause() });
   $('#prog').style.width = ((cur + 1) / slides.length * 100) + '%';
   onSlide(slides[cur]);
 }
@@ -1552,6 +1555,8 @@ document.addEventListener('keydown', e => {
   if (document.body.classList.contains('v') || e.target.closest('input,textarea,select')) return;
   const p = document.body.classList.contains('present');
   if (!p) { if (e.key === 'p' || e.key === 'P') present(true); return }
+  const vid = $('video', slides[cur]);
+  if (vid && (e.key === ' ' || e.key === 'k')) { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); return }
   if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1) }
   else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1) }
   else if (e.key === 'Home') show(0);
