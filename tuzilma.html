@@ -556,6 +556,7 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .jobcard ol{margin:0;padding-left:1.2em}
 .jobcard ol li{margin:2px 0}
 .rows.nar .row{grid-template-columns:2em 1fr;gap:calc(var(--u)*1.2)}
+body.present .ctable th,body.present .ctable td{padding-top:calc(var(--u)*.7);padding-bottom:calc(var(--u)*.7)}
 body.present .deal{padding:calc(var(--u)*2) calc(var(--u)*2.4)}
 body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,calc(var(--u)*52))}
 </style>
@@ -638,8 +639,11 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide dark" id="s-jamoa">
   <div class="in">
     <span class="eyebrow">Netflix · 2009-yil</span>
-    <p class="quote xl">«Biz oila emasmiz, biz jamoamiz. Bolalar havaskor jamoasi emas, professional sport jamoasi.»</p>
-    <p class="who">Netflix madaniyat taqdimoti, Reed Hastings, 2009. Kompaniya bu gʻoyani 2024-yilgi yangi madaniyat memorandumida ham saqlab qoldi.</p>
+    <div class="top2" style="grid-template-columns:1.5fr 1fr">
+      <div><p class="quote xl">«Biz oila emasmiz, biz jamoamiz. Bolalar havaskor jamoasi emas, professional sport jamoasi.»</p>
+      <p class="who">Netflix madaniyat taqdimoti, Reed Hastings, 2009. Kompaniya bu gʻoyani 2024-yilgi yangi madaniyat memorandumida ham saqlab qoldi.</p></div>
+      <div class="ph" data-src="img/tz/hastings.jpg" data-cap="Reed Hastings, Netflix asoschisi" style="--ar:4/5;height:calc(var(--u)*44)"></div>
+    </div>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Netflix ichki madaniyatini ochiq taqdimotga yozdi va u millionlab marta koʻrildi. Asosiy fikr: oilada odam nima qilsa ham oila aʼzosi boʻlib qoladi. Professional jamoada esa har kim oʻz pozitsiyasida natija berishi kerak, jamoa esa uni rivojlantiradi va qadrlaydi. Bu sovuqlik emas, halollik.</p></details>
   </div>
 </section>
@@ -648,8 +652,8 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   <div class="in">
     <span class="eyebrow">Farqi</span>
     <h2>Oila va futbol jamoasi</h2>
-    <div class="tscroll"><table class="ctable">
-      <thead><tr><th></th><th>👨‍👩‍👧 Oila</th><th>⚽ Futbol jamoasi</th></tr></thead>
+    <div class="tscroll"><table class="ctable" style="table-layout:fixed"><colgroup><col style="width:18%"><col><col></colgroup>
+      <thead><tr><th></th><th><div class="ph" data-src="img/tz/oila.jpg" data-cap="Oila dasturxonda" style="--ar:4/1;min-height:0;margin-bottom:8px"></div>👨‍👩‍👧 Oila</th><th><div class="ph" data-src="img/tz/jamoa.jpg" data-cap="Jamoa oʻyindan keyin" style="--ar:4/1;min-height:0;margin-bottom:8px"></div>⚽ Futbol jamoasi</th></tr></thead>
       <tbody>
         <tr><th>Qanday kirasan</th><td>Tugʻilasan. Tanlanmaysan</td><td>Skaut topadi, sinovdan oʻtasan, shartnoma imzolaysan</td></tr>
         <tr><th>Maqsad</th><td>Birga yashash, bir-birini asrash</td><td>Gʻalaba. Hamma bitta natija uchun oʻynaydi</td></tr>
@@ -696,9 +700,9 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
         <p class="lead">Mavsum boshida bukmekerlar Leicester chempion boʻlishiga 5000 ga 1 nisbatda baho berishgan. Jamoa Angliya Premier ligasini yutdi.</p>
       </div>
       <div class="grid" style="gap:8px">
+        <div class="ph" data-src="img/tz/leicester.jpg" data-cap="Leicester City chempionlik kubogini koʻtarmoqda, 2016" style="--ar:16/9;min-height:0"></div>
         <div class="card"><h3>Har kim oʻz rolini biladi</h3><p class="small" style="color:#cfe0ff">Taktika oddiy va hammaga tushunarli</p></div>
-        <div class="card"><h3>Pozitsiyaga mos odam</h3><p class="small" style="color:#cfe0ff">Qimmat emas, toʻgʻri tanlangan oʻyinchilar</p></div>
-        <div class="card"><h3>Biznesda ham shunday</h3><p class="small" style="color:#cfe0ff">Tuzilmasi aniq kichik jamoa tartibsiz katta kompaniyani yutadi</p></div>
+                <div class="card"><h3>Biznesda ham shunday</h3><p class="small" style="color:#cfe0ff">Tuzilmasi aniq kichik jamoa tartibsiz katta kompaniyani yutadi</p></div>
       </div>
     </div>
   </div>
@@ -708,7 +712,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide dark" id="s-org">
   <div class="in">
     <span class="eyebrow">Tashkiliy tuzilma</span>
-    <h2>Tuzilma — uchta savolga javob</h2>
+    <div class="top2"><div><h2>Tuzilma — uchta savolga javob</h2><p class="lead">Har jamoa suratida ham tuzilma bor: kim oldinda, kim orqada, kim oʻrtada.</p></div><div class="ph" data-src="img/tz/tarkib.jpg" data-cap="Futbol jamoasi tarkibi, 1928" style="--ar:16/9"></div></div>
     <div class="grid c3">
       <div class="card"><div class="k c">1</div><h3>Kim nima qiladi?</h3><p class="small">Har vazifaning bitta egasi bor</p></div>
       <div class="card"><div class="k c">2</div><h3>Kim kimga hisobot beradi?</h3><p class="small">Har xodim oʻz rahbarini biladi. Rahbar bitta</p></div>
@@ -842,7 +846,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide dark" id="s-rol">
   <div class="in">
     <span class="eyebrow">Rol va lavozim</span>
-    <h2>Lavozim — qogʻozda. Rol — maydonda.</h2>
+    <div class="top2"><h2>Lavozim — qogʻozda. Rol — maydonda.</h2><div class="ph" data-src="img/tz/morgan.jpg" data-cap="Wes Morgan (5) sardor bogʻichi bilan" style="--ar:16/9"></div></div>
     <div class="vs">
       <div class="card"><span class="lbl">Lavozim</span><h3>Shartnomadagi nom</h3><p class="small">Sotuv menejeri, hisobchi, yarim himoyachi. Rasmiy, bitta, oylik shunga qarab belgilanadi.</p></div>
       <div class="card hl"><span class="lbl" style="color:#9fe3ff">Rol</span><h3>Amalda nima qilasan</h3><p class="small" style="color:#cfe0ff">Sardor, penalti tepuvchi, yangi xodimga ustoz, jamoa ruhini koʻtaruvchi. Bitta odamda bir nechta boʻlishi mumkin.</p></div>
@@ -864,7 +868,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide white" id="s-yoriq">
   <div class="in">
     <span class="eyebrow">Lavozim yoʻriqnomasi</span>
-    <h2>Bitta sahifada: nima uchun, nima qiladi, qanday baholanadi</h2>
+    <div class="top2" style="grid-template-columns:1.6fr 1fr"><h2>Bitta sahifada: nima uchun, nima qiladi, qanday baholanadi</h2><div class="ph" data-src="img/tz/darvozabon.jpg" data-cap="Darvozabon toʻpni qaytarmoqda" style="--ar:2/1;height:calc(var(--u)*12)"></div></div>
     <div class="vs">
       <div class="anat">
         <b>Lavozim</b><span>Darvozabon</span>
@@ -936,7 +940,8 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
         <h2>13 yoshli Messi bilan kelishuv salfetkaga yozilgan</h2>
         <p class="lead">Klub vakili tennis klubidagi kafeda qogʻoz salfetkaga «oʻyinchini olamiz» deb yozib imzoladi. 2024-yilda bu salfetka Bonhams auksionida 762 400 funt sterlingga sotildi.</p>
       </div>
-      <div class="card hl"><h3 style="color:#fff">Lekin salfetka — vaʼda edi</h3><p class="small" style="color:#cfe0ff">Keyin Messi rasmiy shartnoma imzoladi. Vaʼda ishonchni boshlaydi, shartnoma esa uni himoya qiladi: maosh, muddat, majburiyat, kim nima qilishi yozilgan boʻladi.</p></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><div class="ph" data-src="img/tz/barca.jpg" data-cap="FC Barselona jamoasi, 2000-yillar" style="--ar:16/9;min-height:0"></div>
+      <div class="card hl"><h3 style="color:#fff">Lekin salfetka — vaʼda edi</h3><p class="small" style="color:#cfe0ff">Keyin Messi rasmiy shartnoma imzoladi. Vaʼda ishonchni boshlaydi, shartnoma esa uni himoya qiladi: maosh, muddat, majburiyat, kim nima qilishi yozilgan boʻladi.</p></div></div>
     </div>
   </div>
 </section>
@@ -955,6 +960,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
         <div class="card"><span class="n">6</span><div><h3>Sinov muddati</h3><p class="small">Kelishilsa, 3 oydan oshmaydi</p></div></div>
       </div>
       <div class="grid" style="gap:8px;align-content:start">
+        <div class="ph" data-src="img/tz/qolalish.jpg" data-cap="Kelishuv imzolanmoqda" style="--ar:7/2;min-height:0"></div>
         <div class="card"><span class="lbl">Futbolda ham xuddi shunday</span><h3>Muddat, maosh, bonus</h3><p class="small">Gol yoki chempionlik uchun bonus, shartnomani muddatidan oldin buzish narxi ham yoziladi</p></div>
         <div class="warn">Shartnoma yozma tuziladi, ikki nusxada. Bittasi xodimda qoladi.</div>
       </div>
@@ -978,7 +984,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide dark" id="s-olish">
   <div class="in">
     <span class="eyebrow">Ishga olish</span>
-    <h2>Klub oʻyinchini qanday oladi?</h2>
+    <div class="top2"><div><h2>Klub oʻyinchini qanday oladi?</h2><p class="lead">Skaut isteʼdodni koʻpincha katta stadionda emas, oddiy maydonda topadi.</p></div><div class="ph" data-src="img/tz/skaut.jpg" data-cap="Yoshlar maydonda mashq qilmoqda" style="--ar:16/9"></div></div>
     <div class="steps5">
       <div>Ehtiyoj<small>Qaysi pozitsiya boʻsh?</small></div>
       <div>Skaut<small>Oʻyinlarini koʻradi</small></div>
@@ -1018,7 +1024,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide white">
   <div class="in">
     <span class="eyebrow">Suhbat</span>
-    <h2>Qanday savol berish kerak</h2>
+    <div class="top2" style="grid-template-columns:1.4fr 1fr"><h2>Qanday savol berish kerak</h2><div class="ph" data-src="img/tz/suhbat.jpg" data-cap="Ishga qabul suhbati" style="--ar:2/1"></div></div>
     <div class="vs">
       <div class="card good"><span class="lbl">Yaxshi savollar</span><p class="t">«Oxirgi marta qiyin muammoni qanday hal qildingiz? Aniq misol ayting»</p><p class="t">«Mijoz baqirsa, birinchi nima qilasiz?»</p><p class="t">«Oldingi ishingizda nimani yaxshiroq qilgan boʻlardingiz?»</p></div>
       <div class="card bad"><span class="lbl">Yomon savollar</span><p class="t">«Siz mehnatkashmisiz?» — hamma «ha» deydi</p><p class="t">«Turmush qurganmisiz? Farzand qachon?» — bu kamsitish, ishga aloqasi yoʻq</p><p class="t">«Qaysi millatdansiz?» — mutlaqo mumkin emas</p></div>
@@ -1101,7 +1107,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide dark">
   <div class="in">
     <span class="eyebrow">Yakun</span>
-    <p class="quote xl">Oilada oʻrningni tugʻilib olasan. Jamoada esa uni har kuni ishlab olasan.</p>
+    <div class="top2" style="grid-template-columns:1.3fr 1fr"><p class="quote xl">Oilada oʻrningni tugʻilib olasan. Jamoada esa uni har kuni ishlab olasan.</p><div class="ph" data-src="img/tz/stadion.jpg" data-cap="Stadion" style="--ar:16/9"></div></div>
     <div class="grid c3">
       <div class="card"><h3>Tuzilma</h3><p class="small">Kim qayerda oʻynaydi</p></div>
       <div class="card"><h3>Yoʻriqnoma va shartnoma</h3><p class="small">Qoidalar yozilgan boʻladi</p></div>
@@ -1116,7 +1122,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   DATA xalqaro maktabi · Biznes klub · 7–10-sinflar · har shanba<br>
   <a href="index.html">Stiv Jobs</a> · <a href="startup.html">Startup</a> · <a href="ai.html">AI</a> · <a href="tadbirkor.html">Tadbirkor</a> · <a href="shaxsiyat.html">Shaxsiyat</a> · <a href="cjm.html">CJM</a> · <a href="tuzilma.html">Tuzilma</a><br>
   <a href="#sorov1">Soʻrovnoma</a> · <a href="#tuzilma">Jamoa tuzilmasi</a> · <a href="#yoriqnoma">Yoʻriqnoma</a> · <a href="#uy">Uyga vazifa</a><br>
-  <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr; tuzilma — ichki xarita, 2026-yil 1-dekabr. Malika tort doʻkoni — oʻylab topilgan misol. Video parcha: «Okeanning 11 doʻsti» filmi, oʻzbekcha dublyaj, faqat taʼlim maqsadida.</span>
+  <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr; tuzilma — ichki xarita, 2026-yil 1-dekabr. Malika tort doʻkoni — oʻylab topilgan misol. Suratlar Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Reed_Hastings_2010_A.jpg">Reed Hastings 2010 A.jpg</a> — JD Lasica, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Family_eating_meal.jpg">Family eating meal.jpg</a> — National Cancer Institute, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Philippines_National_Football_Team_Post-Game_Huddle_-_PHI_vs_AFG,_September_12,_2023.png">Philippines National Football Team Post-Game Huddle - PHI vs AFG, September 12, 2023.png</a> — Jethrude Hipolito, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:LCFC_lift_the_Premier_League_Trophy_(26943755296)_(cropped).jpg">LCFC lift the Premier League Trophy (26943755296) (cropped).jpg</a> — Peter Woodentop, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Skovshoved_Idr%C3%A6tsforening_team_line-up_-_Idr%C3%A6tsbladet_30_May_1928.jpg">Skovshoved Idrætsforening team line-up - Idrætsbladet 30 May 1928.jpg</a> — Unknown authorUnknown author, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Leicester_0_Chelsea_3_(31479771124).jpg">Leicester 0 Chelsea 3 (31479771124).jpg</a> — @cfcunofficial (Chelsea Debs) London, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Soccer_goalkeeper.jpg">Soccer goalkeeper.jpg</a> — Master Sgt. Lance Cheung of U.S. Air Force, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Barca_team.jpg">Barca team.jpg</a> — Hector Garcia, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Business_man_and_woman_handshake_in_work_office.jpg">Business man and woman handshake in work office.jpg</a> — perzon seo, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Youth_training_at_a_football_field_23.jpg">Youth training at a football field 23.jpg</a> — Alameen khalid200, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Woman_on_a_Job_Interview_-_38826218972.jpg">Woman on a Job Interview - 38826218972.jpg</a> — amtec_photos, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:London_Stadium_crowd_control.jpg">London Stadium crowd control.jpg</a> — Egghead06, CC BY-SA 4.0. Video parcha: «Okeanning 11 doʻsti» filmi, oʻzbekcha dublyaj, faqat taʼlim maqsadida.</span>
 </footer>
 
 <div class="hud"><i id="prog"></i></div>
@@ -1388,6 +1394,10 @@ order();
 $('#fn-hire').innerHTML = HIRE.map(([n, c], i) => `<div${i === HIRE.length - 1 ? ' class="last"' : ''} style="width:${Math.max(30, c)}%">${c} · ${n}</div>`).join('');
 
 /* ---------- surat va QR ---------- */
+$$('.ph[data-src]').forEach(el => {
+  const f = el.dataset.src;
+  el.innerHTML = `<span>📷 ${esc(el.dataset.cap)}</span><img src="${f}" alt="${esc(el.dataset.cap)}" loading="lazy" onerror="this.remove()">`;
+});
 $$('[data-qr]').forEach(el => { if (window.QRCode) new QRCode(el, { text: links[el.dataset.qr], width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M }) });
 $$('[data-href]').forEach(el => el.textContent = links[el.dataset.href].replace(/^https?:\/\//, ''));
 
