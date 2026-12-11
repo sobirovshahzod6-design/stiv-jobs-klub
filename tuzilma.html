@@ -480,7 +480,7 @@ body.present #b-chastota{gap:2px}body.present #b-chastota .r i{min-height:9px;he
 .stepf p{margin:0;font-size:13px;color:#6e6e73}
 .four{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* ---------- tuzilma darsi ---------- */
-body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,body.v-uy #v-uy{display:block}
+body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,body.v-xulosa #v-xulosa,body.v-uy #v-uy{display:block}
 /* futbol maydoni */
 .pitch{position:relative;aspect-ratio:105/68;border-radius:calc(var(--u)*1.6);background:repeating-linear-gradient(90deg,#1f7a3a 0 9.09%,#22853f 9.09% 18.18%);border:3px solid rgba(255,255,255,.85);overflow:hidden}
 .pitch::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.7)}
@@ -555,9 +555,18 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .rowf .del{grid-column:1/-1;justify-self:end;border:0;background:none;color:#c00;font-weight:700;padding:0}
 .jobcard ol{margin:0;padding-left:1.2em}
 .jobcard ol li{margin:2px 0}
+.tz-ph{width:auto!important;min-height:0!important;justify-self:end;align-self:start}
+body.present .top2 .ph.tz-ph{height:calc(var(--u)*24)}
+body.present .ph.tz-ph.tz-s{height:calc(var(--u)*13)}
+body.present .ph.tz-ph.tz-m{height:calc(var(--u)*17)}
+body.present .ph.tz-ph.tz-l{height:calc(var(--u)*22)}
+.ctable th .ph{margin-bottom:8px}
 .funk{grid-template-columns:repeat(6,1fr);gap:6px}
 .funk .card{padding:calc(var(--u)*1.2);gap:4px}
 .funk .small{line-height:1.3}
+.crisis{grid-template-columns:repeat(5,1fr);gap:8px}
+.crisis .card{border-top:3px solid #ff6b5e}
+@media (max-width:900px){.crisis{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.funk{grid-template-columns:repeat(2,1fr)}}
 .rows.nar .row{grid-template-columns:2em 1fr;gap:calc(var(--u)*1.2)}
 body.present .ctable th,body.present .ctable td{padding-top:calc(var(--u)*.7);padding-bottom:calc(var(--u)*.7)}
@@ -584,13 +593,12 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 </header>
 
 <main class="deck" id="deck">
-
 <section class="slide hero dark">
   <div class="in">
     <div class="txt">
       <span class="eyebrow">DATA Biznes Klub · 7–10-sinflar</span>
-      <h1 style="font-size:max(36px,calc(var(--u)*5.4))">Biznes — bu oila emas. Bu futbol jamoasi.</h1>
-      <p class="lead" style="color:#fff;font-weight:700">Tashkiliy tuzilma, rollar, lavozimlar, shartnoma va ishga olish.</p>
+      <h1 style="font-size:max(36px,calc(var(--u)*5.4))">Biznes — oilami yoki futbol jamoasi?</h1>
+      <p class="lead" style="color:#fff;font-weight:700">Javobni bugun oʻzingiz topasiz: tuzilma, rollar, shartnoma va ishga olish orqali.</p>
       <p class="small" style="color:#9fb6ff">Shahzod Sobirov · DATA asoschisi</p>
     </div>
     <div class="pic" style="background:var(--data);align-items:center;padding:calc(var(--u)*4)"><div class="pitch mini" style="width:100%"></div></div>
@@ -600,20 +608,17 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide dark">
   <div class="in">
     <span class="eyebrow">Bugun</span>
-    <h2>2 soat, 7 bekat</h2>
+    <h2>2 soat, 5 parda</h2>
     <div class="rows">
-      <div class="row"><b>10 daq</b><p class="t"><strong>Kirish.</strong> Soʻrovnoma: ideal kompaniya nimaga oʻxshaydi?</p></div>
-      <div class="row"><b>20 daq</b><p class="t"><strong>Oila emas, jamoa.</strong> Netflix, Leicester va farqlar oʻyini</p></div>
-      <div class="row"><b>30 daq</b><p class="t"><strong>Tashkiliy tuzilma.</strong> Futbol maydoni va 1-topshiriq</p></div>
-      <div class="row"><b>20 daq</b><p class="t"><strong>Rol, lavozim, yoʻriqnoma.</strong> 2-topshiriq</p></div>
-      <div class="row"><b>15 daq</b><p class="t"><strong>Shartnoma.</strong> Messi salfetkasi va 6 xato oʻyini</p></div>
-      <div class="row on"><b>20 daq</b><p class="t"><strong>Ishga olish.</strong> 8 bosqich va suhbat oʻyini</p></div>
-      <div class="row"><b>5 daq</b><p class="t"><strong>Yakun.</strong> Qayta soʻrovnoma va uyga vazifa</p></div>
+      <div class="row"><b>15 daq</b><p class="t"><strong>Kirish.</strong> Soʻrovnoma va saralash oʻyini: oila qoidasi qayerda, jamoa qoidasi qayerda?</p></div>
+      <div class="row"><b>10 daq</b><p class="t"><strong>Kulminatsiya.</strong> Malikaning doʻkoni oʻsdi — va hammasi buzildi</p></div>
+      <div class="row"><b>65 daq</b><p class="t"><strong>Yechim.</strong> Tuzilma · rol va yoʻriqnoma · shartnoma · ishga olish. Uchta topshiriq</p></div>
+      <div class="row"><b>15 daq</b><p class="t"><strong>Chiqish.</strong> Malikaning dushanbasini tuzatamiz. Ishni osonlashtiradigan ilovalar</p></div>
+      <div class="row on"><b>15 daq</b><p class="t"><strong>Xulosa — sizdan.</strong> Qayta soʻrovnoma, jonli devor, uyga vazifa</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= KIRISH ================= -->
 <section class="slide grey" id="s-kirish">
   <div class="in">
     <span class="eyebrow">Oʻtgan dars · CJM</span>
@@ -639,16 +644,13 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<!-- ================= OILA EMAS, JAMOA ================= -->
-<section class="slide dark" id="s-jamoa">
+<section class="slide grey" id="s-saralash">
   <div class="in">
-    <span class="eyebrow">Netflix · 2009-yil</span>
-    <div class="top2" style="grid-template-columns:1.5fr 1fr">
-      <div><p class="quote xl">«Biz oila emasmiz, biz jamoamiz. Bolalar havaskor jamoasi emas, professional sport jamoasi.»</p>
-      <p class="who">Netflix madaniyat taqdimoti, Reed Hastings, 2009. Kompaniya bu gʻoyani 2024-yilgi yangi madaniyat memorandumida ham saqlab qoldi.</p></div>
-      <div class="ph" data-src="img/tz/hastings.jpg" data-cap="Reed Hastings, Netflix asoschisi" style="--ar:4/5;height:calc(var(--u)*44)"></div>
-    </div>
-    <details class="izoh"><summary>Batafsil izoh</summary><p>Netflix ichki madaniyatini ochiq taqdimotga yozdi va u millionlab marta koʻrildi. Asosiy fikr: oilada odam nima qilsa ham oila aʼzosi boʻlib qoladi. Professional jamoada esa har kim oʻz pozitsiyasida natija berishi kerak, jamoa esa uni rivojlantiradi va qadrlaydi. Bu sovuqlik emas, halollik.</p></details>
+    <span class="eyebrow">Oʻyin · 5 daqiqa · avval sinf javob beradi, keyin bosing</span>
+    <h2>Bu oila qoidasimi yoki jamoa qoidasi?</h2>
+    <div class="rvs" id="rv-oila"></div>
+    <div class="legend"><span><i style="background:#5e2a1f"></i>Oila</span><span><i style="background:var(--data)"></i>Jamoa</span><span><i style="background:#1f5e34"></i>Ikkalasida ham</span></div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Har kartani oʻqing, sinf qoʻl koʻtarib ovoz beradi: «oila» yoki «jamoa». Keyin bosib, javobni koʻrsating. Oxirgi kartaga eʼtibor bering: gʻamxoʻrlik jamoada ham bor. Farq shundaki, jamoada gʻamxoʻrlik talab bilan birga keladi.</p></details>
   </div>
 </section>
 
@@ -657,7 +659,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
     <span class="eyebrow">Farqi</span>
     <h2>Oila va futbol jamoasi</h2>
     <div class="tscroll"><table class="ctable" style="table-layout:fixed"><colgroup><col style="width:18%"><col><col></colgroup>
-      <thead><tr><th></th><th><div class="ph" data-src="img/tz/oila.jpg" data-cap="Oila dasturxonda" style="--ar:4/1;min-height:0;margin-bottom:8px"></div>👨‍👩‍👧 Oila</th><th><div class="ph" data-src="img/tz/jamoa.jpg" data-cap="Jamoa oʻyindan keyin" style="--ar:4/1;min-height:0;margin-bottom:8px"></div>⚽ Futbol jamoasi</th></tr></thead>
+      <thead><tr><th></th><th><div class="ph tz-ph tz-s" data-src="img/tz/oila.jpg" data-cap="Oila dasturxonda"></div>👨‍👩‍👧 Oila</th><th><div class="ph tz-ph tz-s" data-src="img/tz/jamoa.jpg" data-cap="Jamoa oʻyindan keyin"></div>⚽ Futbol jamoasi</th></tr></thead>
       <tbody>
         <tr><th>Qanday kirasan</th><td>Tugʻilasan. Tanlanmaysan</td><td>Skaut topadi, sinovdan oʻtasan, shartnoma imzolaysan</td></tr>
         <tr><th>Maqsad</th><td>Birga yashash, bir-birini asrash</td><td>Gʻalaba. Hamma bitta natija uchun oʻynaydi</td></tr>
@@ -668,16 +670,6 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
       </tbody>
     </table></div>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Muhim: biz oilani yomonlamayapmiz. Oila — hayotdagi eng qimmat narsa. Gap shundaki, biznesni oila qoidalari bilan boshqarsangiz, ikkalasi ham buziladi: ishda natija boʻlmaydi, oilada esa xafagarchilik koʻpayadi.</p></details>
-  </div>
-</section>
-
-<section class="slide grey" id="s-saralash">
-  <div class="in">
-    <span class="eyebrow">Oʻyin · 5 daqiqa · avval sinf javob beradi, keyin bosing</span>
-    <h2>Bu oila qoidasimi yoki jamoa qoidasi?</h2>
-    <div class="rvs" id="rv-oila"></div>
-    <div class="legend"><span><i style="background:#5e2a1f"></i>Oila</span><span><i style="background:var(--data)"></i>Jamoa</span><span><i style="background:#1f5e34"></i>Ikkalasida ham</span></div>
-    <details class="izoh"><summary>Batafsil izoh</summary><p>Har kartani oʻqing, sinf qoʻl koʻtarib ovoz beradi: «oila» yoki «jamoa». Keyin bosib, javobni koʻrsating. Oxirgi kartaga eʼtibor bering: gʻamxoʻrlik jamoada ham bor. Farq shundaki, jamoada gʻamxoʻrlik talab bilan birga keladi.</p></details>
   </div>
 </section>
 
@@ -694,6 +686,18 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
+<section class="slide dark" id="s-jamoa">
+  <div class="in">
+    <span class="eyebrow">Netflix · 2009-yil</span>
+    <div class="top2" style="grid-template-columns:1.5fr 1fr">
+      <div><p class="quote xl">«Biz oila emasmiz, biz jamoamiz. Bolalar havaskor jamoasi emas, professional sport jamoasi.»</p>
+      <p class="who">Netflix madaniyat taqdimoti, Reed Hastings, 2009. Kompaniya bu gʻoyani 2024-yilgi yangi madaniyat memorandumida ham saqlab qoldi.</p></div>
+      <div class="ph tz-ph tz-l" data-src="img/tz/hastings.jpg" data-cap="Reed Hastings, Netflix asoschisi"></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Netflix ichki madaniyatini ochiq taqdimotga yozdi va u millionlab marta koʻrildi. Asosiy fikr: oilada odam nima qilsa ham oila aʼzosi boʻlib qoladi. Professional jamoada esa har kim oʻz pozitsiyasida natija berishi kerak, jamoa esa uni rivojlantiradi va qadrlaydi. Bu sovuqlik emas, halollik.</p></details>
+  </div>
+</section>
+
 <section class="slide blue">
   <div class="in">
     <span class="eyebrow" style="color:#9fe3ff">Leicester City · 2015–2016</span>
@@ -704,7 +708,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
         <p class="lead">Mavsum boshida bukmekerlar Leicester chempion boʻlishiga 5000 ga 1 nisbatda baho berishgan. Jamoa Angliya Premier ligasini yutdi.</p>
       </div>
       <div class="grid" style="gap:8px">
-        <div class="ph" data-src="img/tz/leicester.jpg" data-cap="Leicester City chempionlik kubogini koʻtarmoqda, 2016" style="--ar:16/9;min-height:0"></div>
+        <div class="ph tz-ph tz-m" data-src="img/tz/leicester.jpg" data-cap="Leicester City chempionlik kubogini koʻtarmoqda, 2016"></div>
         <div class="card"><h3>Har kim oʻz rolini biladi</h3><p class="small" style="color:#cfe0ff">Taktika oddiy va hammaga tushunarli</p></div>
                 <div class="card"><h3>Biznesda ham shunday</h3><p class="small" style="color:#cfe0ff">Tuzilmasi aniq kichik jamoa tartibsiz katta kompaniyani yutadi</p></div>
       </div>
@@ -712,11 +716,37 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<!-- ================= TASHKILIY TUZILMA ================= -->
+<section class="slide grey" id="s-osish">
+  <div class="in">
+    <span class="eyebrow">Malika tort doʻkoni oʻsmoqda</span>
+    <h2 id="grow-h">1 kishi: Malika hamma ishni oʻzi qiladi</h2>
+    <div class="grow" id="grow"></div>
+    <div class="treebox tree" id="grow-tree"></div>
+    <p class="lead" id="grow-p"></p>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>CJM darsidagi Malikani eslang. Tugmalarni ketma-ket bosing. Asosiy qoida: bitta rahbarga odatda 5–8 kishidan koʻp toʻgʻridan-toʻgʻri boʻysunmasligi kerak. Koʻpaysa, rahbar hech kimga vaqt topa olmaydi va oraliq boshliq kerak boʻladi. 25 kishida Malika tort pishirmaydi: u tizim quradi.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-inqiroz">
+  <div class="in">
+    <span class="eyebrow" style="color:#ff6b5e">Kulminatsiya · dushanba, 09:00 · 25 xodim</span>
+    <h2>Doʻkon oʻsdi. Va hammasi buzildi.</h2>
+    <div class="grid crisis">
+      <div class="card"><div class="k c">1</div><h3>Buyurtma yoʻqoldi</h3><p class="small">Toʻyga 3 qavatli tort. Telefonni kim olgani nomaʼlum, yozilmagan</p></div>
+      <div class="card"><div class="k c">2</div><h3>Ikki kuryer bitta manzilda</h3><p class="small">Uchinchi buyurtma umuman ketmadi. «Men oʻyladimki, u olib ketadi»</p></div>
+      <div class="card"><div class="k c">3</div><h3>Jiyan kech keladi</h3><p class="small">3 oydan beri. Hech kim gapira olmaydi: «Xafa boʻladi»</p></div>
+      <div class="card"><div class="k c">4</div><h3>«Vaʼda qilgandingiz»</h3><p class="small">Qandolatchi koʻproq maosh talab qilyapti. Qogʻozda hech narsa yoʻq</p></div>
+      <div class="card"><div class="k c">5</div><h3>Kuryer yana ketdi</h3><p class="small">Bu oy uchinchisi. Har biri bir haftada</p></div>
+    </div>
+    <div class="datab"><b>Siz Malika boʻlsangiz, ertaga birinchi nima qilasiz?</b> Har jamoa bitta javob aytadi. Javoblarni doskaga yozamiz — dars oxirida qaytamiz.</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Bu darsning eng keskin nuqtasi. Javob bermang va «toʻgʻri» variantni aytmang. Doskaga oʻquvchilar javobini yozing va saqlang. Keyingi toʻrtta «Yechim» boʻlimi shu beshta muammoga javob: 1 — tuzilma, 2 — rol va yoʻriqnoma, 3 — jamoa qoidalari va shartnoma, 4 — shartnoma, 5 — ishga olish tizimi. «Chiqish» slaydida oʻquvchilar shu muammolarni oʻzlari yechadi.</p></details>
+  </div>
+</section>
+
 <section class="slide dark" id="s-org">
   <div class="in">
-    <span class="eyebrow">Tashkiliy tuzilma</span>
-    <div class="top2"><div><h2>Tuzilma — uchta savolga javob</h2><p class="lead">Har jamoa suratida ham tuzilma bor: kim oldinda, kim orqada, kim oʻrtada.</p></div><div class="ph" data-src="img/tz/tarkib.jpg" data-cap="Futbol jamoasi tarkibi, 1928" style="--ar:16/9"></div></div>
+    <span class="eyebrow">Yechim 1 · Tashkiliy tuzilma</span>
+    <div class="top2"><div><h2>Tuzilma — uchta savolga javob</h2><p class="lead">Har jamoa suratida ham tuzilma bor: kim oldinda, kim orqada, kim oʻrtada.</p></div><div class="ph tz-ph " data-src="img/tz/tarkib.jpg" data-cap="Futbol jamoasi tarkibi, 1928"></div></div>
     <div class="grid c3">
       <div class="card"><div class="k c">1</div><h3>Kim nima qiladi?</h3><p class="small">Har vazifaning bitta egasi bor</p></div>
       <div class="card"><div class="k c">2</div><h3>Kim kimga hisobot beradi?</h3><p class="small">Har xodim oʻz rahbarini biladi. Rahbar bitta</p></div>
@@ -752,17 +782,6 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
       </div>
     </div>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Videodan oldin savollarni oʻqing, keyin koʻrsating. Asosiy fikr: jamoada hamma bir xil ishni qilmaydi. Har kimning aniq joyi va vazifasi bor, reja esa hammaga birdek tushuntiriladi. Bitta odam joyida boʻlmasa, butun reja buziladi. Biznesda bu tashkiliy tuzilma va lavozim yoʻriqnomasi deyiladi. Filmdagi ishning oʻzi — oʻgʻirlik, uni misol qilmaymiz. Biz faqat jamoa qanday tashkil qilinganiga qaraymiz.</p></details>
-  </div>
-</section>
-
-<section class="slide grey" id="s-osish">
-  <div class="in">
-    <span class="eyebrow">Malika tort doʻkoni oʻsmoqda</span>
-    <h2 id="grow-h">1 kishi: Malika hamma ishni oʻzi qiladi</h2>
-    <div class="grow" id="grow"></div>
-    <div class="treebox tree" id="grow-tree"></div>
-    <p class="lead" id="grow-p"></p>
-    <details class="izoh"><summary>Batafsil izoh</summary><p>CJM darsidagi Malikani eslang. Tugmalarni ketma-ket bosing. Asosiy qoida: bitta rahbarga odatda 5–8 kishidan koʻp toʻgʻridan-toʻgʻri boʻysunmasligi kerak. Koʻpaysa, rahbar hech kimga vaqt topa olmaydi va oraliq boshliq kerak boʻladi. 25 kishida Malika tort pishirmaydi: u tizim quradi.</p></details>
   </div>
 </section>
 
@@ -857,11 +876,10 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<!-- ================= ROL VA LAVOZIM ================= -->
 <section class="slide dark" id="s-rol">
   <div class="in">
-    <span class="eyebrow">Rol va lavozim</span>
-    <div class="top2"><h2>Lavozim — qogʻozda. Rol — maydonda.</h2><div class="ph" data-src="img/tz/morgan.jpg" data-cap="Wes Morgan (5) sardor bogʻichi bilan" style="--ar:16/9"></div></div>
+    <span class="eyebrow">Yechim 2 · Rol va lavozim</span>
+    <div class="top2"><h2>Lavozim — qogʻozda. Rol — maydonda.</h2><div class="ph tz-ph " data-src="img/tz/morgan.jpg" data-cap="Wes Morgan (5) sardor bogʻichi bilan"></div></div>
     <div class="vs">
       <div class="card"><span class="lbl">Lavozim</span><h3>Shartnomadagi nom</h3><p class="small">Sotuv menejeri, hisobchi, yarim himoyachi. Rasmiy, bitta, oylik shunga qarab belgilanadi.</p></div>
       <div class="card hl"><span class="lbl" style="color:#9fe3ff">Rol</span><h3>Amalda nima qilasan</h3><p class="small" style="color:#cfe0ff">Sardor, penalti tepuvchi, yangi xodimga ustoz, jamoa ruhini koʻtaruvchi. Bitta odamda bir nechta boʻlishi mumkin.</p></div>
@@ -883,7 +901,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide white" id="s-yoriq">
   <div class="in">
     <span class="eyebrow">Lavozim yoʻriqnomasi</span>
-    <div class="top2" style="grid-template-columns:1.6fr 1fr"><h2>Bitta sahifada: nima uchun, nima qiladi, qanday baholanadi</h2><div class="ph" data-src="img/tz/darvozabon.jpg" data-cap="Darvozabon toʻpni qaytarmoqda" style="--ar:2/1;height:calc(var(--u)*12)"></div></div>
+    <div class="top2" style="grid-template-columns:1.6fr 1fr"><h2>Bitta sahifada: nima uchun, nima qiladi, qanday baholanadi</h2><div class="ph tz-ph tz-s" data-src="img/tz/darvozabon.jpg" data-cap="Darvozabon toʻpni qaytarmoqda"></div></div>
     <div class="vs">
       <div class="anat">
         <b>Lavozim</b><span>Darvozabon</span>
@@ -946,16 +964,15 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<!-- ================= SHARTNOMA ================= -->
 <section class="slide dark" id="s-shart">
   <div class="in">
-    <span class="eyebrow">Barselona · 2000-yil 14-dekabr</span>
+    <span class="eyebrow">Yechim 3 · Barselona · 2000-yil 14-dekabr</span>
     <div class="split">
       <div style="display:flex;flex-direction:column;gap:calc(var(--u)*2)">
         <h2>13 yoshli Messi bilan kelishuv salfetkaga yozilgan</h2>
         <p class="lead">Klub vakili tennis klubidagi kafeda qogʻoz salfetkaga «oʻyinchini olamiz» deb yozib imzoladi. 2024-yilda bu salfetka Bonhams auksionida 762 400 funt sterlingga sotildi.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px"><div class="ph" data-src="img/tz/barca.jpg" data-cap="FC Barselona jamoasi, 2000-yillar" style="--ar:16/9;min-height:0"></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><div class="ph tz-ph tz-m" data-src="img/tz/barca.jpg" data-cap="FC Barselona jamoasi, 2000-yillar"></div>
       <div class="card hl"><h3 style="color:#fff">Lekin salfetka — vaʼda edi</h3><p class="small" style="color:#cfe0ff">Keyin Messi rasmiy shartnoma imzoladi. Vaʼda ishonchni boshlaydi, shartnoma esa uni himoya qiladi: maosh, muddat, majburiyat, kim nima qilishi yozilgan boʻladi.</p></div></div>
     </div>
   </div>
@@ -975,7 +992,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
         <div class="card"><span class="n">6</span><div><h3>Sinov muddati</h3><p class="small">Kelishilsa, 3 oydan oshmaydi</p></div></div>
       </div>
       <div class="grid" style="gap:8px;align-content:start">
-        <div class="ph" data-src="img/tz/qolalish.jpg" data-cap="Kelishuv imzolanmoqda" style="--ar:7/2;min-height:0"></div>
+        <div class="ph tz-ph tz-s" data-src="img/tz/qolalish.jpg" data-cap="Kelishuv imzolanmoqda"></div>
         <div class="card"><span class="lbl">Futbolda ham xuddi shunday</span><h3>Muddat, maosh, bonus</h3><p class="small">Gol yoki chempionlik uchun bonus, shartnomani muddatidan oldin buzish narxi ham yoziladi</p></div>
         <div class="warn">Shartnoma yozma tuziladi, ikki nusxada. Bittasi xodimda qoladi.</div>
       </div>
@@ -995,11 +1012,10 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<!-- ================= ISHGA OLISH ================= -->
 <section class="slide dark" id="s-olish">
   <div class="in">
-    <span class="eyebrow">Ishga olish</span>
-    <div class="top2"><div><h2>Klub oʻyinchini qanday oladi?</h2><p class="lead">Skaut isteʼdodni koʻpincha katta stadionda emas, oddiy maydonda topadi.</p></div><div class="ph" data-src="img/tz/skaut.jpg" data-cap="Yoshlar maydonda mashq qilmoqda" style="--ar:16/9"></div></div>
+    <span class="eyebrow">Yechim 4 · Ishga olish</span>
+    <div class="top2"><div><h2>Klub oʻyinchini qanday oladi?</h2><p class="lead">Skaut isteʼdodni koʻpincha katta stadionda emas, oddiy maydonda topadi.</p></div><div class="ph tz-ph " data-src="img/tz/skaut.jpg" data-cap="Yoshlar maydonda mashq qilmoqda"></div></div>
     <div class="steps5">
       <div>Ehtiyoj<small>Qaysi pozitsiya boʻsh?</small></div>
       <div>Skaut<small>Oʻyinlarini koʻradi</small></div>
@@ -1039,7 +1055,7 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 <section class="slide white">
   <div class="in">
     <span class="eyebrow">Suhbat</span>
-    <div class="top2" style="grid-template-columns:1.4fr 1fr"><h2>Qanday savol berish kerak</h2><div class="ph" data-src="img/tz/suhbat.jpg" data-cap="Ishga qabul suhbati" style="--ar:2/1"></div></div>
+    <div class="top2" style="grid-template-columns:1.4fr 1fr"><h2>Qanday savol berish kerak</h2><div class="ph tz-ph " data-src="img/tz/suhbat.jpg" data-cap="Ishga qabul suhbati"></div></div>
     <div class="vs">
       <div class="card good"><span class="lbl">Yaxshi savollar</span><p class="t">«Oxirgi marta qiyin muammoni qanday hal qildingiz? Aniq misol ayting»</p><p class="t">«Mijoz baqirsa, birinchi nima qilasiz?»</p><p class="t">«Oldingi ishingizda nimani yaxshiroq qilgan boʻlardingiz?»</p></div>
       <div class="card bad"><span class="lbl">Yomon savollar</span><p class="t">«Siz mehnatkashmisiz?» — hamma «ha» deydi</p><p class="t">«Turmush qurganmisiz? Farzand qachon?» — bu kamsitish, ishga aloqasi yoʻq</p><p class="t">«Qaysi millatdansiz?» — mutlaqo mumkin emas</p></div>
@@ -1063,6 +1079,23 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
+<section class="slide grey" id="s-chiqish">
+  <div class="in">
+    <span class="eyebrow">Chiqish · jamoada · 7 daqiqa</span>
+    <h2>Malikaning dushanbasi: endi siz tuzating</h2>
+    <p class="lead">Har jamoa bitta muammoni oladi va bugungi asboblardan birini qoʻllaydi. Natija — aniq qadam: kim, nima, qachongacha.</p>
+    <div class="rows nar">
+      <div class="row"><b>1</b><p class="t"><strong>Buyurtma yoʻqoldi.</strong> Qaysi lavozim buyurtmani qabul qiladi va kimga topshiradi?</p></div>
+      <div class="row"><b>2</b><p class="t"><strong>Ikki kuryer bitta manzilda.</strong> Kuryer yoʻriqnomasiga qaysi 2 qatorni qoʻshasiz?</p></div>
+      <div class="row"><b>3</b><p class="t"><strong>Jiyan kech keladi.</strong> Malika u bilan qanday gaplashadi? Qaysi qoida yozilishi kerak edi?</p></div>
+      <div class="row"><b>4</b><p class="t"><strong>«Vaʼda qilgandingiz».</strong> Qandolatchining shartnomasida nima yozilishi kerak edi?</p></div>
+      <div class="row on"><b>5</b><p class="t"><strong>Kuryer yana ketdi.</strong> Ishga olishning qaysi bosqichi tushib qolgan?</p></div>
+    </div>
+    <button class="timer" data-sec="420" style="align-self:flex-start">▶ 7:00 jamoada</button>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Muammolarni jamoalarga raqam boʻyicha boʻling. Har jamoa 30 soniyada javob beradi. Kulminatsiya slaydida doskaga yozilgan birinchi javoblar bilan solishtiring: «Dars boshida nima degandingiz, endi nima deysiz?» Baho bermang, sinf oʻzi solishtirsin.</p></details>
+  </div>
+</section>
+
 <section class="slide dark">
   <div class="in">
     <span class="eyebrow">Netflix «saqlab qolish testi»</span>
@@ -1074,7 +1107,22 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
-<!-- ================= YAKUN ================= -->
+<section class="slide white" id="s-ilova">
+  <div class="in">
+    <span class="eyebrow">Asboblar · ertadan boshlash mumkin</span>
+    <h2>Tuzilma bilan ishlashni osonlashtiradigan ilovalar</h2>
+    <div class="grid c3 g2 apps">
+      <div class="card"><span class="lbl">Tuzilmani chizish</span><h3>draw.io · Canva</h3><p class="small">draw.io (diagrams.net) bepul, brauzerda ishlaydi, «Org chart» shabloni bor. Canva — chiroyli tayyor shablonlar</p></div>
+      <div class="card"><span class="lbl">Vazifaning egasi</span><h3>Trello · Notion</h3><p class="small">Har kartada bitta masʼul va muddat. «Hamma javobgar» degan karta boʻlmaydi</p></div>
+      <div class="card"><span class="lbl">Yoʻriqnoma va SOP</span><h3>Google Docs · Notion</h3><p class="small">Bitta sahifali shablon: maqsad, majburiyat, natija. Hamma bir joyda koʻradi</p></div>
+      <div class="card"><span class="lbl">Ishga olish</span><h3>hh.uz · Google Forms</h3><p class="small">Vakansiya va rezyumelar. Forms — nomzod anketasi va qisqa test</p></div>
+      <div class="card"><span class="lbl">Shartnoma</span><h3>my.mehnat.uz</h3><p class="small">Yagona milliy mehnat tizimi. Mehnat shartnomasi shu yerda elektron roʻyxatdan oʻtadi, xodim uni my.gov.uz kabinetida koʻradi</p></div>
+      <div class="card hl"><span class="lbl" style="color:#9fe3ff">Hammasi bir joyda</span><h3 style="color:#fff">Bitrix24 · Durbin</h3><p class="small" style="color:#cfe0ff">Tuzilma, vazifa, mijozlar bitta tizimda. DATA maktabi oʻz tizimi — Durbin'da ishlaydi</p></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Bu reklama emas, misollar. Asosiy fikr: tuzilma, yoʻriqnoma va shartnoma qogʻozda yoki boshda qolmasligi kerak — hamma koʻradigan joyda turishi kerak. draw.io'ni sinfda 1 daqiqada koʻrsating: «Arrange → Insert → Template → Org chart». Uyga vazifada tuzilmani shu yerda chizishadi.</p></details>
+  </div>
+</section>
+
 <section class="slide dark" id="s-sorov2">
   <div class="in">
     <span class="eyebrow">Qayta soʻrovnoma · 1 daqiqa</span>
@@ -1101,16 +1149,44 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </div>
 </section>
 
+<section class="slide blue" id="s-xulosa">
+  <div class="in">
+    <span class="eyebrow" style="color:#9fe3ff">Xulosa — sizdan · jamoada · 5 daqiqa</span>
+    <h2>Bugungi xulosani siz yozasiz</h2>
+    <div class="split">
+      <div class="rows">
+        <div class="row"><b>1</b><p class="t">Biznes — oilami yoki futbol jamoasi? Bitta dalil bilan</p></div>
+        <div class="row"><b>2</b><p class="t">Malikaga birinchi maslahatingiz</p></div>
+        <div class="row on"><b>3</b><p class="t">Bugungi bilimni qayerda qoʻllaysiz: sinfda, loyihada, oilaviy biznesda?</p></div>
+      </div>
+      <div class="qrbox" style="flex-direction:column;align-items:flex-start"><div class="qr" data-qr="xulosa"></div><p class="link small" data-href="xulosa" style="color:#fff"></p></div>
+    </div>
+    <button class="timer" data-sec="300" style="align-self:flex-start">▶ 5:00 xulosa</button>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Ustoz xulosa aytmaydi. Jamoalar yozadi, keyingi slaydda devorga chiqadi. Turli javob bergan ikki jamoani topib, bir-biri bilan bahslashtiring: «Nega siz oila dedingiz, ular jamoa?»</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-devor3">
+  <div class="in">
+    <span class="eyebrow">Jonli · sizning xulosalaringiz</span>
+    <h2>Sinf nima dedi?</h2>
+    <p class="lead" id="xul-sum"></p>
+    <div class="wall" id="wall-xul"></div>
+    <p class="small" id="wall-xul-info">Xulosalar shu yerda chiqadi</p>
+  </div>
+</section>
+
 <section class="slide blue" id="s-uy">
   <div class="in">
     <span class="eyebrow" style="color:#9fe3ff">Uyga vazifa · keyingi shanbagacha</span>
     <h2>Kasb intervyusi</h2>
     <div class="split">
-      <div class="rows">
+      <div class="rows nar">
         <div class="row"><b>1</b><p class="t">Ishlaydigan kattani tanlang: ota-ona, qarindosh, qoʻshni</p></div>
         <div class="row"><b>2</b><p class="t">Soʻrang: lavozimi, kimga boʻysunadi, 5 ta asosiy majburiyati</p></div>
         <div class="row"><b>3</b><p class="t">Soʻrang: ishga qanday olingan va shartnomasida nimalar yozilgan</p></div>
         <div class="row"><b>4</b><p class="t">Uning ish joyi oilaga oʻxshaydimi yoki jamoaga? Nega?</p></div>
+        <div class="row"><b>5</b><p class="t">Uning ish joyi tuzilmasini draw.io yoki Canva'da chizing. Rasmni keyingi darsga olib keling</p></div>
         <div class="row on"><b>★</b><p class="t">Oʻz biznes gʻoyangiz uchun birinchi xodimga vakansiya eʼlonini yozing</p></div>
       </div>
       <div class="qrbox" style="flex-direction:column;align-items:flex-start"><div class="qr" data-qr="uy"></div><p class="link small" data-href="uy" style="color:#fff"></p></div>
@@ -1121,22 +1197,17 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
 
 <section class="slide dark">
   <div class="in">
-    <span class="eyebrow">Yakun</span>
-    <div class="top2" style="grid-template-columns:1.3fr 1fr"><p class="quote xl">Oilada oʻrningni tugʻilib olasan. Jamoada esa uni har kuni ishlab olasan.</p><div class="ph" data-src="img/tz/stadion.jpg" data-cap="Stadion" style="--ar:16/9"></div></div>
-    <div class="grid c3">
-      <div class="card"><h3>Tuzilma</h3><p class="small">Kim qayerda oʻynaydi</p></div>
-      <div class="card"><h3>Yoʻriqnoma va shartnoma</h3><p class="small">Qoidalar yozilgan boʻladi</p></div>
-      <div class="card"><h3>Ishga olish</h3><p class="small">Pozitsiyaga mos odam, tizim bilan</p></div>
-    </div>
+    <span class="eyebrow">Yakun · bir rahbarning fikri</span>
+    <div class="top2" style="grid-template-columns:1.3fr 1fr"><p class="quote xl">Oilada oʻrningni tugʻilib olasan. Jamoada esa uni har kuni ishlab olasan.</p><div class="ph tz-ph " data-src="img/tz/stadion.jpg" data-cap="Stadion"></div></div>
+    <div class="datab"><b>Rozimisiz?</b> Bir jumlada javob bering. Bu darsning oxirgi soʻzi — sizniki.</div>
   </div>
 </section>
-
 </main>
 
 <footer class="foot">
   DATA xalqaro maktabi · Biznes klub · 7–10-sinflar · har shanba<br>
   <a href="index.html">Stiv Jobs</a> · <a href="startup.html">Startup</a> · <a href="ai.html">AI</a> · <a href="tadbirkor.html">Tadbirkor</a> · <a href="shaxsiyat.html">Shaxsiyat</a> · <a href="cjm.html">CJM</a> · <a href="tuzilma.html">Tuzilma</a><br>
-  <a href="#sorov1">Soʻrovnoma</a> · <a href="#tuzilma">Jamoa tuzilmasi</a> · <a href="#yoriqnoma">Yoʻriqnoma</a> · <a href="#uy">Uyga vazifa</a><br>
+  <a href="#sorov1">Soʻrovnoma</a> · <a href="#tuzilma">Jamoa tuzilmasi</a> · <a href="#yoriqnoma">Yoʻriqnoma</a> · <a href="#xulosa">Xulosa</a> · <a href="#uy">Uyga vazifa</a><br>
   <span style="font-size:11px">Manbalar: Netflix Culture: Freedom &amp; Responsibility (2009) va jobs.netflix.com/culture; Leicester City 2015–16 mavsumi, bukmekerlar koeffitsienti 5000:1; Messi salfetkasi — Bonhams, 2024-yil 17-may, 762 400 funt (NPR, ESPN); Oʻzbekiston Mehnat kodeksi (lex.uz) va gov.uz maslahatlari; DATA maktabi boʻlimlari — Durbin, 2026-yil 12-dekabr; tuzilma — ichki xarita, 2026-yil 1-dekabr. Malika tort doʻkoni — oʻylab topilgan misol. Suratlar Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Reed_Hastings_2010_A.jpg">Reed Hastings 2010 A.jpg</a> — JD Lasica, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Family_eating_meal.jpg">Family eating meal.jpg</a> — National Cancer Institute, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Philippines_National_Football_Team_Post-Game_Huddle_-_PHI_vs_AFG,_September_12,_2023.png">Philippines National Football Team Post-Game Huddle - PHI vs AFG, September 12, 2023.png</a> — Jethrude Hipolito, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:LCFC_lift_the_Premier_League_Trophy_(26943755296)_(cropped).jpg">LCFC lift the Premier League Trophy (26943755296) (cropped).jpg</a> — Peter Woodentop, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Skovshoved_Idr%C3%A6tsforening_team_line-up_-_Idr%C3%A6tsbladet_30_May_1928.jpg">Skovshoved Idrætsforening team line-up - Idrætsbladet 30 May 1928.jpg</a> — Unknown authorUnknown author, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Leicester_0_Chelsea_3_(31479771124).jpg">Leicester 0 Chelsea 3 (31479771124).jpg</a> — @cfcunofficial (Chelsea Debs) London, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Soccer_goalkeeper.jpg">Soccer goalkeeper.jpg</a> — Master Sgt. Lance Cheung of U.S. Air Force, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Barca_team.jpg">Barca team.jpg</a> — Hector Garcia, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Business_man_and_woman_handshake_in_work_office.jpg">Business man and woman handshake in work office.jpg</a> — perzon seo, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Youth_training_at_a_football_field_23.jpg">Youth training at a football field 23.jpg</a> — Alameen khalid200, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Woman_on_a_Job_Interview_-_38826218972.jpg">Woman on a Job Interview - 38826218972.jpg</a> — amtec_photos, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:London_Stadium_crowd_control.jpg">London Stadium crowd control.jpg</a> — Egghead06, CC BY-SA 4.0. Video parcha: «Okeanning 11 doʻsti» filmi, oʻzbekcha dublyaj, faqat taʼlim maqsadida.</span>
 </footer>
 
@@ -1189,6 +1260,21 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
   </form>
 </section>
 
+<!-- ============ telefon: xulosa ============ -->
+<section class="view" id="v-xulosa">
+  <form class="box" id="x-form">
+    <span class="eyebrow" style="color:var(--data)">DATA Biznes Klub · xulosa</span>
+    <h2>Bugungi xulosa</h2>
+    <label for="x-team">Jamoa nomi<input id="x-team" maxlength="40" required></label>
+    <label for="x-side">Biznes nimaga oʻxshashi kerak?<select id="x-side" required><option value="">Tanlang</option><option>Oila</option><option>Futbol jamoasi</option><option>Ikkalasi aralash</option></select></label>
+    <label for="x-why">Dalilingiz (1–2 jumla)<textarea id="x-why" maxlength="300" required></textarea></label>
+    <label for="x-malika">Malikaga birinchi maslahatingiz<textarea id="x-malika" maxlength="300" required></textarea></label>
+    <label for="x-apply">Bugungi bilimni qayerda qoʻllaysiz?<textarea id="x-apply" maxlength="300" required placeholder="Masalan: sinf loyihasida har kimga bitta vazifa beramiz"></textarea></label>
+    <button class="btn" type="submit">Yuborish</button>
+    <p class="msg" id="x-msg" role="status"></p>
+  </form>
+</section>
+
 <!-- ============ telefon: uyga vazifa ============ -->
 <section class="view" id="v-uy">
   <form class="box" id="u-form">
@@ -1216,7 +1302,7 @@ const SB_KEY = 'sb_publishable_ch6uaEZEkI5r-fTOtlJxrw_XI0qJuUQ';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const dir = location.origin + location.pathname.replace(/[^/]*$/, '');
-const links = { sorov1: dir + 'tuzilma.html#sorov1', sorov2: dir + 'tuzilma.html#sorov2', tuzilma: dir + 'tuzilma.html#tuzilma', yoriqnoma: dir + 'tuzilma.html#yoriqnoma', uy: dir + 'tuzilma.html#uy' };
+const links = { sorov1: dir + 'tuzilma.html#sorov1', sorov2: dir + 'tuzilma.html#sorov2', tuzilma: dir + 'tuzilma.html#tuzilma', yoriqnoma: dir + 'tuzilma.html#yoriqnoma', xulosa: dir + 'tuzilma.html#xulosa', uy: dir + 'tuzilma.html#uy' };
 const OPTS = ['👨‍👩‍👧 Oila', '⚽ Futbol jamoasi', '🪖 Armiya', '🤝 Doʻstlar davrasi'];
 
 /* maydon: [kalit, x%, y%] — oʻz darvozamiz chapda */
@@ -1423,7 +1509,9 @@ $('#fn-hire').innerHTML = HIRE.map(([n, c], i) => `<div${i === HIRE.length - 1 ?
 /* ---------- surat va QR ---------- */
 $$('.ph[data-src]').forEach(el => {
   const f = el.dataset.src;
-  el.innerHTML = `<span>📷 ${esc(el.dataset.cap)}</span><img src="${f}" alt="${esc(el.dataset.cap)}" loading="lazy" onerror="this.remove()">`;
+  el.innerHTML = `<span>📷 ${esc(el.dataset.cap)}</span><img src="${f}" alt="${esc(el.dataset.cap)}" onerror="this.remove()">`;
+  const im = el.querySelector('img'), fit = () => { if (im.naturalWidth) el.style.aspectRatio = im.naturalWidth + '/' + im.naturalHeight };
+  im.complete ? fit() : im.addEventListener('load', fit);
 });
 $$('[data-qr]').forEach(el => { if (window.QRCode) new QRCode(el, { text: links[el.dataset.qr], width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M }) });
 $$('[data-href]').forEach(el => el.textContent = links[el.dataset.href].replace(/^https?:\/\//, ''));
@@ -1520,7 +1608,16 @@ async function pullJob() {
     $('#wall-job-info').textContent = list.length ? list.length + ' ta yoʻriqnoma' : 'Yoʻriqnomalar shu yerda chiqadi';
   } catch { $('#wall-job-info').textContent = 'Jonli natija uchun internet kerak.' }
 }
-const LIVE = { 's-sorov': pullPoll, 's-sorov2': pullPoll2, 's-devor1': pullOrg, 's-devor2': pullJob };
+async function pullXul() {
+  try {
+    const list = dedupe(await api('tz_xulosa?select=id,team,side,why,malika,apply&order=id.desc&limit=30'));
+    const n = k => list.filter(r => r.side === k).length;
+    $('#xul-sum').textContent = list.length ? `Futbol jamoasi — ${n('Futbol jamoasi')} · Oila — ${n('Oila')} · Aralash — ${n('Ikkalasi aralash')}` : '';
+    $('#wall-xul').innerHTML = list.map(r => `<div class="card"><span class="lbl">${esc(r.team)} · ${esc(r.side)}</span><p class="small" style="color:#fff">${esc(r.why)}</p><p class="small"><strong>Malikaga:</strong> ${esc(r.malika)}</p><p class="small" style="color:var(--cyan)"><strong>Qoʻllaymiz:</strong> ${esc(r.apply)}</p></div>`).join('');
+    $('#wall-xul-info').textContent = list.length ? list.length + ' ta jamoa' : 'Xulosalar shu yerda chiqadi';
+  } catch { $('#wall-xul-info').textContent = 'Jonli natija uchun internet kerak.' }
+}
+const LIVE = { 's-sorov': pullPoll, 's-sorov2': pullPoll2, 's-devor1': pullOrg, 's-devor2': pullJob, 's-devor3': pullXul };
 let liveT = null, liveId = null;
 function onSlide(s) {
   if (liveId && !$('#' + liveId).classList.contains('active')) { clearInterval(liveT); liveT = liveId = null }
@@ -1631,15 +1728,17 @@ bindSend($('#y-form'), $('#y-msg'), null, () => api('tz_jobs', { method: 'POST',
 
 /* uyga vazifa */
 const uDraft = draft($('#u-form'), 'tzDraftU');
+const xDraft = draft($('#x-form'), 'tzDraftX');
+bindSend($('#x-form'), $('#x-msg'), null, () => api('tz_xulosa', { method: 'POST', body: JSON.stringify({ team: val('x-team'), side: val('x-side'), why: val('x-why'), malika: val('x-malika'), apply: val('x-apply') }) }), 'Xulosa ekranda!', xDraft);
 bindSend($('#u-form'), $('#u-msg'), null, () => api('tz_homework', { method: 'POST', body: JSON.stringify({ author: val('u-author'), answers: { who: val('u-who'), title: val('u-title'), boss: val('u-boss'), duties: val('u-duties'), hire: val('u-hire'), contract: val('u-contract'), like: val('u-fam'), why: val('u-why'), vacancy: val('u-vac') || null } }) }), 'Vazifa qabul qilindi!', uDraft);
 
 /* ---------- marshrut: #sorov1, #sorov2, #tuzilma, #yoriqnoma, #uy ---------- */
 function route() {
   let h = location.hash.slice(1);
   if (h === 'sorov1' || h === 'sorov2') { phase = +h.slice(-1); h = 'sorov' }
-  const v = ['sorov', 'tuzilma', 'yoriqnoma', 'uy'].includes(h);
+  const v = ['sorov', 'tuzilma', 'yoriqnoma', 'xulosa', 'uy'].includes(h);
   document.body.classList.toggle('v', v);
-  ['sorov', 'tuzilma', 'yoriqnoma', 'uy'].forEach(k => document.body.classList.toggle('v-' + k, h === k));
+  ['sorov', 'tuzilma', 'yoriqnoma', 'xulosa', 'uy'].forEach(k => document.body.classList.toggle('v-' + k, h === k));
   if (v) scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
