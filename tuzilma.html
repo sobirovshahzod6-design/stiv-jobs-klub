@@ -555,6 +555,10 @@ body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,bo
 .rowf .del{grid-column:1/-1;justify-self:end;border:0;background:none;color:#c00;font-weight:700;padding:0}
 .jobcard ol{margin:0;padding-left:1.2em}
 .jobcard ol li{margin:2px 0}
+.funk{grid-template-columns:repeat(6,1fr);gap:6px}
+.funk .card{padding:calc(var(--u)*1.2);gap:4px}
+.funk .small{line-height:1.3}
+@media (max-width:900px){.funk{grid-template-columns:repeat(2,1fr)}}
 .rows.nar .row{grid-template-columns:2em 1fr;gap:calc(var(--u)*1.2)}
 body.present .ctable th,body.present .ctable td{padding-top:calc(var(--u)*.7);padding-bottom:calc(var(--u)*.7)}
 body.present .deal{padding:calc(var(--u)*2) calc(var(--u)*2.4)}
@@ -811,6 +815,17 @@ body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,c
       <div class="pinfo" id="dinfo"><p class="small">Maydondagi yoki chetdagi oʻyinchini tanlang. Punktir chiziqli oʻyinchi — boʻsh oʻrin.</p></div>
     </div>
     <details class="izoh"><summary>Batafsil izoh</summary><p>Oʻtgan slayddagi tuzilmani maydonga qoʻydik. Klub egasi va murabbiy maydonga tushmaydi: CEO va direktor tizimni boshqaradi. Darvozabon — moliya, chunki pul xatosi oxirgi himoyada toʻxtatiladi. Himoya — maktab har kuni xavfsiz va toza ishlashi uchun javob beradiganlar. Yarim himoya — oʻqituvchilar: maktabning asosiy oʻyini shu yerda. Hujum — yangi oʻquvchini olib keladiganlar. Hujumdagi punktirli oʻyinchiga eʼtibor bering: marketing rahbari oʻrni boʻsh. Jamoa 10 kishi bilan oʻynayapti. Sinfdan soʻrang: bu oʻrinni kim bilan, qanday bosqichlardan oʻtkazib toʻldirasiz?</p></details>
+  </div>
+</section>
+
+<section class="slide white" id="s-funk">
+  <div class="in">
+    <span class="eyebrow">Oʻquv modeli · DATA sof funksional tuzilmada</span>
+    <h2>Har funksiyaning bitta egasi</h2>
+    <div class="treebox tree" id="funk-tree"></div>
+    <div class="grid funk" id="funk-cards"></div>
+    <div class="datab"><b>Nima oʻzgardi:</b> «Operativ boʻlimlar» aralash qutisi yoʻq · qabul va marketing bitta funksiyaga birlashdi · oshxona va dietolog Operatsiyaga oʻtdi · tyutorlarga bosh tyutor qoʻshildi · direktorga 6 rahbar hisobot beradi</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Bu qaror emas, oʻquv modeli: «agar DATA toza funksional tuzilmada boʻlsa». Asosiy qoida: bir xil ishni qiladiganlar bitta boʻlimda va bitta rahbar ostida boʻladi. Hozir oshxona alohida, uning nazoratchisi esa maʼnaviyat boʻlimida. Marketing va qabul turli rahbarlarda, marketingda esa rahbar oʻrni boʻsh. Funksional modelda mijoz yoʻli (CJM) boshidan oxirigacha bitta odamga — sotuv va marketing rahbariga — tegishli. Minusi: boʻlimlar orasida devor paydo boʻladi. Shuning uchun direktorning haftalik majlisi va CJM boʻlimlarni bogʻlab turishi kerak. Sinfdan soʻrang: qaysi variant yaxshiroq va nega?</p></details>
   </div>
 </section>
 
@@ -1347,6 +1362,18 @@ $('#s-datamaydon').addEventListener('click', e => {
   $$('#dpitch .pl, #dside button').forEach(x => x.classList.toggle('sel', x === b));
   $('#dinfo').innerHTML = `<span class="lbl">${esc(pos)}</span><div class="k">${esc(n)}</div><p class="t">${esc(t)}</p>`;
 });
+
+/* ---------- DATA funksional modeli ---------- */
+const FUNK = [
+  ['Akademik', '1-oʻrinbosar', 'Boshlangʻich taʼlim, fanlar, tillar, IT va robototexnika, toʻgaraklar, inklyuziv'],
+  ['Tarbiya', 'Oʻrinbosar', 'Bosh tyutor → 6 tyutor. Psixolog, logoped, hamshira, kutubxonachi'],
+  ['Sotuv va marketing', 'Rahbar', 'Marketing: SMM, mobilograf, community. Qabul: 4 sotuv menejeri'],
+  ['Moliya', 'Rahbar', 'Toʻlovlar, qarzlar, budjet. 1 mutaxassis'],
+  ['Operatsiya', 'Oʻrinbosar', 'Oshxona va dietolog, transport, ofis va IT, tozalik, qoʻriqlash, yotoqxona'],
+  ['HR', 'Mutaxassis', 'Ishga olish, shartnoma, moslashuv. Direktorga toʻgʻridan-toʻgʻri']
+];
+$('#funk-tree').innerHTML = tree(fromArr([['CEO, asoschi', 1, -1], ['Maktab direktori', 1, 0], ...FUNK.map(([n, h]) => [n, 1, 1, h])]));
+$('#funk-cards').innerHTML = FUNK.map(([n, h, t], i) => `<div class="card"><span class="lbl">${i + 1} · ${n}</span><p class="small">${t}</p></div>`).join('');
 
 /* ---------- ochiladigan kartalar ---------- */
 function reveal(el, list, names) {
