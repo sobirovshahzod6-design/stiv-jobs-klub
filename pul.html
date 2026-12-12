@@ -1396,6 +1396,7 @@ async function pullKarta() {
   try {
     const list = dedupe(await api('pul_karta?select=id,team,product,price,var_costs,fixed_costs,plan&order=id.desc&limit=30'));
     $('#wall-karta').innerHTML = list.map(r => {
+      r = { ...r, price: Number(r.price) || 0, plan: Number(r.plan) || 0 };
       const vc = costSum(r.var_costs), fc = costSum(r.fixed_costs), { m, be, pr } = calc(r.price, vc, fc, r.plan);
       const fill = isFinite(be) && be > 0 ? Math.min(100, r.plan / be * 100) : (isFinite(be) ? 100 : 0);
       return `<div class="card kcard"><span class="lbl">${esc(r.team)}</span><h3>${esc(r.product)}</h3>
