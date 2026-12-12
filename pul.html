@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pul qayerdan keladi: tannarx, narx, foyda · DATA Biznes Klub</title>
+<meta name="description" content="DATA Biznes Klub: tannarx, oʻzgaruvchan va doimiy xarajat, marja, zararsizlik nuqtasi, chegirma va narx qoʻyish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: Apple keynote — har bo'lim bitta fikr. Sayt rejimida bo'limlar ketma-ket, taqdimot rejimida bittadan 16:9 ekranda. */
+:root{
+  --black:#000; --ink:#1d1d1f; --grey:#f5f5f7; --mute:#86868b; --line:#d2d2d7;
+  --data:#0b2db4; --cyan:#29c5ff; --white:#fff; --good:#30d158;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Manrope",system-ui,"Segoe UI",sans-serif;
+  --u:clamp(5.6px,1vw,12px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* ---------- top bar (sayt rejimi) ---------- */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(0,0,0,.78);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.bar .logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar .logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan)}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.bar nav a{color:#d2d2d7;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.bar nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:10px 18px;background:var(--data);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:rgba(255,255,255,.1)}
+.btn.light{background:#fff;color:var(--ink)}
+
+/* ---------- slides ---------- */
+.slide{position:relative;padding:calc(var(--u)*7) max(16px,calc(var(--u)*7));display:flex;flex-direction:column;justify-content:safe center;min-height:min(70vh,820px);overflow:hidden}
+.slide>.in{width:100%;max-width:calc(var(--u)*120);margin:0 auto;display:flex;flex-direction:column;gap:calc(var(--u)*2.6)}
+.slide.dark{background:var(--black);color:#f5f5f7}
+.slide.grey{background:var(--grey);color:var(--ink)}
+.slide.white{background:#fff;color:var(--ink)}
+.slide.blue{background:var(--data);color:#fff}
+.num{position:absolute;right:max(16px,calc(var(--u)*4));bottom:calc(var(--u)*2.4);font-size:12px;opacity:.45;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+
+.eyebrow{font-size:max(12px,calc(var(--u)*1.25));font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.grey .eyebrow,.white .eyebrow{color:var(--data)}
+.new{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:99px;background:var(--cyan);color:#001b33;font-size:.8em;letter-spacing:.06em;vertical-align:1px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:max(44px,calc(var(--u)*9.5))}
+h2{font-size:max(32px,calc(var(--u)*5.6))}
+h3{font-size:max(19px,calc(var(--u)*2.3));letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{font-size:max(18px,calc(var(--u)*2.3));color:#a1a1a6;max-width:60ch;text-wrap:pretty}
+.grey .lead,.white .lead{color:#515154}
+.blue .lead{color:#cfe0ff}
+.t{font-size:max(15px,calc(var(--u)*1.75))}
+.small{font-size:max(13px,calc(var(--u)*1.35));color:var(--mute)}
+.grad{background:linear-gradient(90deg,#fff 0%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grey .grad,.white .grad{background-image:linear-gradient(90deg,var(--data),#3b7bff)}
+
+.quote{font-size:max(22px,calc(var(--u)*3.4));font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0}
+.quote.xl{font-size:max(28px,calc(var(--u)*5))}
+.who{font-size:max(13px,calc(var(--u)*1.4));color:var(--mute);margin-top:calc(var(--u)*1.2)}
+.post{display:inline-block;font-size:max(11px,calc(var(--u)*1.1));font-weight:700;letter-spacing:.08em;color:var(--mute);border:1px solid currentColor;border-radius:99px;padding:2px 9px}
+
+.grid{display:grid;gap:calc(var(--u)*1.6)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:calc(var(--u)*4);align-items:center}
+.split>*{min-width:0}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+
+.card{border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*2.4);background:#1c1c1e;display:flex;flex-direction:column;gap:6px}
+.grey .card{background:#fff}
+.white .card{background:var(--grey)}
+.blue .card{background:rgba(255,255,255,.1)}
+.card .k{font-size:max(28px,calc(var(--u)*4));font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.card .k.c{color:var(--cyan)}
+.grey .card .k.c,.white .card .k.c{color:var(--data)}
+.card.hl{background:var(--data);color:#fff}
+
+.photo{border-radius:calc(var(--u)*1.8);overflow:hidden;background:#111}
+.photo img{width:100%;height:100%;object-fit:cover}
+figcaption{font-size:max(12px,calc(var(--u)*1.2));color:var(--mute);margin-top:8px}
+
+.rows{display:flex;flex-direction:column;gap:calc(var(--u)*.9)}
+.row{display:grid;grid-template-columns:minmax(70px,calc(var(--u)*13)) 1fr;gap:calc(var(--u)*2);align-items:baseline;padding:calc(var(--u)*1.1) 0;border-top:1px solid rgba(128,128,128,.25)}
+.row b{font-size:max(18px,calc(var(--u)*2.6));letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row.on b{color:var(--cyan)}
+.grey .row.on b,.white .row.on b{color:var(--data)}
+
+/* hero */
+.hero{padding:0;min-height:auto}
+.hero .in{max-width:none;display:grid;grid-template-columns:1.1fr 1fr;gap:0;align-items:stretch}
+.hero .txt{padding:calc(var(--u)*8) max(16px,calc(var(--u)*7));display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2.4);background:var(--data)}
+.hero .pic{background:#fff;display:flex;align-items:flex-end;justify-content:center;min-height:320px}
+.hero .pic img{max-height:88vh;width:auto;object-fit:contain}
+@media (max-width:760px){.hero .in{grid-template-columns:1fr}.hero .pic img{max-height:60vh}}
+
+/* 6 soha */
+.era{border-left:2px solid var(--cyan);padding-left:calc(var(--u)*1.6)}
+.era .y{font-size:max(26px,calc(var(--u)*3.6));font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* 2x2 fokus jadvali */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:max(15px,calc(var(--u)*2));text-align:center}
+.matrix div{padding:calc(var(--u)*1.8) 10px;border-radius:10px;background:#fff}
+.matrix .h{background:transparent;font-weight:700;color:#515154;font-size:.8em}
+.matrix .p{background:var(--data);color:#fff;font-weight:800}
+
+/* feature chips (12 -> 4) */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.chip{position:relative;border-radius:12px;padding:12px 14px;background:#1c1c1e;font-weight:600;font-size:max(14px,calc(var(--u)*1.6));overflow:hidden;display:flex;justify-content:space-between;gap:8px}
+.chip .fill{position:absolute;inset:0;width:0;background:var(--data);transition:width .6s ease;z-index:0}
+.chip span{position:relative;z-index:1}
+.chip .c{font-variant-numeric:tabular-nums;color:var(--cyan)}
+
+/* chorraha */
+.venn{display:flex;justify-content:center;align-items:center;padding:calc(var(--u)*2) 0}
+.venn div{width:calc(var(--u)*24);height:calc(var(--u)*24);min-width:150px;min-height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:20px;font-size:max(13px,calc(var(--u)*1.6))}
+.venn div:first-child{background:rgba(41,197,255,.25);border:2px solid var(--cyan);margin-right:calc(var(--u)*-5)}
+.venn div:last-child{background:rgba(11,45,180,.45);border:2px solid #4f74ff}
+
+/* iPhone: 3 -> 1 */
+.merge{display:flex;justify-content:center;gap:calc(var(--u)*3);flex-wrap:wrap;position:relative;padding:calc(var(--u)*3) 0}
+.merge .d{width:calc(var(--u)*17);min-width:110px;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:max(15px,calc(var(--u)*2));border:2px solid #3a3a3c;transition:transform 1.1s cubic-bezier(.7,0,.2,1),opacity .6s ease 1s}
+.merge .one{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:max(40px,calc(var(--u)*8));font-weight:800;letter-spacing:-.04em;opacity:0;transform:scale(.8);transition:opacity .8s ease 1.4s,transform .8s ease 1.4s;pointer-events:none}
+.active .merge .d:nth-child(1){transform:translateX(calc(var(--u)*20))}
+.active .merge .d:nth-child(3){transform:translateX(calc(var(--u)*-20))}
+.active .merge .d{opacity:0}
+.active .merge .one{opacity:1;transform:none}
+
+/* timers */
+.timer{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:10px 20px;background:#fff;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;font-size:max(16px,calc(var(--u)*2))}
+.timer.run{background:var(--cyan);color:#001b33}
+.timer.done{background:#ff453a;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.phase{border-radius:14px;padding:calc(var(--u)*1.8);background:#1c1c1e;transition:background .3s}
+.phase .s{font-size:max(12px,calc(var(--u)*1.2));font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.phase.on{background:var(--data)}
+
+/* breakout */
+.game{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid #2c2c2e;touch-action:none}
+.game canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.game .go{position:absolute;inset:0;margin:auto;width:max-content;height:max-content}
+
+/* QR */
+.qrbox{display:flex;gap:calc(var(--u)*2.4);align-items:center;flex-wrap:wrap}
+.qr{background:#fff;padding:12px;border-radius:16px;width:calc(var(--u)*20);min-width:150px;aspect-ratio:1}
+.qr img,.qr canvas{width:100%!important;height:auto!important}
+.link{font-weight:700;word-break:break-all;color:var(--cyan)}
+.grey .link,.white .link{color:var(--data)}
+
+.ok{color:var(--good)}
+.no{color:#ff6961}
+
+/* ---------- taqdimot rejimi ---------- */
+body.present{overflow:hidden;cursor:default}
+body.present .bar,body.present .foot{display:none}
+body.present{--u:min(.86vw,1.53vh)}
+body.present .slide{display:none;position:fixed;inset:0;min-height:0;height:100%;overflow:auto}
+body.present .slide.cur{display:flex;animation:in .45s ease both}
+body.present .hero{display:none}
+body.present .hero.cur{display:block}
+body.present .hero .in{height:100%}
+body.present .hero .pic img{max-height:100vh}
+@keyframes in{from{opacity:0;transform:scale(.985)}}
+.hud{display:none;position:fixed;z-index:30;left:0;right:0;bottom:0;height:3px;background:rgba(128,128,128,.25)}
+.hud i{display:block;height:100%;background:var(--cyan);width:0;transition:width .3s}
+body.present .hud{display:block}
+.exit{display:none;position:fixed;z-index:31;top:12px;right:12px;opacity:0;transition:opacity .3s}
+body.present .exit{display:inline-flex}
+body.present:hover .exit{opacity:.6}
+
+/* ---------- telefon sahifalari ---------- */
+.view{display:none;min-height:100vh;background:var(--grey);color:var(--ink);padding:24px 16px 60px}
+.view .box{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.view h2{font-size:30px}
+body.v .deck,body.v .bar,body.v .foot{display:none}
+body.v-mashq #v-mashq,body.v-vazifa #v-vazifa,body.v-goyalar #v-goyalar{display:block}
+.view label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.view input,.view textarea,.view select{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.view textarea{min-height:84px;resize:vertical}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.teams button,.pick button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;font-weight:700;color:var(--ink)}
+.teams button.sel,.pick button.sel{border-color:var(--data);background:var(--data);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.msg{font-weight:700;min-height:1.4em}
+.idea{background:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.idea h3{font-size:22px}
+.idea .meta{font-size:13px;color:#6e6e73}
+.idea .vote{align-self:flex-start}
+.idea .vote.sel{background:var(--good)}
+.wide{max-width:1200px!important}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.foot{background:#000;color:var(--mute);font-size:13px;padding:28px 16px 48px;text-align:center}
+.foot a{color:#d2d2d7}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- startup darsi: qo'shimcha ---------- */
+/* Surat joyi: fayl qo'yilsa rasm chiqadi, bo'lmasa nomi ko'rinadi */
+.ph{position:relative;border-radius:calc(var(--u)*1.8);overflow:hidden;background:repeating-linear-gradient(135deg,rgba(128,128,128,.08) 0 12px,transparent 12px 24px);border:2px dashed rgba(128,128,128,.45);min-height:160px;aspect-ratio:var(--ar,4/3);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}
+.ph span{font-size:max(12px,calc(var(--u)*1.2));color:var(--mute);font-weight:600;line-height:1.35}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.ph.logo{background:#fff;border-style:solid}.ph.logo img{object-fit:contain;padding:8px}
+.ph.sq{--ar:1/1}.ph.tall{--ar:3/4}.ph.wide{--ar:16/9}
+.card .ph{min-height:90px;margin-bottom:6px}
+.g6{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.g6 .card{padding:calc(var(--u)*1.6)}
+.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:760px){.c3,.c4{grid-template-columns:repeat(2,1fr)}}@media (max-width:420px){.c3,.c4{grid-template-columns:1fr}}
+.c4 .ph.wide{--ar:5/2;min-height:70px}.card .ph.sq{--ar:4/3}
+#teens .ph{--ar:16/9}.c4.big .ph.wide{--ar:16/10}
+.g6 h3{font-size:max(16px,calc(var(--u)*1.9))}
+.hero .pic.ph img{width:100%;height:100%;max-height:none;object-fit:cover}
+.hero .pic.ph{border-radius:0;border:0;aspect-ratio:auto;min-height:320px;background-color:#fff}
+
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:calc(var(--u)*1.4)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+@media (max-width:560px){.vs{grid-template-columns:1fr}}
+.bar-h{display:flex;flex-direction:column;gap:8px}
+.bar-h .r{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:12px;align-items:center;font-size:max(14px,calc(var(--u)*1.7))}
+.bar-h .r i{display:block;height:calc(var(--u)*1.8);min-height:12px;border-radius:99px;background:var(--cyan)}
+.white .bar-h .r i,.grey .bar-h .r i{background:var(--data)}
+.bar-h .r b{font-variant-numeric:tabular-nums}
+
+/* savol-javob (takrorlash) */
+.qa{border-radius:14px;background:#1c1c1e;padding:calc(var(--u)*1.6) calc(var(--u)*2)}
+.qa summary{cursor:pointer;font-weight:700;font-size:max(16px,calc(var(--u)*2));list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"? ";color:var(--cyan)}
+.qa[open] summary::before{content:"✓ ";color:var(--good)}
+.qa p{margin-top:8px;color:var(--cyan);font-weight:700;font-size:max(15px,calc(var(--u)*1.8))}
+
+/* jonli g'oyalar va podium */
+.board{display:flex;flex-direction:column;gap:8px}
+.board .it{position:relative;border-radius:12px;background:#1c1c1e;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;overflow:hidden;font-size:max(14px,calc(var(--u)*1.7))}
+.board .it .fill{position:absolute;inset:0;width:0;background:var(--data);transition:width .6s ease}
+.board .it>span{position:relative}
+.board .it .c{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:calc(var(--u)*1.6);align-items:end}
+.podium .p{border-radius:18px 18px 0 0;padding:calc(var(--u)*2);text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.podium .p .m{font-size:max(34px,calc(var(--u)*5))}
+.podium .p1{background:var(--data);min-height:calc(var(--u)*22)}
+.podium .p2{background:#2c2c2e;min-height:calc(var(--u)*18)}
+.podium .p3{background:#1c1c1e;min-height:calc(var(--u)*15)}
+@media (max-width:560px){.podium{grid-template-columns:1fr}}
+
+/* million kalkulyatori */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*3);align-items:start}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.calc label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:max(14px,calc(var(--u)*1.6))}
+.calc label b{color:var(--cyan);font-size:1.3em;font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;accent-color:var(--cyan)}
+.calc .presets{display:flex;flex-wrap:wrap;gap:8px}
+.calc .presets button{border:1px solid #3a3a3c;background:#1c1c1e;color:#fff;border-radius:99px;padding:8px 14px;font-weight:600}
+.calc .presets button.sel{background:var(--data);border-color:var(--data)}
+.res{display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.res .card .k{font-size:max(30px,calc(var(--u)*5))}
+.track{height:14px;border-radius:99px;background:#2c2c2e;overflow:hidden}
+.track i{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+
+.grey .phase{background:#fff;color:var(--ink)}.grey .phase .s{color:var(--data)}
+.phase .ph{--ar:4/3;min-height:0;margin:8px 0;border:0;background:#fff}
+/* telefon: g'oya kartasi */
+body.v-karta #v-karta{display:block}
+/* ---------- tadbirkor darsi: qo'shimcha ---------- */
+body.v-ovoz #v-ovoz,body.v-reja #v-reja{display:block}
+.m6{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4)}
+@media (max-width:760px){.m6{grid-template-columns:repeat(2,1fr)}}
+.m6 .card .k{font-size:max(22px,calc(var(--u)*3))}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.2)}
+.vrow .card{padding:calc(var(--u)*1.1) calc(var(--u)*2)}
+.vstack{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.vrow .card{border-left:4px solid #3a3a3c}
+.vrow .card.t{border-left-color:var(--cyan)}
+.white .vrow .card.t,.grey .vrow .card.t{border-left-color:var(--data)}
+@media (max-width:560px){.vrow{grid-template-columns:1fr}}
+.warn{border-radius:14px;padding:calc(var(--u)*1.8) calc(var(--u)*2.2);background:rgba(255,159,10,.14);border:1px solid rgba(255,159,10,.55);color:#ffd60a;font-weight:600;font-size:max(15px,calc(var(--u)*1.8))}
+.white .warn,.grey .warn{color:#7a4a00;background:#fff4e0}
+.light3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4)}
+@media (max-width:760px){.light3{grid-template-columns:1fr}}
+.light3 .card{border-top:6px solid}
+.light3 .r{border-color:#ff453a}.light3 .y{border-color:#ffd60a}.light3 .g{border-color:#30d158}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:calc(var(--u)*.6);max-width:calc(var(--u)*70)}
+.dots i{aspect-ratio:1;border-radius:50%;background:#3a3a3c;transition:background .4s}
+.active .dots i.six{background:var(--cyan)}
+.deal{background:#fffdf5;color:#1d1d1f;border-radius:6px;padding:calc(var(--u)*3);font-family:Georgia,serif;box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:calc(var(--u)*70)}
+.deal h3{font-family:Georgia,serif;text-align:center;letter-spacing:.1em}
+.deal .fine{font-size:max(11px,calc(var(--u)*1.05));color:#86868b;margin-top:12px;transition:all .6s}
+.deal.open .fine{font-size:max(16px,calc(var(--u)*2));color:#c00;font-weight:700}
+.sign{font-family:"Brush Script MT",cursive;font-size:max(28px,calc(var(--u)*4));border-bottom:1px solid #999;min-width:200px;display:inline-block;color:#0b2db4}
+.lab{display:flex;flex-direction:column;gap:8px}
+.lab{gap:5px!important}.lab .r{display:grid;grid-template-columns:1fr minmax(120px,30%) 3ch;gap:14px;align-items:center;border-radius:10px;background:#1c1c1e;padding:5px 14px;font-size:max(14px,calc(var(--u)*1.7));transition:background .3s}
+.lab .r.ten{background:var(--data)}
+.lab .r.low{opacity:.45}
+.lab input[type=range]{width:100%;accent-color:var(--cyan)}
+.lab .r b{font-variant-numeric:tabular-nums;color:var(--cyan);text-align:right}
+.lab .r.ten b{color:#fff}
+.teamdraw{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2)}
+@media (max-width:760px){.teamdraw{grid-template-columns:1fr 1fr}}
+.teamdraw{gap:8px!important}.teamdraw .card{min-height:0;padding:calc(var(--u)*1.1) calc(var(--u)*1.6)}
+.teamdraw .card h3{transition:opacity .3s}
+.ladder{display:flex;gap:calc(var(--u)*1);align-items:flex-end;flex-wrap:wrap}
+.ladder div{flex:1;min-width:120px;border-radius:14px;padding:calc(var(--u)*1.6);background:#1c1c1e;font-weight:700;font-size:max(14px,calc(var(--u)*1.7))}
+.ladder div:nth-child(1){min-height:calc(var(--u)*6);background:var(--data)}
+.ladder div:nth-child(2){min-height:calc(var(--u)*8)}
+.ladder div:nth-child(3){min-height:calc(var(--u)*10)}
+.ladder div:nth-child(4){min-height:calc(var(--u)*12)}
+.ladder small{display:block;color:var(--mute);font-weight:600;margin-top:4px}
+.mrow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mrow button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font-weight:800;color:var(--ink);font-size:13px;line-height:1.2}
+.mrow button.sel{border-color:var(--data);background:var(--data);color:#fff}
+@media (max-width:420px){.mrow{grid-template-columns:repeat(3,1fr)}}
+.legend{display:flex;gap:18px;font-size:max(13px,calc(var(--u)*1.4));color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars2 .r{grid-template-columns:minmax(120px,30%) 1fr}
+.bars2 .two{display:flex;flex-direction:column;gap:4px}
+.bars2 .two span{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:700}
+.bars2 .two i{height:calc(var(--u)*1.4);min-height:10px;border-radius:99px;width:0;transition:width .6s}
+.bars2 .two i.a{background:var(--cyan)}.bars2 .two i.b{background:#bf5af2}
+/* ---------- shaxsiyat darsi ---------- */
+body.v-sorov #v-sorov,body.v-yol #v-yol{display:block}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pyr div{border-radius:14px;padding:calc(var(--u)*1.4) calc(var(--u)*2);font-weight:800;font-size:max(15px,calc(var(--u)*2))}
+.pyr .top{background:var(--cyan);color:#001b33;width:55%}
+.pyr .me{background:#fff;color:var(--ink);width:70%;font-size:max(20px,calc(var(--u)*3))}
+.pyr .low{background:#2c2c2e;color:#d2d2d7;width:90%}
+.pyr small{display:block;font-weight:600;opacity:.7;font-size:.75em}
+.joy svg{display:block;width:100%;height:calc(var(--u)*19)}
+.mul{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2)}
+.mul .card .k{font-size:max(22px,calc(var(--u)*3))}
+@media (max-width:760px){.mul{grid-template-columns:1fr}}
+.arrow{font-size:max(22px,calc(var(--u)*3));color:var(--cyan);font-weight:800}
+.count100{font-size:max(60px,calc(var(--u)*14));font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1}
+/* ---------- CJM darsi ---------- */
+body.v-sorov #v-sorov,body.v-xarita #v-xarita,body.v-uy #v-uy{display:block}
+.izoh{border-left:3px solid var(--cyan);padding:2px 0 2px calc(var(--u)*1.6);font-size:max(14px,calc(var(--u)*1.5));max-width:90ch}
+.grey .izoh,.white .izoh{border-left-color:var(--data)}
+.izoh summary{cursor:pointer;font-weight:700;color:var(--mute);font-size:max(12px,calc(var(--u)*1.25));list-style:none;width:max-content}
+.izoh summary::-webkit-details-marker{display:none}
+.izoh summary::before{content:"＋ "}
+.izoh[open] summary::before{content:"－ "}
+.izoh p{margin-top:6px;color:#c7c7cc}
+.grey .izoh p,.white .izoh p{color:#515154}
+.blue .izoh{border-left-color:#fff}.blue .izoh p,.blue .izoh summary{color:#cfe0ff}
+.road{display:flex;align-items:flex-start;gap:0;position:relative;margin:calc(var(--u)*2) 0}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--u)*3);height:3px;background:linear-gradient(90deg,var(--data),var(--cyan))}
+.road a{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:inherit;text-decoration:none;min-width:0}
+.road a i{font-style:normal;width:calc(var(--u)*6);height:calc(var(--u)*6);min-width:34px;min-height:34px;border-radius:50%;background:var(--data);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:max(15px,calc(var(--u)*2.2));border:3px solid var(--cyan)}
+.road a b{font-size:max(12px,calc(var(--u)*1.55));line-height:1.15}
+.road a span{font-size:max(11px,calc(var(--u)*1.2));color:var(--mute);line-height:1.2}
+@media (max-width:620px){.road{flex-direction:column;gap:10px}.road::before{display:none}.road a{flex-direction:row;text-align:left}}
+.st-dots{display:flex;gap:6px;align-items:center}
+.st-dots i{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);min-width:8px;min-height:8px;border-radius:50%;background:rgba(128,128,128,.35)}
+.st-dots i.done{background:var(--cyan)}.grey .st-dots i.done,.white .st-dots i.done{background:var(--data)}
+.st-dots i.now{transform:scale(1.7);background:var(--cyan)}.grey .st-dots i.now,.white .st-dots i.now{background:var(--data)}
+.datab{border-radius:14px;padding:calc(var(--u)*1.5) calc(var(--u)*2);background:var(--data);color:#fff;font-size:max(15px,calc(var(--u)*1.75))}
+.datab b{color:#9fe3ff}
+.lbl{font-size:max(11px,calc(var(--u)*1.15));font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.card.bad{border-top:4px solid #ff453a}.card.good{border-top:4px solid var(--good)}
+.map18{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.map18 button{border:0;border-radius:10px;padding:calc(var(--u)*.9) 8px;background:#fff;color:var(--ink);text-align:left;font-weight:700;font-size:max(12px,calc(var(--u)*1.3));line-height:1.15;display:flex;flex-direction:column;gap:3px;min-height:calc(var(--u)*7.4)}
+.map18 button small{color:var(--data);font-weight:800}
+.map18 button.pre{background:#dfe7ff}
+.map18 button.sel{background:var(--data);color:#fff}.map18 button.sel small{color:#9fe3ff}
+@media (max-width:760px){.map18{grid-template-columns:repeat(3,1fr)}}
+.mapd{border-radius:14px;background:#fff;padding:calc(var(--u)*1.5) calc(var(--u)*2);min-height:calc(var(--u)*9)}
+.big2{display:grid;grid-template-columns:var(--a,1fr) var(--b,4fr);gap:6px;align-items:stretch}
+.big2 div{border-radius:14px;padding:calc(var(--u)*2);min-width:0}
+.big2 div:first-child{background:#2c2c2e}.big2 div:last-child{background:var(--data)}
+.big2 b{display:block;font-size:max(30px,calc(var(--u)*6));letter-spacing:-.03em;line-height:1}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:calc(var(--u)*1);align-items:stretch}
+.chain .ar{align-self:center;font-size:max(20px,calc(var(--u)*3));color:var(--cyan);font-weight:800}
+.white .chain .ar,.grey .chain .ar{color:var(--data)}
+@media (max-width:620px){.chain{grid-template-columns:1fr}.chain .ar{transform:rotate(90deg);justify-self:center}}
+.anat{display:grid;grid-template-columns:auto 1fr;gap:0 calc(var(--u)*2);font-size:max(15px,calc(var(--u)*1.85))}
+.anat>*{padding:calc(var(--u)*.85) 0;border-top:1px solid rgba(128,128,128,.25)}
+.anat b{color:var(--cyan);white-space:nowrap}.grey .anat b,.white .anat b{color:var(--data)}
+.tog{display:inline-flex;border-radius:99px;background:#2c2c2e;padding:4px;width:max-content;max-width:100%}
+.tog button{border:0;background:transparent;color:#d2d2d7;padding:8px 18px;border-radius:99px;font-weight:800}
+.tog button.sel{background:#fff;color:var(--ink)}
+.tog button.sel[data-v=bor]{background:var(--good);color:#00230c}
+.tog button.sel[data-v=yoq]{background:#ff453a;color:#fff}
+.story{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.story .card{padding:calc(var(--u)*1.2);font-size:max(13px,calc(var(--u)*1.42));line-height:1.28;gap:4px;min-height:calc(var(--u)*14)}
+.story .card b{font-size:.85em;color:var(--mute)}
+@media (max-width:760px){.story{grid-template-columns:repeat(2,1fr)}}
+.curve{display:block;width:100%;height:calc(var(--u)*11);min-height:70px}
+.ctable{width:100%;border-collapse:collapse;font-size:max(14px,calc(var(--u)*1.65))}
+.ctable th,.ctable td{text-align:left;padding:calc(var(--u)*1) calc(var(--u)*1.2);border-top:1px solid rgba(128,128,128,.3);vertical-align:top}
+.ctable thead th{border-top:0;font-size:max(17px,calc(var(--u)*2.2));letter-spacing:-.01em}
+.ctable tbody th{color:var(--mute);font-weight:600;white-space:nowrap}
+.tscroll{overflow-x:auto}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.rules .card{flex-direction:row;gap:12px;padding:calc(var(--u)*1.3) calc(var(--u)*1.6);align-items:flex-start}
+.rules .n{font-weight:800;font-size:max(22px,calc(var(--u)*3));color:var(--data);line-height:1;min-width:1.1em}
+.dark .rules .n{color:var(--cyan)}
+.rules h3{font-size:max(16px,calc(var(--u)*1.95))}
+.fn{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fn div{background:var(--data);color:#fff;border-radius:8px;padding:calc(var(--u)*.85) 6px;text-align:center;font-weight:800;font-size:max(13px,calc(var(--u)*1.7));min-width:max-content;transition:width .35s;white-space:nowrap}
+.fn div.last{background:var(--good);color:#00230c}
+.fn small{color:var(--mute);font-weight:700;font-size:max(12px,calc(var(--u)*1.3))}
+.fn small.hole{color:#ff6961}
+.src .r{display:grid;grid-template-columns:minmax(130px,24%) 1fr 1fr;gap:12px;align-items:center;font-size:max(14px,calc(var(--u)*1.7))}
+.src .r .h{font-size:.8em;color:var(--mute);font-weight:700}
+.src .b{display:flex;align-items:center;gap:8px;font-weight:800;font-variant-numeric:tabular-nums;min-width:0}
+.src .b i{height:calc(var(--u)*1.8);min-height:10px;border-radius:99px;background:#3a3a3c;width:0;transition:width .7s}
+.src .s i{background:var(--good)}
+.src .s{opacity:0;transition:opacity .5s}.src.open .s{opacity:1}
+.src{display:flex;flex-direction:column;gap:9px}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps5 div{border-radius:12px;background:#fff;color:var(--ink);padding:calc(var(--u)*1.2);font-weight:800;font-size:max(14px,calc(var(--u)*1.7));text-align:center}
+.steps5 div.f{background:var(--data);color:#fff}
+.steps5 small{display:block;font-weight:600;color:#6e6e73;font-size:.76em;margin-top:3px;line-height:1.2}
+.steps5 div.f small{color:#cfe0ff}
+@media (max-width:620px){.steps5{grid-template-columns:1fr}}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.wall .card{gap:4px;padding:calc(var(--u)*1.5)}
+.wall .curve{height:calc(var(--u)*7)}
+body.present .slide{padding-top:calc(var(--u)*3);padding-bottom:calc(var(--u)*3.6)}
+body.present .slide>.in{gap:calc(var(--u)*1.7)}
+body.present .hero>.in{gap:0}
+body.present .qr{width:calc(var(--u)*17);min-width:0}
+body.present .row{padding:calc(var(--u)*.55) 0}
+body.present .rows{gap:calc(var(--u)*.3)}
+body.present .map18 button{min-height:calc(var(--u)*6.2);padding:calc(var(--u)*.6) 8px}
+body.present #s-calc .fn div{padding:calc(var(--u)*.5) 6px}
+body.present #s-calc .res{gap:calc(var(--u)*.8)}
+body.present #s-calc .res .card{padding:calc(var(--u)*1.3)}
+body.present #s-calc .res .card .k{font-size:max(26px,calc(var(--u)*3.6))}
+#s-calc label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}#s-calc label input{grid-column:1/-1}
+.ph{border:0}
+.hero .pic.ph{background:var(--data)}
+.hero .pic.ph span{display:none}
+.hero .pic.ph img{object-fit:contain;object-position:center}
+@media (min-width:761px){.hero .in{grid-template-columns:1fr 1.3fr}}
+.top2{display:grid;grid-template-columns:1fr 1.15fr;gap:calc(var(--u)*3);align-items:center}
+.top2>div:first-child{display:flex;flex-direction:column;gap:calc(var(--u)*1.2);min-width:0}
+.top2 .ph{min-height:0;--ar:3/2}
+body.present .top2 .ph{height:calc(var(--u)*23);justify-self:end}
+.vs3 .ph{align-self:center;min-height:0}
+.vs3{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:calc(var(--u)*1.6);align-items:stretch}
+.qrov{position:relative}
+.qrov .qr{position:absolute;right:10px;bottom:10px;width:calc(var(--u)*15);min-width:120px;padding:8px;border-radius:12px;z-index:2}
+@media (max-width:760px){.top2,.vs3{grid-template-columns:1fr}}
+body.present #b-chastota{gap:2px}body.present #b-chastota .r i{min-height:9px;height:calc(var(--u)*1.1)}
+#xl-open[hidden]{display:none!important}
+#xl-lock[hidden]{display:none}
+.xlbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xlbar input,.xlbar select{font:inherit;font-size:max(13px,calc(var(--u)*1.25));padding:6px 8px;border:1px solid #b7b7b7;border-radius:6px;background:#fff;color:var(--ink);min-width:0;max-width:calc(var(--u)*20)}
+.xlbar input{flex:1;min-width:150px}
+.xls{display:flex;flex-direction:column;height:min(58vh,calc(var(--u)*40));min-height:320px;background:#fff;color:#1d1d1f;border:1px solid #b7b7b7;border-radius:8px;overflow:hidden;font-size:max(12px,calc(var(--u)*1.2));font-family:Calibri,"Segoe UI",system-ui,sans-serif}
+.xls .fx{display:flex;gap:8px;border-bottom:1px solid #d4d4d4;padding:5px 8px;min-height:2.2em;background:#fff}
+.xls .fx b{color:#107c41;font-style:italic}
+.xls .scroll{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain}
+.xls table{border-collapse:separate;border-spacing:0;table-layout:fixed}
+.xls th,.xls td{border-right:1px solid #e1e1e1;border-bottom:1px solid #e1e1e1;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:400}
+.xls thead th{position:sticky;background:#f3f3f3;color:#444;z-index:2}
+.xls thead tr:first-child th{top:0;text-align:center;font-size:.85em;color:#666}
+.xls thead tr:nth-child(2) th{top:1.75em;font-weight:700;color:#fff;background:#107c41}
+.xls td.n,.xls th.n{position:sticky;left:0;background:#f3f3f3;color:#666;text-align:right;z-index:1}
+.xls thead th.n{z-index:3}
+.xls tbody tr{cursor:pointer}
+.xls tbody tr:hover td{background:#e9f5ee}
+.xls tbody tr.sel td{background:#cfe9da}
+.xls td.u{color:#c00;font-weight:700}.xls td.y{color:#b35c00}
+.xls .tabs{display:flex;align-items:center;gap:2px;background:#f3f3f3;border-top:1px solid #d4d4d4;padding:0 6px;overflow-x:auto}
+.xls .tabs button{border:0;background:transparent;color:#444;padding:6px 14px;font:inherit;font-weight:600;white-space:nowrap}
+.xls .tabs button.sel{background:#fff;color:#107c41;box-shadow:inset 0 -3px 0 #107c41}
+.xls .tabs span{margin-left:auto;color:#555;white-space:nowrap;padding:0 6px}
+.stepf{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.stepf .moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.stepf .moods button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;font-size:22px}
+.stepf .moods button.sel{border-color:var(--data);background:#dfe7ff}
+.stepf p{margin:0;font-size:13px;color:#6e6e73}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* ---------- tuzilma darsi ---------- */
+body.v-sorov #v-sorov,body.v-tuzilma #v-tuzilma,body.v-yoriqnoma #v-yoriqnoma,body.v-xulosa #v-xulosa,body.v-uy #v-uy{display:block}
+/* futbol maydoni */
+.pitch{position:relative;aspect-ratio:105/68;border-radius:calc(var(--u)*1.6);background:repeating-linear-gradient(90deg,#1f7a3a 0 9.09%,#22853f 9.09% 18.18%);border:3px solid rgba(255,255,255,.85);overflow:hidden}
+.pitch::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.7)}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;border:2px solid rgba(255,255,255,.7);border-radius:50%;transform:translate(-50%,-50%)}
+.pitch .box{position:absolute;top:22%;bottom:22%;width:14%;border:2px solid rgba(255,255,255,.7)}
+.pitch .box.l{left:-2px;border-left:0}.pitch .box.r{right:-2px;border-right:0}
+.pitch .pl{position:absolute;z-index:2;transform:translate(-50%,-50%);border:3px solid #fff;background:var(--data);color:#fff;border-radius:99px;padding:calc(var(--u)*.5) calc(var(--u)*1.1);font-weight:800;font-size:max(11px,calc(var(--u)*1.25));white-space:nowrap;transition:transform .2s,background .2s}
+.pitch .pl:hover{transform:translate(-50%,-50%) scale(1.08)}
+.pitch .pl.sel{background:var(--cyan);color:#001b33}
+.pitch .pl.cap{background:#ffd60a;color:#1d1d1f}
+.pitch .pl.empty{background:rgba(0,0,0,.25);border-style:dashed;color:#fff}
+.pitch .pl.empty.sel{background:#ff453a}
+.pitch.mini .pl{font-size:0;padding:0;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);min-width:14px;min-height:14px;pointer-events:none}
+.pitch.mini .pl.cap{background:#ffd60a}
+.side{display:flex;flex-wrap:wrap;gap:6px}
+.side button{border:2px solid #3a3a3c;background:#1c1c1e;color:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:max(13px,calc(var(--u)*1.45))}
+.side button.sel{background:var(--cyan);border-color:var(--cyan);color:#001b33}
+.pinfo{border-radius:14px;background:#1c1c1e;padding:calc(var(--u)*2);min-height:calc(var(--u)*16);display:flex;flex-direction:column;gap:6px}
+.pinfo .k{font-size:max(24px,calc(var(--u)*3.4));font-weight:800;color:var(--cyan);letter-spacing:-.02em;line-height:1.05}
+/* tashkiliy daraxt */
+.treebox{overflow-x:auto;padding:4px 0}
+.tree ul{position:relative;display:flex;justify-content:safe center;margin:0;padding:calc(var(--u)*1.6) 0 0}
+.tree>ul{padding-top:0}
+.tree li{list-style:none;position:relative;padding:calc(var(--u)*1.6) 3px 0;text-align:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:calc(var(--u)*1.6);border-top:2px solid #6e6e73}
+.tree li::after{right:auto;left:50%;border-left:2px solid #6e6e73}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:2px solid #6e6e73;border-radius:0 6px 0 0}
+.tree li:first-child::after{border-radius:6px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:calc(var(--u)*1.6);border-left:2px solid #6e6e73}
+.tree span{display:inline-flex;flex-direction:column;align-items:center;padding:calc(var(--u)*.6) calc(var(--u)*1.1);border-radius:9px;background:var(--data);color:#fff;font-weight:700;font-size:max(12px,calc(var(--u)*1.35));line-height:1.15;white-space:nowrap}
+.tree span small{font-weight:600;color:#9fe3ff;font-size:.82em}
+.tree>ul>li>span{background:var(--cyan);color:#001b33}.tree>ul>li>span small{color:#0b2db4}
+.view .tree span{font-size:12px;padding:5px 8px}
+.wall .tree span{font-size:max(10px,calc(var(--u)*1.05));padding:3px 6px}
+.grow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grow button{border:2px solid #3a3a3c;background:#1c1c1e;color:#fff;border-radius:99px;padding:8px 16px;font-weight:800}
+.grow button.sel{background:var(--data);border-color:var(--data)}
+.grey .grow button{background:#fff;color:var(--ink);border-color:var(--line)}
+.grey .grow button.sel{background:var(--data);color:#fff;border-color:var(--data)}
+/* ochiladigan kartalar (oila / jamoa) */
+.rvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.rv{position:relative;border:0;text-align:left;border-radius:14px;background:#1c1c1e;color:#fff;padding:calc(var(--u)*1.5) calc(var(--u)*1.8);font-weight:700;font-size:max(15px,calc(var(--u)*1.8));line-height:1.25;display:flex;flex-direction:column;gap:8px;min-height:calc(var(--u)*11);transition:background .3s}
+.grey .rv{background:#fff;color:var(--ink)}
+.rv em{font-style:normal;font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.rv.show em{opacity:1}
+.rv.show.a{background:#5e2a1f;color:#fff}.rv.show.b{background:var(--data);color:#fff}.rv.show.c{background:#1f5e34;color:#fff}
+.rv::after{content:"?";position:absolute;right:12px;top:8px;color:var(--mute);font-weight:800}
+.rv.show::after{content:""}
+/* tartib oʻyini */
+.order{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:760px){.order{grid-template-columns:1fr 1fr}}
+.order button{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:calc(var(--u)*1.4);font-weight:800;font-size:max(14px,calc(var(--u)*1.7));text-align:left;display:flex;gap:10px;align-items:center;min-height:calc(var(--u)*7)}
+.order button i{font-style:normal;flex:none;width:2em;height:2em;border-radius:50%;background:var(--grey);display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.order button.ok{background:var(--data);border-color:var(--data);color:#fff}
+.order button.ok i{background:var(--cyan);color:#001b33}
+.order button.bad{animation:shake .4s;border-color:#ff453a}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* shartnomadagi xatolar */
+.deal .cl{display:block;width:100%;text-align:left;border:0;background:transparent;font-family:Georgia,serif;font-size:max(14px,calc(var(--u)*1.55));padding:calc(var(--u)*.55) 8px;border-bottom:1px dashed #ccc;color:#1d1d1f;border-radius:4px}
+.deal .cl:hover{background:#fff3c4}
+.deal .cl.x{background:#ffe5e3}.deal .cl.x .tx{text-decoration:line-through;text-decoration-color:#c00}
+.deal .cl.v{background:#e3f7e8}
+.deal .cl small{display:inline;margin-left:10px;font-family:var(--font);font-weight:700;color:#c00;font-size:.85em;margin-top:2px}
+.deal .cl.v small{color:#1f7a3a}
+.score{font-size:max(40px,calc(var(--u)*7));font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1;font-variant-numeric:tabular-nums}
+/* telefon: qator qoʻshiladigan forma */
+.rowf{display:grid;grid-template-columns:1fr 64px;gap:6px;background:#fff;border-radius:12px;padding:10px}
+.rowf select{grid-column:1/-1}
+.rowf .del{grid-column:1/-1;justify-self:end;border:0;background:none;color:#c00;font-weight:700;padding:0}
+.jobcard ol{margin:0;padding-left:1.2em}
+.jobcard ol li{margin:2px 0}
+.tz-ph{width:auto!important;min-height:0!important;justify-self:end;align-self:start}
+body.present .top2 .ph.tz-ph{height:calc(var(--u)*24)}
+body.present .ph.tz-ph.tz-s{height:calc(var(--u)*13)}
+body.present .ph.tz-ph.tz-m{height:calc(var(--u)*17)}
+body.present .ph.tz-ph.tz-l{height:calc(var(--u)*22)}
+.ctable th .ph{margin-bottom:8px}
+.funk{grid-template-columns:repeat(6,1fr);gap:6px}
+.funk .card{padding:calc(var(--u)*1.2);gap:4px}
+.funk .small{line-height:1.3}
+.crisis{grid-template-columns:repeat(5,1fr);gap:8px}
+/* oʻqish: proyektor uchun kontrast va oʻlcham */
+.grey .small,.white .small{color:#515154}
+.dark .small{color:#a1a1a6}
+body.present .small{font-size:max(15px,calc(var(--u)*1.5))}
+body.present .num{font-size:max(14px,calc(var(--u)*1.3));opacity:.6}
+body.present .izoh:not([open]){display:none}
+.hero .in{grid-template-columns:1.25fr 1fr}
+/* bosqichma-bosqich ochilish */
+[data-step]{transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),filter .5s}
+body.present [data-step]:not(.on){opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px);pointer-events:none}
+/* inqiroz */
+.crisis-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.clock{font-size:max(44px,calc(var(--u)*7.5));font-weight:800;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums;color:#fff}
+.loss{text-align:right;font-weight:700;color:#ff6b5e;font-size:max(15px,calc(var(--u)*1.6))}
+.loss b{display:block;white-space:nowrap;font-size:max(30px,calc(var(--u)*4.6));letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.crisis .card{background:#1c1c1e;border:1px solid #2c2c2e;border-top:0;position:relative}
+.crisis .card .t{font-size:max(13px,calc(var(--u)*1.3));color:#ff6b5e;font-weight:700;font-variant-numeric:tabular-nums}
+.crisis .card .t::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#ff3b30;margin-right:.45em;vertical-align:.08em;box-shadow:0 0 12px #ff3b30}
+.slide.boom{animation:quake .55s cubic-bezier(.36,.07,.19,.97) both}
+.slide.boom::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(255,59,48,.28));animation:redglow 1.4s ease-out both}
+.slide.boom h2{color:#ff6b5e;transition:color .3s}
+@keyframes quake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+@keyframes redglow{from{opacity:0}30%{opacity:1}to{opacity:.6}}
+/* shartnoma: XATO muhri */
+.deal .cl{position:relative}
+.stamp{position:absolute;right:-6px;top:-8px;font-style:normal;font-weight:900;letter-spacing:.12em;color:#ff3b30;border:3px solid #ff3b30;border-radius:6px;padding:1px 8px;font-size:max(13px,calc(var(--u)*1.35));transform:rotate(-10deg);animation:stamp .35s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;background:rgba(255,255,255,.85)}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(2.4)}}
+.score.win{animation:pulse .6s ease 2;color:#30d158}
+/* yakun: toʻliq ekran stadion */
+.slide.bleed{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 45%,rgba(0,0,0,.15) 100%),url(img/tz/stadion.jpg) center/cover no-repeat}
+.bleed .quote{max-width:16ch}
+/* tirik maydon */
+.pitch .pl{animation:bob 2.6s ease-in-out infinite}
+.pitch .pl:nth-child(3n){animation-delay:-.9s}.pitch .pl:nth-child(3n+1){animation-delay:-1.7s}.pitch .pl:nth-child(4n){animation-duration:3.1s}
+@keyframes bob{50%{translate:0 -4px}}
+#xpitch .pl{transition:left .9s cubic-bezier(.16,1,.3,1),top .9s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s,box-shadow .3s;cursor:default}
+#xpitch .pl:hover{transform:translate(-50%,-50%)}
+#xpitch .pl.opp{background:#ff3b30;font-size:0;padding:0;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4)}
+#xpitch .pl.has{box-shadow:0 0 0 4px rgba(42,195,255,.55),0 6px 18px rgba(0,0,0,.4)}
+#xpitch .pl.wrong{border-color:#ff453a;border-style:dashed;background:#5c1a16}
+#xpitch .pl.ok{border-color:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.45)}
+.ball{position:absolute;z-index:5;left:10%;top:50%;width:calc(var(--u)*1.7);min-width:12px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 45%,#cfcfcf 70%,#8e8e93);border:2px solid #1d1d1f;transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.3,.7,.3,1),top .5s cubic-bezier(.3,.7,.3,1);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.gol{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;font-size:max(48px,calc(var(--u)*10));font-weight:900;letter-spacing:-.04em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+.gol.show{animation:golf 1.6s cubic-bezier(.16,1,.3,1) both}.gol.bad{color:#ff6b5e;font-size:max(30px,calc(var(--u)*6))}
+@keyframes golf{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.xboard{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);background:#1c1c1e;border:1px solid #2c2c2e;border-radius:14px;padding:calc(var(--u)*1.2)}
+.xboard span{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:max(13px,calc(var(--u)*1.3));color:#a1a1a6}
+.xboard b{font-size:max(40px,calc(var(--u)*6));font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#fff;transition:color .3s}
+.xboard b.up{animation:pulse .5s ease 2}.xboard b.a{color:#ff6b5e}
+.xboard i{font-style:normal;font-size:max(32px,calc(var(--u)*4.5));color:#636366}
+#x-cap{gap:8px}#x-cap .biz{border-radius:10px;background:rgba(10,47,184,.35);border:1px solid rgba(42,195,255,.35);padding:calc(var(--u)*1) calc(var(--u)*1.3);font-size:max(15px,calc(var(--u)*1.5));color:#e5f6ff}
+#x-cap .biz b{color:#9fe3ff}
+#x-cap.swap{animation:in .45s cubic-bezier(.16,1,.3,1) both}
+body.present #s-xaos .pitch{width:100%}
+/* oilaviy chat */
+.chatwrap{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:calc(var(--u)*3);align-items:start}
+.phone{background:#0e1621;border:1px solid #2c2c2e;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:calc(var(--u)*40);min-height:380px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.phone .top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#17212b;border-bottom:1px solid #101921}
+.phone .top i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ac3ff,#0a2fb8);flex:none}
+.phone .top b{display:block;font-size:max(15px,calc(var(--u)*1.45))}.phone .top span{font-size:max(12px,calc(var(--u)*1.15));color:#6c7883}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px;overflow:hidden}
+.msg{align-self:flex-start;max-width:86%;background:#182533;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:max(15px,calc(var(--u)*1.5));line-height:1.35;color:#f5f5f7}
+.msg b{display:block;font-size:.8em;margin-bottom:2px}
+.msg .tm{float:right;margin:6px 0 0 10px;font-size:.7em;color:#6c7883}
+.msg.sys{align-self:center;background:rgba(255,59,48,.16);color:#ff8a80;border-radius:99px;font-weight:700;font-size:max(13px,calc(var(--u)*1.3));padding:5px 14px}
+.msg.sys.grey{background:rgba(255,255,255,.08);color:#8e9aa6}
+body.present .msgs [data-step]:not(.on){display:none}
+.msgs .on{animation:pop .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.fam .card{padding:calc(var(--u)*1.4) calc(var(--u)*1.8)}
+/* egasiz vazifalar */
+.tasks{grid-template-columns:repeat(4,1fr);gap:10px}
+.task{background:#1c1c1e;border:2px solid #2c2c2e;border-radius:16px;padding:calc(var(--u)*1.6);display:flex;flex-direction:column;gap:10px;position:relative;transition:border-color .4s,background .4s}
+.task h3{font-size:max(17px,calc(var(--u)*2))}
+.task .ex{font-style:italic;color:#c7c7cc;font-size:max(14px,calc(var(--u)*1.45));background:#2c2c2e;border-radius:12px 12px 12px 4px;padding:8px 10px}
+.task .ex b{font-style:normal;color:#8e8e93;font-size:.85em;display:block}
+.task .fail{color:#ff6b5e;font-weight:700;font-size:max(14px,calc(var(--u)*1.45))}
+.task .stamp2{position:absolute;right:10px;top:-14px;font-weight:900;letter-spacing:.1em;color:#ff3b30;border:3px solid #ff3b30;border-radius:6px;padding:1px 8px;font-size:max(12px,calc(var(--u)*1.2));transform:rotate(-8deg);background:rgba(0,0,0,.6)}
+.task .stamp2.on{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) both}
+.task .own{border-radius:12px;background:rgba(48,209,88,.14);border:1px solid rgba(48,209,88,.5);padding:8px 10px;font-weight:700;color:#7ee2a0;font-size:max(14px,calc(var(--u)*1.45))}
+.task .own span{display:block;font-weight:500;color:#c7f5d6;font-size:.9em}
+.task:has(.own.on){border-color:#30d158;background:#132018}
+.task:has(.own.on) .stamp2{opacity:0;transition:opacity .3s}
+@media (max-width:900px){.tasks{grid-template-columns:1fr 1fr}.chatwrap{grid-template-columns:1fr}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){[data-step]{filter:none!important}}
+.crisis .card{border-top:3px solid #ff6b5e}
+@media (max-width:900px){.crisis{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.funk{grid-template-columns:repeat(2,1fr)}}
+.rows.nar .row{grid-template-columns:2em 1fr;gap:calc(var(--u)*1.2)}
+body.present .ctable th,body.present .ctable td{padding-top:calc(var(--u)*.7);padding-bottom:calc(var(--u)*.7)}
+body.present .deal{padding:calc(var(--u)*2) calc(var(--u)*2.4)}
+body.present #s-maydon .pitch,body.present #s-datamaydon .pitch{width:min(100%,calc(var(--u)*52))}
+/* ---------- pul darsi ---------- */
+body.v-karta #v-karta{display:block}
+.stack{display:flex;height:calc(var(--u)*10);min-height:64px;border-radius:14px;overflow:hidden;background:#1c1c1e}
+.stack span{flex:0 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 10px;font-weight:700;color:#fff;font-size:max(12px,calc(var(--u)*1.3));line-height:1.15;white-space:nowrap;overflow:hidden;transition:flex-grow .9s cubic-bezier(.16,1,.3,1),opacity .4s}
+.stack span b{font-size:max(16px,calc(var(--u)*2.2));font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body.present .stack [data-step]:not(.on){flex-grow:0!important;opacity:0;transform:none;filter:none;padding:0}
+.loss.cash{color:#a1a1a6}.loss.cash b{color:#fff;transition:color .3s}
+.loss.cash.pos b{color:#30d158}.loss.cash.neg b{color:#ff453a}
+.crisis.c4x{grid-template-columns:repeat(4,1fr)}
+.crisis .card.plus{border-top-color:#30d158}
+.crisis .card.plus .t{color:#30d158}.crisis .card.plus .t::before{background:#30d158;box-shadow:0 0 12px #30d158}
+.receipt{background:#fffdf5;color:#1d1d1f;border-radius:6px 6px 0 0;padding:calc(var(--u)*2) calc(var(--u)*2.4) calc(var(--u)*2.6);box-shadow:0 18px 40px rgba(0,0,0,.18);font-family:ui-monospace,Menlo,Consolas,monospace;position:relative;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 10px repeat-x}
+.receipt .rh{text-align:center;font-weight:800;letter-spacing:.12em;font-size:max(13px,calc(var(--u)*1.4));border-bottom:2px dashed #999;padding-bottom:8px;margin-bottom:6px}
+.rl,.rt{display:flex;justify-content:space-between;gap:12px;padding:calc(var(--u)*.55) 6px;font-size:max(14px,calc(var(--u)*1.6));border-bottom:1px dashed #ddd}
+.rl b,.rt b{font-variant-numeric:tabular-nums}
+.rl.miss{color:#c00;background:#ffe9e6;font-weight:700}
+.rt{border:0;border-top:2px solid #1d1d1f;margin-top:8px;font-weight:800;font-size:max(18px,calc(var(--u)*2.4))}
+.mini-bars{display:flex;align-items:flex-end;gap:6px;height:calc(var(--u)*7);margin-top:8px}
+.mini-bars i{flex:1;background:var(--cyan);border-radius:4px 4px 0 0}
+.mini-bars.f i{height:70%;background:#ff9f0a}
+.formula{display:flex;align-items:center;gap:calc(var(--u)*1.6);flex-wrap:wrap;font-size:max(28px,calc(var(--u)*4.4));font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.formula i{font-style:normal;color:#636366}.formula b{color:var(--cyan)}
+.dots{display:grid;grid-template-columns:repeat(50,1fr);gap:3px;max-width:calc(var(--u)*100)}
+#s-crisis-fix,.crisis-top .clock{white-space:nowrap}
+.dots i{aspect-ratio:1;border-radius:2px;border:1px solid #3a3a3c;transition:background .2s}
+.dotsw.on .dots i.fill,body:not(.present) .dots i.fill{background:var(--cyan);border-color:var(--cyan)}
+.dotsw.on .dots i.gap,body:not(.present) .dots i.gap{border-color:#ff453a;background:rgba(255,69,58,.25);transition-delay:1.4s!important}
+.rv.show.v{background:var(--data);color:#fff}.rv.show.d{background:#a35a00;color:#fff}
+.kalk{display:grid;grid-template-columns:1fr 1.7fr;gap:calc(var(--u)*3);align-items:start}
+.kctl{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.kctl label,.disc{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:max(14px,calc(var(--u)*1.5));color:#a1a1a6}
+.kctl output,.disc output{color:#fff;font-size:max(17px,calc(var(--u)*1.9));font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan);height:22px;margin:0;cursor:pointer}
+.kpre{display:flex;flex-wrap:wrap;gap:6px}
+.kpre button{border:2px solid #3a3a3c;background:#1c1c1e;color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:max(13px,calc(var(--u)*1.35))}
+.kpre button.sel{background:var(--cyan);border-color:var(--cyan);color:#001b33}
+.kres{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.kres>div{background:#1c1c1e;border-radius:14px;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);display:flex;flex-direction:column;gap:2px}
+.kres b{font-size:max(22px,calc(var(--u)*3.4));font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05;transition:color .3s}
+.kres b.pos{color:#30d158}.kres b.neg{color:#ff453a}
+#k-svg{width:100%;height:auto;display:block;margin:8px 0}
+#k-svg text{font:600 12px var(--font);fill:#8e8e93}
+.dbig{font-size:max(44px,calc(var(--u)*8));font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--cyan)}
+.dbig small{display:block;font-size:max(15px,calc(var(--u)*1.6));letter-spacing:0;color:#a1a1a6;font-weight:600;margin-top:6px}
+.dbig.neg{color:#ff453a}
+.cakes{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:calc(var(--u)*24)}
+.cakes span{font-size:max(22px,calc(var(--u)*3));line-height:1;animation:pop .35s cubic-bezier(.16,1,.3,1) both}
+.cakes span.old{filter:grayscale(1);opacity:.5}
+.sheet{border-collapse:collapse;font-size:max(15px,calc(var(--u)*1.7));width:100%;max-width:calc(var(--u)*90);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.sheet th{background:#f1f3f4;color:#5f6368;font-weight:600;border:1px solid #dadce0;padding:4px 10px;font-size:.8em}
+.sheet td{border:1px solid #dadce0;padding:calc(var(--u)*.7) 12px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.sheet td.m{color:#9aa0a6;font-style:italic}
+.sheet tr.f td{background:#e8f0fe}.sheet code{color:#188038;font-weight:700}
+.sheet td.neg{color:#d93025}
+.cl-rows{display:flex;flex-direction:column;gap:6px}
+.cl{display:grid;grid-template-columns:1fr 120px 36px;gap:6px}
+.cl button{border:0;background:#fff;border-radius:12px;color:#c00;font-weight:800}
+.addb{background:#fff!important;color:var(--ink)!important;align-self:flex-start}
+.cres{background:#fff;border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cres div{display:flex;flex-direction:column}.cres span{font-size:12px;color:#6e6e73;font-weight:700}.cres b{font-size:22px;font-variant-numeric:tabular-nums}
+.cres .pos{color:#1f7a3a}.cres .neg{color:#c00}
+.kcard .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:6px}
+.kcard .kv span{font-size:max(11px,calc(var(--u)*1.1));color:#8e8e93;font-weight:700;display:block}
+.kcard .kv b{font-size:max(17px,calc(var(--u)*2.1));font-variant-numeric:tabular-nums}
+.kcard .pbar{height:8px;border-radius:99px;background:#2c2c2e;overflow:hidden;margin-top:6px}.kcard .pbar i{display:block;height:100%;background:var(--cyan)}
+.pos{color:#30d158}.neg{color:#ff453a}
+.slide.pulbleed{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.2) 100%),url(img/pul/bozor.jpg) center/cover no-repeat}
+#s-inqiroz h2{font-size:max(28px,calc(var(--u)*4.4))}#s-inqiroz .clock{font-size:max(36px,calc(var(--u)*6))}#s-inqiroz .crisis-top>div:first-child{flex:1;min-width:0}
+@media (max-width:900px){.crisis.c4x{grid-template-columns:1fr 1fr}.kalk{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <span class="logo"><i></i>DATA Biznes Klub</span>
+  <nav aria-label="Boʻlimlar">
+    <a href="#s-kirish">Kirish</a>
+    <a href="#s-inqiroz">Malikaning dekabri</a>
+    <a href="#s-tannarx">Tannarx</a>
+    <a href="#s-turlar">Xarajat turlari</a>
+    <a href="#s-marja">Zararsizlik nuqtasi</a>
+    <a href="#s-kalk">Kalkulyator</a>
+    <a href="#s-chegirma">Chegirma</a>
+    <a href="#s-narx">Narx qoʻyish</a>
+    <a href="#s-uy">Uyga vazifa</a>
+    <a href="tuzilma.html">← Tuzilma darsi</a>
+  </nav>
+  <button class="btn" id="go-present" title="Klaviatura: P">▶ Taqdimot</button>
+</header>
+
+<main class="deck" id="deck">
+<section class="slide hero dark">
+  <div class="in">
+    <div class="txt">
+      <span class="eyebrow">DATA Biznes Klub · 7–10-sinflar</span>
+      <h1 style="font-size:max(36px,calc(var(--u)*5.6))">Rekord darajada sotdi. Nega zarar qildi?</h1>
+      <p class="lead" style="color:#fff;font-weight:700">Bugun pul qayerdan kelib, qayerga ketishini hisoblaymiz: tannarx, narx va foyda.</p>
+      <p class="small" style="color:#9fb6ff">Shahzod Sobirov · DATA asoschisi</p>
+    </div>
+    <div class="pic" style="background:#000;align-items:stretch"><img src="img/pul/tort.jpg" alt="Qandolatchilik vitrinasidagi tortlar" style="width:100%;height:100%;max-height:none;object-fit:cover"></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="in">
+    <span class="eyebrow">Bugun</span>
+    <h2>2 soat, 5 parda</h2>
+    <div class="rows">
+      <div class="row"><b>15 daq</b><p class="t"><strong>Kirish.</strong> Soʻrovnoma va «narx ichida nima bor?» oʻyini</p></div>
+      <div class="row"><b>10 daq</b><p class="t"><strong>Kulminatsiya.</strong> Malikaning dekabri: rekord sotuv va boʻm-boʻsh kassa</p></div>
+      <div class="row"><b>60 daq</b><p class="t"><strong>Yechim.</strong> Tannarx · ikki xil xarajat · zararsizlik nuqtasi · kalkulyator · chegirma · narx qoʻyish</p></div>
+      <div class="row"><b>20 daq</b><p class="t"><strong>Chiqish.</strong> Yarmarka mahsulotingiz uchun tannarx kartasi. Malikani qutqaring</p></div>
+      <div class="row on"><b>15 daq</b><p class="t"><strong>Xulosa — sizdan.</strong> Qayta soʻrovnoma, jonli devor, uyga vazifa</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide grey" id="s-kirish">
+  <div class="in">
+    <span class="eyebrow">Oʻtgan dars · Tuzilma</span>
+    <div class="top2"><div><h2>Jamoa tuzildi. Endi u pul topishi kerak.</h2><p class="lead">Samarqand savdogari ham 150 yil oldin har kuni uchta savolga javob bergan. Bugun ham savollar oʻsha-oʻsha.</p></div><div class="ph tz-ph tz-l" data-src="img/pul/registon.jpg" data-cap="Samarqand, Registon bozori, XIX asr"></div></div>
+    <div class="grid c3">
+      <div class="card"><div class="k c">1</div><h3>Qanchaga tushdi?</h3><p class="small">Tannarx: bitta mahsulotga ketgan pul</p></div>
+      <div class="card"><div class="k c">2</div><h3>Qanchaga sotaman?</h3><p class="small">Narx: mijoz toʻlaydigan pul</p></div>
+      <div class="card hl"><div class="k">3</div><h3 style="color:#fff">Qancha qoladi?</h3><p class="small" style="color:#cfe0ff">Foyda. Uni koʻpchilik notoʻgʻri hisoblaydi. Bugun nima uchun shunday boʻlishini koʻramiz</p></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Uyga vazifani qisqa eslang: 2–3 oʻquvchi intervyu natijasini 30 soniyada aytadi. Keyin koʻprik: «Jamoa — xarajat. Har xodim, har ijara — pul. Pul qayerdan keladi?» Surat: Aleksandr Kun, «Turkiston albomi», 1871–72-yillar, Public domain.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-sorov">
+  <div class="in">
+    <span class="eyebrow">Telefonni oling · 1 daqiqa · anonim</span>
+    <h2>Malika tortni 200 000 soʻmga sotadi. Bitta tortdan unga qancha qoladi?</h2>
+    <div class="split">
+      <div class="bar-h" id="b-sorov"></div>
+      <div class="qrbox"><div class="qr" data-qr="sorov1"></div><div><p class="small" id="sorov-info">Natija shu yerda chiqadi</p><p class="link small" data-href="sorov1"></p></div></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Toʻgʻri javobni aytmang. Dars oxirida xuddi shu savolni yana beramiz va natijalarni solishtiramiz. Dekabr oyida toʻgʻri javob — «zarar koʻradi»: har tortdan oʻrtacha 20 000 soʻm.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-kofe">
+  <div class="in">
+    <span class="eyebrow">Oʻyin · har bosishdan oldin sinf taxmin qiladi</span>
+    <h2>25 000 soʻmlik kofe. Pul kimga ketadi?</h2>
+    <div class="stack" aria-label="Kofe narxining tarkibi">
+      <span data-step="1" style="flex-grow:3000;background:#7a4a2a">Kofe doni<b>3 000</b></span>
+      <span data-step="2" style="flex-grow:2500;background:#9a8f80">Sut<b>2 500</b></span>
+      <span data-step="3" style="flex-grow:1500;background:#5a5a5e">Stakan<b>1 500</b></span>
+      <span data-step="4" style="flex-grow:5000;background:#0b2db4">Barista maoshi<b>5 000</b></span>
+      <span data-step="5" style="flex-grow:5500;background:#3b5bdb">Ijara va svet<b>5 500</b></span>
+      <span data-step="6" style="flex-grow:3000;background:#6e6e73">Soliq va boshqa<b>3 000</b></span>
+      <span data-step="7" style="flex-grow:4500;background:#30d158;color:#002b0e">Foyda<b>4 500</b></span>
+    </div>
+    <div class="grid c3" data-step="8">
+      <div class="card"><div class="k c">7 000</div><h3>Stakan ichidagi narsa</h3><p class="small">Mijoz koʻradigan va ichadigan qismi — 28%</p></div>
+      <div class="card"><div class="k c">13 500</div><h3>Koʻrinmaydigan xarajat</h3><p class="small">Odamlar, joy, soliq — 54%</p></div>
+      <div class="card hl"><div class="k">4 500</div><h3 style="color:#fff">Egasiga qoladi</h3><p class="small" style="color:#cfe0ff">18%. Shundan kofexonani yangilash va oʻstirish uchun pul ajratadi</p></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Raqamlar oʻylab topilgan, taxminiy misol. Har bosishdan oldin soʻrang: «Keyingi boʻlak nima va qancha?» Eng koʻp taxmin qilinadigan xato: «Kofe 25 000 turadi, demak 20 000 foyda». Asosiy fikr: narxning katta qismi mijozga koʻrinmaydi.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-inqiroz">
+  <div class="in">
+    <div class="crisis-top">
+      <div><span class="eyebrow" style="color:#ff6b5e">Malikaning tort doʻkoni · 4 xodim · bosing</span><h2>Dekabr — rekord oy. 300 ta tort sotildi.</h2></div>
+      <div style="display:flex;gap:calc(var(--u)*4);align-items:flex-end"><div class="loss cash">Kassada<b><span class="lossn">0</span> soʻm</b></div><div class="clock" data-start="1-dek">1-dek</div></div>
+    </div>
+    <div class="grid crisis c4x">
+      <div class="card plus" data-step="1" data-time="31-dek" data-loss="60000000"><span class="t">+ 60 000 000</span><h3>Rekord tushum!</h3><p class="small">300 tort × 200 000 soʻm. Malika xursand</p></div>
+      <div class="card" data-step="2" data-loss="-4000000"><span class="t">− 4 000 000</span><h3>Yangi yil aksiyasi</h3><p class="small">100 ta tortga 20% chegirma. «Mijozlar koʻpaysin»</p></div>
+      <div class="card" data-step="3" data-loss="-27000000"><span class="t">− 27 000 000</span><h3>Masalliqlar</h3><p class="small">Un, sariyogʻ, qaymoq, tuxum. Har tortga 90 000</p></div>
+      <div class="card" data-step="4" data-loss="-3000000"><span class="t">− 3 000 000</span><h3>Qutilar</h3><p class="small">Har tortga 10 000. «Buni hisoblamagan edim»</p></div>
+      <div class="card" data-step="5" data-loss="-6000000"><span class="t">− 6 000 000</span><h3>Kuryer</h3><p class="small">Har yetkazishga 20 000</p></div>
+      <div class="card" data-step="6" data-loss="-8000000"><span class="t">− 8 000 000</span><h3>Ijara</h3><p class="small">Sotuv boʻlsa ham, boʻlmasa ham</p></div>
+      <div class="card" data-step="7" data-loss="-14000000" data-boom><span class="t">− 14 000 000</span><h3>4 xodimning maoshi</h3><p class="small">Kassada pul tugadi</p></div>
+      <div class="card" data-step="8" data-loss="-4000000" data-boom><span class="t">− 4 000 000</span><h3>Instagram reklama</h3><p class="small">Mijozlarni aynan u olib kelgan edi</p></div>
+    </div>
+    <div class="datab" data-step="9"><b>Savol sinfga:</b> Rekord sotuv boʻldi, lekin 6 mln zarar. Xato qayerda? Har jamoa bitta taxmin aytadi — doskaga yozamiz.</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Barcha raqamlar oʻylab topilgan, lekin bir-biriga mos. Birinchi bosishda tushum kassaga tushadi va kun 31-dekabrga oʻtadi. Keyin xarajatlar birin-ketin ayriladi. Maoshda kassa manfiyga oʻtadi va ekran silkinadi. Javob bermang. Keyingi toʻrtta «Yechim» shu sirni ochadi: Malika tannarxni notoʻgʻri hisoblagan, doimiy xarajatni unutgan, zararsizlik nuqtasini bilmagan va chegirmani oʻylamay bergan.</p></details>
+  </div>
+</section>
+
+<section class="slide white" id="s-tannarx">
+  <div class="in">
+    <span class="eyebrow">Yechim 1 · Tannarx · bosing</span>
+    <div class="split" style="grid-template-columns:1fr 1.1fr;align-items:start">
+      <div class="receipt">
+        <p class="rh">BITTA TORT · TANNARX</p>
+        <div class="rl" data-step="1" data-loss="12000"><span>Un, 1 kg</span><b>12 000</b></div>
+        <div class="rl" data-step="2" data-loss="9000"><span>Shakar, 600 g</span><b>9 000</b></div>
+        <div class="rl" data-step="3" data-loss="16000"><span>Tuxum, 10 ta</span><b>16 000</b></div>
+        <div class="rl" data-step="4" data-loss="30000"><span>Sariyogʻ, 300 g</span><b>30 000</b></div>
+        <div class="rl" data-step="5" data-loss="15000"><span>Qaymoq, 400 g</span><b>15 000</b></div>
+        <div class="rl" data-step="6" data-loss="8000"><span>Shokolad</span><b>8 000</b></div>
+        <div class="rl miss" data-step="7" data-loss="10000"><span>Quti va lenta</span><b>10 000</b></div>
+        <div class="rl miss" data-step="8" data-loss="20000"><span>Kuryer</span><b>20 000</b></div>
+        <div class="rt"><span>Jami</span><b><span class="lossn">0</span></b></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*2)">
+        <h2>Bitta tort aslida qanchaga tushadi?</h2>
+        <p class="lead"><strong>Tannarx</strong> — bitta mahsulotni tayyorlab, mijozga yetkazish uchun ketgan pul.</p>
+        <div class="datab" data-step="7"><b>Malikaning xatosi:</b> u faqat masalliqni hisoblagan: 200 000 − 90 000 = 110 000 «foyda». Quti va kuryer yodidan chiqqan.</div>
+        <div class="card hl" data-step="9"><div class="k">80 000</div><h3 style="color:#fff">Har tortdan haqiqatda qoladi</h3><p class="small" style="color:#cfe0ff">200 000 − 120 000. Hali bu foyda emas — ijara va maosh bor. Bu pulning nomi — <strong>marja</strong></p></div>
+      </div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Narxlar taxminiy. Har qatordan oldin soʻrang: «Yana nima kerak?» Qizil qatorlar — Malika unutgan xarajatlar. Muhim soʻz: marja (yoki hissa) — narx minus bitta mahsulotning tannarxi. Undan doimiy xarajatlar qoplanadi, qolgani foyda boʻladi.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-turlar">
+  <div class="in">
+    <span class="eyebrow">Yechim 2 · Ikki xil xarajat</span>
+    <h2>Bitta savol bilan ajratiladi: 0 ta tort sotsam ham toʻlaymanmi?</h2>
+    <div class="grid g2">
+      <div class="card" style="border-top:4px solid var(--cyan)"><span class="lbl">Yoʻq — demak</span><h3>Oʻzgaruvchan xarajat</h3><p class="small">Har sotuv bilan oʻsadi. 1 tort — 120 000, 100 tort — 12 000 000. Sotmasangiz, toʻlamaysiz</p><div class="mini-bars"><i style="height:20%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div>
+      <div class="card" style="border-top:4px solid #ff9f0a"><span class="lbl">Ha — demak</span><h3>Doimiy xarajat</h3><p class="small">Har oy bir xil. Ijara 8 mln, maosh 14 mln, reklama 4 mln. Bitta ham tort sotilmasa ham — 26 mln</p><div class="mini-bars f"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <p class="lead">Malika ikkinchisini unutdi. Doimiy xarajat — oyning har bir kunida jim turib pul yeydigan narsa.</p>
+  </div>
+</section>
+
+<section class="slide grey" id="s-saralash">
+  <div class="in">
+    <span class="eyebrow">Oʻyin · 4 daqiqa · sinf ovoz beradi, keyin bosing</span>
+    <h2>Oʻzgaruvchanmi yoki doimiy?</h2>
+    <div class="rvs" id="rv-xar"></div>
+    <div class="legend"><span><i style="background:var(--data)"></i>Oʻzgaruvchan</span><span><i style="background:#a35a00"></i>Doimiy</span></div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Qiyin kartalar: «Qandolatchiga har tort uchun bonus» — oʻzgaruvchan, chunki tort soniga bogʻliq. «Instagram reklama, oyiga 4 mln» — Malikada doimiy, chunki oylik byudjet qatʼiy. Bir xil xarajat turli biznesda turlicha boʻlishi mumkin: muhimi savol — sotuv 0 boʻlsa ham toʻlanadimi?</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-marja">
+  <div class="in">
+    <span class="eyebrow">Yechim 3 · Zararsizlik nuqtasi · bosing</span>
+    <h2>Malika nechta tort sotishi kerak edi?</h2>
+    <div class="stack s2" data-step="1">
+      <span style="flex-grow:120;background:#3a3a3c">Tannarx<b>120 000</b></span>
+      <span style="flex-grow:80;background:var(--cyan);color:#001b33">Marja<b>80 000</b></span>
+    </div>
+    <div class="formula" data-step="2"><span>26 000 000</span><i>÷</i><span>80 000</span><i>=</i><b>325 ta tort</b></div>
+    <div data-step="3" class="dotsw"><div class="dots" id="dots"></div><p class="small" id="dots-cap" style="margin-top:8px">Har kvadrat — bitta tort. Koʻk — dekabrda sotilgan 300 ta. Qizil — yetmagan 25 ta</p></div>
+    <div class="datab" data-step="4"><b>Zararsizlik nuqtasi</b> — doimiy xarajatlar toʻliq qoplanadigan sotuv soni. Undan pastda — zarar, yuqorida — foyda. Malika 325 ga yetmadi, ustiga chegirma ham berdi.</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Formula: doimiy xarajat ÷ (narx − bitta mahsulot tannarxi). Uchinchi bosishda kvadratlar toʻladi: 300 tasi koʻk, oxirgi 25 tasi qizil boʻsh qoladi. Soʻrang: «326-tortdan Malika qancha topadi?» Javob: 80 000 — endi bu toʻliq foyda.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-kalk">
+  <div class="in">
+    <span class="eyebrow">Yechim 4 · Interaktiv · oʻquvchilar boshqaradi</span>
+    <h2>Malikani qutqarish kalkulyatori</h2>
+    <div class="kalk">
+      <div class="kctl">
+        <label>Narx <output id="k-p-o"></output><input type="range" id="k-p" min="100000" max="500000" step="5000" value="200000"></label>
+        <label>Bitta tort tannarxi <output id="k-v-o"></output><input type="range" id="k-v" min="50000" max="250000" step="5000" value="120000"></label>
+        <label>Doimiy xarajat, oyiga <output id="k-f-o"></output><input type="range" id="k-f" min="5000000" max="50000000" step="1000000" value="26000000"></label>
+        <label>Sotuv, oyiga <output id="k-q-o"></output><input type="range" id="k-q" min="0" max="600" step="10" value="300"></label>
+        <div class="kpre" id="k-pre"></div>
+      </div>
+      <div class="kout">
+        <div class="kres"><div><span class="lbl">Oylik foyda</span><b id="k-profit"></b></div><div><span class="lbl">Zararsizlik</span><b id="k-be"></b></div><div><span class="lbl">Marja</span><b id="k-m"></b></div></div>
+        <svg id="k-svg" viewBox="0 0 640 270" role="img" aria-label="Tushum va xarajat grafigi"></svg>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>Tushum</span><span><i style="background:#ff9f0a"></i>Jami xarajat</span><span><i style="background:#30d158"></i>Foyda</span><span><i style="background:#ff453a"></i>Zarar</span></div>
+      </div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Avval «Dekabr» tugmasini bosing: −2 mln (chegirmasiz). Keyin jamoalardan navbat bilan soʻrang: «Qaysi slayderni qancha surasiz?» Tayyor tugmalar uchta yoʻlni koʻrsatadi: narxni oshirish, tannarxni kamaytirish, koʻproq sotish. Muhokama: qaysi biri haqiqatda osonroq? Narx oshsa, mijoz kamayishi mumkin — sotuv slayderini ham pasaytirib koʻring.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-chegirma">
+  <div class="in">
+    <span class="eyebrow">Chegirma tuzogʻi · slayderni suring</span>
+    <h2>Chegirma bersangiz, qancha koʻp sotishingiz kerak?</h2>
+    <div class="split" style="grid-template-columns:1fr 1.2fr;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*1.6)">
+        <label class="disc">Chegirma <output id="d-o">20%</output><input type="range" id="d" min="0" max="45" step="5" value="20"></label>
+        <p class="small">Narx 200 000, tannarx 120 000, marja 80 000. Oldingi foydani saqlab qolish uchun:</p>
+        <div class="dbig" id="d-big"></div>
+      </div>
+      <div class="cakes" id="d-cakes"></div>
+    </div>
+    <div class="datab"><b>Qoida:</b> chegirma narxdan emas, marjadan kesiladi. 20% chegirma marjaning yarmini yeydi.</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Avval taxmin soʻrang: «20% chegirmada necha foiz koʻp sotish kerak? 20%?» Koʻpchilik shunday deydi. Toʻgʻri javob: 2 barobar. 40% da marja 0 ga tushadi — har tort tekinga ishlanadi. Bu Malikaning Yangi yil aksiyasi. Formula: marja ÷ (marja − narx × chegirma).</p></details>
+  </div>
+</section>
+
+<section class="slide white" id="s-narx">
+  <div class="in">
+    <span class="eyebrow">Narx qanday qoʻyiladi · 3 usul</span>
+    <h2>Bitta suv. Uchta narx.</h2>
+    <div class="grid c3">
+      <div class="card"><span class="lbl">Doʻkonda</span><div class="k c">≈ 3 000</div><h3>Tannarx + ustama</h3><p class="small">Xarajatni hisoblab, ustiga foiz qoʻshasiz. Oddiy va xavfsiz, lekin pulni stolda qoldirasiz</p></div>
+      <div class="card"><span class="lbl">Supermarket javonida</span><div class="k c">≈ 4 000</div><h3>Raqobatchiga qarab</h3><p class="small">Yonidagi 5 ta brend qancha tursa, shunga yaqin. Arzonroq boʻlsangiz — marja kichrayadi</p></div>
+      <div class="card hl"><span class="lbl" style="color:#9fe3ff">Aeroportda yoki stadionda</span><div class="k">≈ 15 000</div><h3 style="color:#fff">Qiymatga qarab</h3><p class="small" style="color:#cfe0ff">Mijoz qancha toʻlashga tayyor? Chanqagan va boshqa tanlovi yoʻq odam koʻproq toʻlaydi</p></div>
+    </div>
+    <div class="datab"><b>Malika uchun:</b> toʻy torti — qiymat. Kelin-kuyov uchun bu kunning eng chiroyli torti. Uni 200 000 ga emas, 450 000 ga sotish mumkin edi.</div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Narxlar taxminiy, shaharga qarab farq qiladi. Soʻrang: «Siz qaysi mahsulotga qiymatiga qarab koʻproq toʻlagansiz?» (konsert chiptasi, brend krossovka, tugʻilgan kun torti). Asosiy fikr: narx — xarajat emas, mijozning qadrlashi.</p></details>
+  </div>
+</section>
+
+<section class="slide blue" id="s-mashq1">
+  <div class="in">
+    <span class="eyebrow" style="color:#9fe3ff">Chiqish · topshiriq · jamoada · 12 daqiqa</span>
+    <h2>Yarmarka mahsulotingiz uchun tannarx kartasi</h2>
+    <div class="split">
+      <div class="rows nar">
+        <div class="row"><b>1</b><p class="t">Maktab Yangi yil yarmarkasida nima sotasiz? Bitta mahsulot</p></div>
+        <div class="row"><b>2</b><p class="t">Bittasiga ketadigan har bir xarajat — oʻzgaruvchan</p></div>
+        <div class="row"><b>3</b><p class="t">Yarmarka uchun bir martalik xarajat: bezak, stol, banner — doimiy</p></div>
+        <div class="row"><b>4</b><p class="t">Narx va nechta sotishni rejalaysiz</p></div>
+        <div class="row on"><b>✓</b><p class="t">Telefon marja, zararsizlik nuqtasi va foydani oʻzi hisoblaydi</p></div>
+      </div>
+      <div class="qrbox" style="flex-direction:column;align-items:flex-start"><div class="qr" data-qr="karta"></div><p class="link small" data-href="karta" style="color:#fff"></p></div>
+    </div>
+    <button class="timer" data-sec="720" style="align-self:flex-start">▶ 12:00 jamoada</button>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Narxlarni bilmasa, internetdan yoki telefon orqali taxmin qilishsin — taxminni bilish ham koʻnikma. Har jamoa bitta telefondan yuboradi. Keyingi slaydda kartalar devorga chiqadi: zarar koʻrsatgan jamoaga sinf maslahat beradi.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-devor1">
+  <div class="in">
+    <span class="eyebrow">Jonli · jamoalar kartalari</span>
+    <h2>Kim foyda koʻradi?</h2>
+    <div class="wall" id="wall-karta"></div>
+    <p class="small" id="wall-karta-info">Kartalar shu yerda chiqadi</p>
+  </div>
+</section>
+
+<section class="slide grey" id="s-chiqish">
+  <div class="in">
+    <span class="eyebrow">Chiqish · jamoada · 7 daqiqa · keyin kalkulyatorda tekshiramiz</span>
+    <h2>Malikaning yanvari: endi siz qutqarasiz</h2>
+    <p class="lead">Har jamoa bitta yoʻlni oladi va aniq raqam bilan qaytadi. Keyin uni kalkulyatorga kiritamiz va hamma koʻradi.</p>
+    <div class="rows nar">
+      <div class="row"><b>1</b><p class="t"><strong>Narx.</strong> Qaysi tortlarning narxini qanchaga oshirasiz? Mijoz ketib qolmaydimi?</p></div>
+      <div class="row"><b>2</b><p class="t"><strong>Masalliq.</strong> 90 000 ni qanday 75 000 ga tushirasiz, sifat buzilmasin?</p></div>
+      <div class="row"><b>3</b><p class="t"><strong>Kuryer.</strong> 20 000 lik yetkazishni kim toʻlashi kerak?</p></div>
+      <div class="row"><b>4</b><p class="t"><strong>Aksiya.</strong> Chegirma oʻrniga mijozni nima bilan quvontirasiz?</p></div>
+      <div class="row on"><b>5</b><p class="t"><strong>Doimiy xarajat.</strong> 26 mln dan qaysi biri kamaytiriladi? Kimni yoki nimani yoʻqotasiz?</p></div>
+    </div>
+    <button class="timer" data-sec="420" style="align-self:flex-start">▶ 7:00 jamoada</button>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Har jamoa javobini aytganda, kalkulyator slaydiga qayting (← tugmasi) va raqamini kiriting. Kulminatsiyadagi doskaga yozilgan birinchi taxminlar bilan solishtiring. Baho bermang — sinf oʻzi solishtirsin.</p></details>
+  </div>
+</section>
+
+<section class="slide white" id="s-jadval">
+  <div class="in">
+    <span class="eyebrow">Asbob · ertadan boshlash mumkin</span>
+    <h2>Google Sheets'da 4 ta formula — va kalkulyator sizniki</h2>
+    <table class="sheet">
+      <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+      <tr><th>1</th><td>Narx</td><td class="n">200 000</td><td class="m">siz yozasiz</td></tr>
+      <tr><th>2</th><td>Bitta mahsulot tannarxi</td><td class="n">120 000</td><td class="m">siz yozasiz</td></tr>
+      <tr><th>3</th><td>Doimiy xarajat</td><td class="n">26 000 000</td><td class="m">siz yozasiz</td></tr>
+      <tr><th>4</th><td>Sotuv soni</td><td class="n">300</td><td class="m">siz yozasiz</td></tr>
+      <tr class="f"><th>5</th><td>Marja</td><td class="n">80 000</td><td><code>=B1-B2</code></td></tr>
+      <tr class="f"><th>6</th><td>Zararsizlik nuqtasi</td><td class="n">325</td><td><code>=ROUNDUP(B3/B5)</code></td></tr>
+      <tr class="f"><th>7</th><td>Oylik foyda</td><td class="n neg">−2 000 000</td><td><code>=B4*B5-B3</code></td></tr>
+      <tr class="f"><th>8</th><td>Marja, %</td><td class="n">40%</td><td><code>=B5/B1</code></td></tr>
+    </table>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>sheets.new manzilini ochib, 1 daqiqada sinfda koʻrsating. Uyga vazifadagi hisobni shu jadvalda qilishadi. Excel'da ham formulalar bir xil.</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-sorov2">
+  <div class="in">
+    <span class="eyebrow">Qayta soʻrovnoma · 1 daqiqa</span>
+    <h2>Endi-chi? Bitta tortdan Malikaga qancha qoladi?</h2>
+    <div class="split">
+      <div style="display:flex;flex-direction:column;gap:10px"><div class="legend"><span><i style="background:var(--cyan)"></i>Dars boshida</span><span><i style="background:#bf5af2"></i>Hozir</span></div><div class="bar-h bars2" id="b-sorov2"></div></div>
+      <div class="qrbox"><div class="qr" data-qr="sorov2"></div><div><p class="small" id="sorov2-info"></p><p class="link small" data-href="sorov2"></p></div></div>
+    </div>
+    <div class="datab" data-step><b>Javob:</b> dekabrda — zarar. −6 000 000 ÷ 300 = har tortdan oʻrtacha −20 000 soʻm. Chegirmasiz va 325 tadan koʻp sotilsa, har yangi tort 80 000 foyda keltiradi.</div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="in">
+    <span class="eyebrow">Takrorlash · 3 daqiqa</span>
+    <h2>Eslab qoldingizmi?</h2>
+    <div class="grid g2">
+      <details class="qa"><summary>Tannarx nima?</summary><p>Bitta mahsulotni tayyorlab, mijozga yetkazish uchun ketgan pul</p></details>
+      <details class="qa"><summary>Marja qanday hisoblanadi?</summary><p>Narx minus bitta mahsulot tannarxi</p></details>
+      <details class="qa"><summary>Xarajat doimiymi — qanday bilasiz?</summary><p>0 ta sotsam ham toʻlaymanmi? Ha bo‘lsa — doimiy</p></details>
+      <details class="qa"><summary>Zararsizlik nuqtasi formulasi?</summary><p>Doimiy xarajat ÷ marja</p></details>
+      <details class="qa"><summary>20% chegirma (marja 40%) — necha barobar koʻp sotish kerak?</summary><p>2 barobar</p></details>
+      <details class="qa"><summary>Narx qoʻyishning 3 usuli?</summary><p>Tannarx + ustama, raqobatchiga qarab, qiymatga qarab</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide blue" id="s-xulosa">
+  <div class="in">
+    <span class="eyebrow" style="color:#9fe3ff">Xulosa — sizdan · jamoada · 5 daqiqa</span>
+    <h2>Bugungi xulosani siz yozasiz</h2>
+    <div class="split">
+      <div class="rows">
+        <div class="row"><b>1</b><p class="t">Bugun pul haqida nimani bilib oldingiz, bir jumlada?</p></div>
+        <div class="row"><b>2</b><p class="t">Malikaga birinchi maslahatingiz — raqam bilan</p></div>
+        <div class="row on"><b>3</b><p class="t">Yarmarkada yoki uyda buni qayerda qoʻllaysiz?</p></div>
+      </div>
+      <div class="qrbox" style="flex-direction:column;align-items:flex-start"><div class="qr" data-qr="xulosa"></div><p class="link small" data-href="xulosa" style="color:#fff"></p></div>
+    </div>
+    <button class="timer" data-sec="300" style="align-self:flex-start">▶ 5:00 xulosa</button>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Ustoz xulosa aytmaydi. Jamoalar yozadi, keyingi slaydda devorga chiqadi. Turli maslahat bergan ikki jamoani topib, bahslashtiring: «Narxni oshirish yaxshimi yoki xarajatni kamaytirish?»</p></details>
+  </div>
+</section>
+
+<section class="slide dark" id="s-devor2">
+  <div class="in">
+    <span class="eyebrow">Jonli · sizning xulosalaringiz</span>
+    <h2>Sinf nima dedi?</h2>
+    <div class="wall" id="wall-xul"></div>
+    <p class="small" id="wall-xul-info">Xulosalar shu yerda chiqadi</p>
+  </div>
+</section>
+
+<section class="slide blue" id="s-uy">
+  <div class="in">
+    <span class="eyebrow" style="color:#9fe3ff">Uyga vazifa · keyingi shanbagacha</span>
+    <h2>Haqiqiy doʻkon tannarxi</h2>
+    <div class="split">
+      <div class="rows nar">
+        <div class="row"><b>1</b><p class="t">Tanish doʻkon, kafe yoki ustaxona egasi bilan 10 daqiqa gaplashing</p></div>
+        <div class="row"><b>2</b><p class="t">Soʻrang: eng koʻp sotiladigan mahsuloti va uning narxi</p></div>
+        <div class="row"><b>3</b><p class="t">Taxminan qanday xarajatlar bor? Qaysilari doimiy, qaysilari oʻzgaruvchan?</p></div>
+        <div class="row"><b>4</b><p class="t">Narxni qaysi usulda qoʻyadi: ustama, raqobatchi yoki qiymat?</p></div>
+        <div class="row on"><b>★</b><p class="t">Yarmarka mahsulotingiz hisobini Google Sheets'da yakunlang: zararsizlik nuqtasi va reja</p></div>
+      </div>
+      <div class="qrbox" style="flex-direction:column;align-items:flex-start"><div class="qr" data-qr="uy"></div><p class="link small" data-href="uy" style="color:#fff"></p></div>
+    </div>
+    <details class="izoh"><summary>Batafsil izoh</summary><p>Daromad va foydani aniq soʻramang — bu shaxsiy maʼlumot. «Taxminan» yetarli. Doʻkon nomi va egasining ismi yozilmaydi. Eng yaxshi uchta ish keyingi darsda koʻrsatiladi.</p></details>
+  </div>
+</section>
+
+<section class="slide dark bleed pulbleed">
+  <div class="in">
+    <span class="eyebrow">Yakun · biznesdagi mashhur ibora</span>
+    <p class="quote xl">Tushum — maqtanish uchun. Foyda — aql uchun. Kassadagi pul — hayot uchun.</p>
+    <div class="datab" data-step style="max-width:60ch"><b>Malika dekabrda qaysi biri bilan maqtandi?</b> Bir jumlada javob bering. Bu darsning oxirgi soʻzi — sizniki.</div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  DATA xalqaro maktabi · Biznes klub · 7–10-sinflar · har shanba<br>
+  <a href="index.html">Stiv Jobs</a> · <a href="startup.html">Startup</a> · <a href="ai.html">AI</a> · <a href="tadbirkor.html">Tadbirkor</a> · <a href="shaxsiyat.html">Shaxsiyat</a> · <a href="cjm.html">CJM</a> · <a href="tuzilma.html">Tuzilma</a> · <a href="pul.html">Pul</a><br>
+  <a href="#sorov1">Soʻrovnoma</a> · <a href="#karta">Tannarx kartasi</a> · <a href="#xulosa">Xulosa</a> · <a href="#uy">Uyga vazifa</a><br>
+  <span style="font-size:11px">Malika tort doʻkoni, kofe va suv narxlari — oʻylab topilgan taxminiy misollar. «Revenue is vanity, profit is sanity, cash is king» — biznesdagi muallifi nomaʼlum mashhur ibora. Suratlar Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:HK_TKL_%E8%AA%BF%E6%99%AF%E5%B6%BA_Tiu_Keng_Leng_%E9%83%BD%E6%9C%83%E9%A7%85_MetroTown_mall_food_shop_window_bakery_cakes_display_Dec_2018_SSG_04.jpg">bakery cakes display</a> — Zheongugbulld, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Samarkand_Bazaar_and_Its_Types_of_Vendors._Market_Square_between_Three_Madrasahs_(Registan)_WDL10867.png">Samarkand Bazaar (Registan), WDL10867</a> — Aleksandr Kun, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Chorsu_bozori_interyeri.jpg">Chorsu bozori interyeri.jpg</a> — AIDEPCUL, CC BY 4.0.</span>
+</footer>
+
+<div class="hud"><i id="prog"></i></div>
+<button class="btn ghost exit" id="exit-present">Esc · chiqish</button>
+
+<section class="view" id="v-sorov">
+  <div class="box">
+    <span class="eyebrow" style="color:var(--data)">DATA Biznes Klub · anonim soʻrovnoma</span>
+    <h2>Malika tortni 200 000 soʻmga sotadi. Bitta tortdan unga qancha qoladi?</h2>
+    <div class="pick" id="sorov-pick"></div>
+    <button class="btn" id="sorov-send">Yuborish</button>
+    <p class="msg" id="sorov-msg" role="status"></p>
+    <p class="small">Ism soʻralmaydi. Natija faqat umumiy koʻrinadi.</p>
+  </div>
+</section>
+
+<section class="view" id="v-karta">
+  <form class="box" id="k-form">
+    <span class="eyebrow" style="color:var(--data)">DATA Biznes Klub · topshiriq</span>
+    <h2>Tannarx kartasi</h2>
+    <label for="c-team">Jamoa nomi<input id="c-team" maxlength="40" required></label>
+    <label for="c-prod">Yarmarkada nima sotasiz?<input id="c-prod" maxlength="80" required placeholder="Masalan: uyda pishirilgan pechenye, 1 quti"></label>
+    <p class="small"><strong>Oʻzgaruvchan:</strong> bitta mahsulotga ketadigan har bir xarajat, soʻmda</p>
+    <div id="c-var" class="cl-rows"></div>
+    <button class="btn ghost addb" type="button" data-add="var">＋ Xarajat qoʻshish</button>
+    <p class="small"><strong>Doimiy:</strong> yarmarka uchun bir martalik xarajat (bezak, banner, stol), soʻmda</p>
+    <div id="c-fix" class="cl-rows"></div>
+    <button class="btn ghost addb" type="button" data-add="fix">＋ Xarajat qoʻshish</button>
+    <label for="c-price">Narxi, soʻm<input id="c-price" type="number" min="1" max="100000000" required inputmode="numeric"></label>
+    <label for="c-plan">Nechta sotmoqchisiz?<input id="c-plan" type="number" min="0" max="100000" required inputmode="numeric"></label>
+    <div class="cres" id="c-res"></div>
+    <button class="btn" type="submit">Devorga yuborish</button>
+    <p class="msg" id="c-msg" role="status"></p>
+  </form>
+</section>
+
+<section class="view" id="v-xulosa">
+  <form class="box" id="x-form">
+    <span class="eyebrow" style="color:var(--data)">DATA Biznes Klub · xulosa</span>
+    <h2>Bugungi xulosa</h2>
+    <label for="x-team">Jamoa nomi<input id="x-team" maxlength="40" required></label>
+    <label for="x-lesson">Pul haqida nimani bilib oldingiz? (1 jumla)<textarea id="x-lesson" maxlength="300" required></textarea></label>
+    <label for="x-malika">Malikaga birinchi maslahatingiz — raqam bilan<textarea id="x-malika" maxlength="300" required placeholder="Masalan: toʻy tortini 350 000 ga soting"></textarea></label>
+    <label for="x-apply">Buni qayerda qoʻllaysiz?<textarea id="x-apply" maxlength="300" required></textarea></label>
+    <button class="btn" type="submit">Yuborish</button>
+    <p class="msg" id="x-msg" role="status"></p>
+  </form>
+</section>
+
+<section class="view" id="v-uy">
+  <form class="box" id="u-form">
+    <span class="eyebrow" style="color:var(--data)">DATA Biznes Klub · uyga vazifa</span>
+    <h2>Haqiqiy doʻkon tannarxi</h2>
+    <label for="u-author">Ism va familiyangiz, sinf<input id="u-author" maxlength="80" required placeholder="Masalan: Aziza Karimova, 8-B"></label>
+    <label for="u-type">Biznes turi (nomi shart emas)<input id="u-type" maxlength="120" required placeholder="Masalan: mahalladagi non doʻkoni"></label>
+    <label for="u-prod">Eng koʻp sotiladigan mahsulot va narxi<input id="u-prod" maxlength="160" required></label>
+    <label for="u-var">Oʻzgaruvchan xarajatlar (taxminan)<textarea id="u-var" maxlength="500" required></textarea></label>
+    <label for="u-fix">Doimiy xarajatlar (taxminan)<textarea id="u-fix" maxlength="500" required></textarea></label>
+    <label for="u-method">Narxni qanday qoʻyadi?<select id="u-method" required><option value="">Tanlang</option><option>Tannarx + ustama</option><option>Raqobatchiga qarab</option><option>Qiymatga qarab</option><option>Bilmaydi</option></select></label>
+    <label for="u-learn">Suhbatdan eng qiziq narsa<textarea id="u-learn" maxlength="400" required></textarea></label>
+    <label for="u-fair">★ Yarmarka mahsulotingiz: narx, tannarx, zararsizlik nuqtasi (ixtiyoriy)<textarea id="u-fair" maxlength="500"></textarea></label>
+    <button class="btn" type="submit">Topshirish</button>
+    <p class="msg" id="u-msg" role="status"></p>
+  </form>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const SB_URL = 'https://onbvjawjvxbiyqnimvnh.supabase.co';
+const SB_KEY = 'sb_publishable_ch6uaEZEkI5r-fTOtlJxrw_XI0qJuUQ';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const dir = location.origin + location.pathname.replace(/[^/]*$/, '');
+const links = { sorov1: dir + 'pul.html#sorov1', sorov2: dir + 'pul.html#sorov2', karta: dir + 'pul.html#karta', xulosa: dir + 'pul.html#xulosa', uy: dir + 'pul.html#uy' };
+const OPTS = ['≈ 150 000 soʻm', '≈ 100 000 soʻm', '≈ 50 000 soʻm', 'Zarar koʻradi'];
+const XAR = [['Un va shakar', 'v'], ['Doʻkon ijarasi', 'd'], ['Kuryerga har yetkazish uchun', 'v'], ['Administrator maoshi', 'd'], ['Tort qutisi', 'v'], ['Instagram reklama, oyiga 4 mln', 'd'], ['Qandolatchiga har tort uchun bonus', 'v'], ['Pechning bank krediti, oyiga', 'd']];
+const RVX = { v: 'Oʻzgaruvchan', d: 'Doimiy' };
+
+async function api(path, opt = {}) {
+  const r = await fetch(SB_URL + '/rest/v1/' + path, { ...opt, headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal', ...(opt.headers || {}) } });
+  if (!r.ok) throw new Error(r.status + ' ' + await r.text());
+  return r.status === 200 ? r.json() : null;
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const izoh = open => $$('.izoh').forEach(d => d.open = open);
+izoh(true);
+
+/* ---------- konfetti: gʻalaba lahzasi ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.id = 'confetti'; document.body.append(c);
+  const x = c.getContext('2d'), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; x.scale(d, d);
+  const col = ['#0a2fb8', '#2ac3ff', '#ffffff', '#30d158', '#ffd60a'];
+  const ps = Array.from({ length: 160 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .55, vx: (Math.random() - .5) * 18, vy: -Math.random() * 18 - 6, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: col[Math.random() * col.length | 0] }));
+  const t0 = performance.now();
+  const f = t => {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    ps.forEach(p => { p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore() });
+    t - t0 < 2600 ? requestAnimationFrame(f) : c.remove();
+  };
+  requestAnimationFrame(f);
+}
+
+/* ---------- surat va QR ---------- */
+$$('.ph[data-src]').forEach(el => {
+  const f = el.dataset.src;
+  el.innerHTML = `<span>📷 ${esc(el.dataset.cap)}</span><img src="${f}" alt="${esc(el.dataset.cap)}" onerror="this.remove()">`;
+  const im = el.querySelector('img'), fit = () => { if (im.naturalWidth) el.style.aspectRatio = im.naturalWidth + '/' + im.naturalHeight };
+  im.complete ? fit() : im.addEventListener('load', fit);
+});
+$$('[data-qr]').forEach(el => { if (window.QRCode) new QRCode(el, { text: links[el.dataset.qr], width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M }) });
+$$('[data-href]').forEach(el => el.textContent = links[el.dataset.href].replace(/^https?:\/\//, ''));
+
+/* ---------- slaydlar ---------- */
+const slides = $$('.deck .slide');
+slides.forEach((s, i) => { const n = document.createElement('span'); n.className = 'num'; n.textContent = String(i + 1).padStart(2, '0') + ' / ' + slides.length; s.append(n) });
+let cur = 0;
+var SCENES = window.SCENES || {};
+function boom(s) { s.classList.remove('boom'); void s.offsetWidth; s.classList.add('boom') }
+function step() {
+  const s = slides[cur], sc = SCENES[s.id];
+  if (sc) { if (sc.k < sc.n) { sc.run(++sc.k); return true } return false }
+  const rest = $$('[data-step]:not(.on)', s); if (!rest.length) return false;
+  const lo = Math.min(...rest.map(x => +x.dataset.step || 0));
+  rest.filter(x => (+x.dataset.step || 0) === lo).forEach(el => {
+    el.classList.add('on');
+    if (el.dataset.time) { const c = $('.clock', s); if (c) c.textContent = el.dataset.time }
+    if (el.dataset.loss) { const l = $('.lossn', s); if (l) { const to = (+l.dataset.v || 0) + +el.dataset.loss; countTo(l, to); const c = l.closest('.cash'); if (c) { c.classList.toggle('neg', to < 0); c.classList.toggle('pos', to > 0) } } }
+    if (el.hasAttribute('data-boom')) boom(s);
+  });
+  return true;
+}
+const nf = n => n.toLocaleString('ru-RU').replace(/[\s,]/g, ' ');
+function countTo(el, to) {
+  const from = +el.dataset.v || 0, t0 = performance.now(); el.dataset.v = to;
+  const tick = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = nf(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick) };
+  requestAnimationFrame(tick);
+}
+function resetSteps(s) {
+  $$('[data-step]', s).forEach(x => x.classList.remove('on'));
+  s.classList.remove('boom');
+  $$('.clock[data-start]', s).forEach(c => c.textContent = c.dataset.start);
+  $$('.lossn', s).forEach(l => { l.textContent = '0'; l.dataset.v = 0 }); $$('.cash', s).forEach(c => c.classList.remove('neg', 'pos'));
+  const sc = SCENES[s.id]; if (sc) { sc.k = 0; sc.reset() }
+}
+function show(i) {
+  const prev = cur;
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  if (cur !== prev || !slides[cur].classList.contains('cur')) resetSteps(slides[cur]);
+  slides.forEach((s, j) => { s.classList.toggle('cur', j === cur); s.classList.toggle('active', j === cur) });
+  $$('video').forEach(v => { if (!slides[cur].contains(v)) v.pause() });
+  $('#prog').style.width = ((cur + 1) / slides.length * 100) + '%';
+  onSlide(slides[cur]);
+}
+function present(on) {
+  document.body.classList.toggle('present', on);
+  izoh(!on);
+  if (on) {
+    const y = window.scrollY + innerHeight / 3;
+    const k = slides.findIndex(s => s.offsetTop + s.offsetHeight > y);
+    show(k < 0 ? 0 : k);
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    slides.forEach(s => s.classList.remove('cur'));
+    document.fullscreenElement && document.exitFullscreen?.().catch(() => {});
+    slides[cur].scrollIntoView();
+  }
+}
+$('#go-present').onclick = () => present(true);
+$('#exit-present').onclick = () => present(false);
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('present')) present(false) });
+document.addEventListener('keydown', e => {
+  if (document.body.classList.contains('v') || e.target.closest('input,textarea,select')) return;
+  const p = document.body.classList.contains('present');
+  if (!p) { if (e.key === 'p' || e.key === 'P') present(true); return }
+  const vid = $('video', slides[cur]);
+  if (vid && (e.key === ' ' || e.key === 'k')) { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); return }
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); step() || show(cur + 1) }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1) }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'Escape') present(false);
+  else if (e.key === 'i' || e.key === 'I') { const d = $('.izoh', slides[cur]); if (d) d.open = !d.open }
+});
+document.addEventListener('click', e => {
+  if (!document.body.classList.contains('present') || e.target.closest('button,a,input,select,label,details,.qr,.pitch,.deal,video,.kalk,.disc,.rvs')) return;
+  if (e.clientX > innerWidth / 3) step() || show(cur + 1); else show(cur - 1);
+});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (document.body.classList.contains('present')) return;
+  e.target.classList.toggle('active', e.isIntersecting);
+  if (e.isIntersecting) onSlide(e.target);
+}), { threshold: .35 });
+slides.forEach(s => io.observe(s));
+
+/* ---------- saralash: oʻzgaruvchan yoki doimiy ---------- */
+$('#rv-xar').innerHTML = XAR.map(([t, k]) => `<button type="button" class="rv" data-k="${k}">${esc(t)}<em>${RVX[k]}</em></button>`).join('');
+$('#rv-xar').onclick = e => { const b = e.target.closest('.rv'); if (!b) return; b.classList.add('show', b.dataset.k); if ($$('#rv-xar .rv:not(.show)').length === 0) confetti() };
+
+/* ---------- 325 ta tort ---------- */
+$('#dots').innerHTML = Array.from({ length: 325 }, (_, i) => `<i class="${i < 300 ? 'fill' : 'gap'}" style="transition-delay:${(i * 4)}ms"></i>`).join('');
+
+/* ---------- kalkulyator ---------- */
+const K = { p: $('#k-p'), v: $('#k-v'), f: $('#k-f'), q: $('#k-q') };
+const mln = n => (Math.abs(n) >= 1e6 ? (n / 1e6).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' mln' : nf(n));
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + mln(Math.abs(n));
+function kalk() {
+  const p = +K.p.value, v = +K.v.value, f = +K.f.value, q = +K.q.value, m = p - v, be = m > 0 ? Math.ceil(f / m) : Infinity, pr = q * m - f;
+  $('#k-p-o').textContent = nf(p); $('#k-v-o').textContent = nf(v); $('#k-f-o').textContent = mln(f); $('#k-q-o').textContent = q + ' ta';
+  const P = $('#k-profit'); P.textContent = sg(pr) + ' soʻm'; P.className = pr >= 0 ? 'pos' : 'neg';
+  $('#k-be').textContent = isFinite(be) ? be + ' ta' : '— yoʻq'; $('#k-be').className = isFinite(be) && be <= q ? 'pos' : 'neg';
+  $('#k-m').textContent = nf(m); $('#k-m').className = m > 0 ? '' : 'neg';
+  const W = 640, H = 270, L = 58, B = 26, T = 10, R = 12, QM = 600, YM = Math.max(p * QM, f + v * QM) * 1.04;
+  const x = n => L + n / QM * (W - L - R), y = s => H - B - s / YM * (H - B - T);
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const s = YM / 4 * k; g += `<line x1="${L}" x2="${W - R}" y1="${y(s)}" y2="${y(s)}" stroke="#2c2c2e"/><text x="${L - 8}" y="${y(s) + 4}" text-anchor="end">${mln(Math.round(s / 1e6) * 1e6)}</text>` }
+  for (let n = 0; n <= QM; n += 100) g += `<text x="${x(n)}" y="${H - 6}" text-anchor="middle">${n}</text>`;
+  const rev = `M${x(0)},${y(0)}L${x(QM)},${y(p * QM)}`, cost = `M${x(0)},${y(f)}L${x(QM)},${y(f + v * QM)}`;
+  const zone = `M${x(0)},${y(0)}L${x(q)},${y(p * q)}L${x(q)},${y(f + v * q)}L${x(0)},${y(f)}Z`;
+  g += `<path d="${zone}" fill="${pr >= 0 ? 'rgba(48,209,88,.10)' : 'rgba(255,69,58,.12)'}"/>`;
+  g += `<path d="${cost}" stroke="#ff9f0a" stroke-width="3" fill="none"/><path d="${rev}" stroke="#29c5ff" stroke-width="3" fill="none"/>`;
+  g += `<line x1="${x(q)}" x2="${x(q)}" y1="${y(p * q)}" y2="${y(f + v * q)}" stroke="${pr >= 0 ? '#30d158' : '#ff453a'}" stroke-width="6" stroke-linecap="round"/>`;
+  g += `<line x1="${x(q)}" x2="${x(q)}" y1="${T}" y2="${H - B}" stroke="#636366" stroke-dasharray="4 4"/>`;
+  if (isFinite(be) && be <= QM) g += `<circle cx="${x(be)}" cy="${y(p * be)}" r="7" fill="#fff"/><text x="${x(be)}" y="${y(p * be) - 14}" text-anchor="middle" style="fill:#fff;font-size:14px">${be} ta</text>`;
+  $('#k-svg').innerHTML = g;
+}
+Object.values(K).forEach(i => i.addEventListener('input', () => { $$('#k-pre button').forEach(b => b.classList.remove('sel')); kalk() }));
+const PRE = [['Dekabr', [200000, 120000, 26000000, 300]], ['Narx 240 000', [240000, 120000, 26000000, 300]], ['Arzon masalliq −20 000', [200000, 100000, 26000000, 300]], ['Reklamasiz −4 mln', [200000, 120000, 22000000, 300]], ['400 ta sotish', [200000, 120000, 26000000, 400]], ['Toʻy torti 450 000, 120 ta', [450000, 160000, 26000000, 120]]];
+$('#k-pre').innerHTML = PRE.map(([t], i) => `<button type="button" data-i="${i}">${t}</button>`).join('');
+$('#k-pre').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#k-pre button').forEach(x => x.classList.toggle('sel', x === b));
+  const to = PRE[+b.dataset.i][1], ks = ['p', 'v', 'f', 'q'], from = ks.map(k => +K[k].value), t0 = performance.now();
+  const tick = t => { const a = Math.min(1, (t - t0) / 700), e2 = 1 - Math.pow(1 - a, 3); ks.forEach((k, i) => K[k].value = from[i] + (to[i] - from[i]) * e2); kalk(); if (a < 1) requestAnimationFrame(tick) };
+  requestAnimationFrame(tick);
+};
+kalk();
+
+/* ---------- chegirma ---------- */
+function disc() {
+  const d = +$('#d').value / 100, m = 80000, nm = m - 200000 * d, k = nm > 0 ? m / nm : Infinity;
+  $('#d-o').textContent = Math.round(d * 100) + '%';
+  const big = $('#d-big');
+  big.className = 'dbig' + (isFinite(k) ? '' : ' neg');
+  big.innerHTML = !isFinite(k) ? (nm === 0 ? 'Foyda — 0<small>Har tort tekinga ishlanadi. Qancha sotsangiz ham, foyda qolmaydi</small>' : 'Har tort — zarar<small>Qancha koʻp sotsangiz, shuncha koʻp yoʻqotasiz</small>') : (k === 1 ? '1×' : '×' + k.toLocaleString('ru-RU', { maximumFractionDigits: 1 })) + `<small>Avval 10 ta tort yetardi — endi ${Math.ceil(k * 10 - 1e-9)} ta. Har tortdan qoladi: ${nf(Math.max(0, nm))} soʻm</small>`;
+  const n = isFinite(k) ? Math.min(60, Math.ceil(k * 10 - 1e-9)) : 0;
+  $('#d-cakes').innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i < 10 ? 'old' : ''}" style="animation-delay:${i * 12}ms">🎂</span>`).join('') + (isFinite(k) ? '' : '<span>🔥</span>');
+}
+$('#d').addEventListener('input', disc); disc();
+
+/* ---------- jonli natijalar ---------- */
+async function pollCounts() {
+  const rows = await api('rpc/pul_poll_counts', { method: 'POST', body: '{}' });
+  const c = { 1: OPTS.map(() => 0), 2: OPTS.map(() => 0) };
+  rows.forEach(r => { if (c[r.phase] && r.pick >= 1 && r.pick <= OPTS.length) c[r.phase][r.pick - 1] = r.n });
+  return c;
+}
+const sum = a => a.reduce((x, y) => x + y, 0);
+async function pullPoll() {
+  try {
+    const c = (await pollCounts())[1], max = Math.max(1, ...c);
+    $('#b-sorov').innerHTML = OPTS.map((o, i) => `<div class="r"><span>${o}</span><i style="width:${c[i] / max * 100}%"></i><b>${c[i]}</b></div>`).join('');
+    $('#sorov-info').textContent = sum(c) + ' kishi javob berdi';
+  } catch { $('#sorov-info').textContent = 'Jonli natija uchun internet kerak.' }
+}
+async function pullPoll2() {
+  try {
+    const c = await pollCounts(), t1 = Math.max(1, sum(c[1])), t2 = Math.max(1, sum(c[2]));
+    const pct = (n, t) => Math.round(n / t * 100);
+    $('#b-sorov2').innerHTML = OPTS.map((o, i) => `<div class="r"><span>${o}</span><div class="two"><span><i class="a" style="width:${pct(c[1][i], t1)}%"></i>${pct(c[1][i], t1)}%</span><span><i class="b" style="width:${pct(c[2][i], t2)}%"></i>${pct(c[2][i], t2)}%</span></div></div>`).join('');
+    $('#sorov2-info').innerHTML = sum(c[2]) < 3 ? `Javoblar kutilmoqda: ${sum(c[2])} / 3` : `«Zarar koʻradi»: <b style="font-size:1.6em;color:#fff">${pct(c[1][3], t1)}% → ${pct(c[2][3], t2)}%</b><br>Boshida ${sum(c[1])} kishi, hozir ${sum(c[2])} kishi`;
+    $('#b-sorov2').style.visibility = sum(c[2]) < 3 ? 'hidden' : '';
+  } catch { $('#sorov2-info').textContent = 'Jonli natija uchun internet kerak.' }
+}
+const dedupe = rows => { const seen = new Set(); return rows.filter(r => { const k = r.team.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }) };
+const costSum = a => Array.isArray(a) ? a.reduce((s, x) => s + (Number.isFinite(+x?.s) ? Math.max(0, +x.s) : 0), 0) : 0;
+function calc(price, vc, fc, plan) {
+  const m = price - vc, be = m > 0 ? Math.ceil(fc / m) : Infinity;
+  return { m, be, pr: plan * m - fc };
+}
+async function pullKarta() {
+  try {
+    const list = dedupe(await api('pul_karta?select=id,team,product,price,var_costs,fixed_costs,plan&order=id.desc&limit=30'));
+    $('#wall-karta').innerHTML = list.map(r => {
+      const vc = costSum(r.var_costs), fc = costSum(r.fixed_costs), { m, be, pr } = calc(r.price, vc, fc, r.plan);
+      const fill = isFinite(be) && be > 0 ? Math.min(100, r.plan / be * 100) : (isFinite(be) ? 100 : 0);
+      return `<div class="card kcard"><span class="lbl">${esc(r.team)}</span><h3>${esc(r.product)}</h3>
+        <div class="kv"><div><span>Narx</span><b>${nf(r.price)}</b></div><div><span>Tannarx</span><b>${nf(vc)}</b></div>
+        <div><span>Marja</span><b class="${m > 0 ? '' : 'neg'}">${nf(m)}</b></div><div><span>Zararsizlik</span><b>${isFinite(be) ? be + ' ta' : 'yoʻq'}</b></div>
+        <div><span>Reja</span><b>${r.plan} ta</b></div><div><span>Foyda</span><b class="${pr >= 0 ? 'pos' : 'neg'}">${sg(pr)}</b></div></div>
+        <div class="pbar" title="Reja ÷ zararsizlik"><i style="width:${fill}%;background:${pr >= 0 ? '#30d158' : '#ff453a'}"></i></div></div>`;
+    }).join('');
+    $('#wall-karta-info').textContent = list.length ? list.length + ' ta jamoa · chiziq: reja zararsizlik nuqtasiga qanchalik yetadi' : 'Kartalar shu yerda chiqadi';
+  } catch { $('#wall-karta-info').textContent = 'Jonli natija uchun internet kerak.' }
+}
+async function pullXul() {
+  try {
+    const list = dedupe(await api('pul_xulosa?select=id,team,lesson,malika,apply&order=id.desc&limit=30'));
+    $('#wall-xul').innerHTML = list.map(r => `<div class="card"><span class="lbl">${esc(r.team)}</span><p class="small" style="color:#fff">${esc(r.lesson)}</p><p class="small"><strong>Malikaga:</strong> ${esc(r.malika)}</p><p class="small" style="color:var(--cyan)"><strong>Qoʻllaymiz:</strong> ${esc(r.apply)}</p></div>`).join('');
+    $('#wall-xul-info').textContent = list.length ? list.length + ' ta jamoa' : 'Xulosalar shu yerda chiqadi';
+  } catch { $('#wall-xul-info').textContent = 'Jonli natija uchun internet kerak.' }
+}
+const LIVE = { 's-sorov': pullPoll, 's-sorov2': pullPoll2, 's-devor1': pullKarta, 's-devor2': pullXul };
+let liveT = null, liveId = null;
+function onSlide(s) {
+  if (liveId && !$('#' + liveId).classList.contains('active')) { clearInterval(liveT); liveT = liveId = null }
+  if (LIVE[s.id] && !liveT) { liveId = s.id; LIVE[s.id](); liveT = setInterval(LIVE[s.id], 4000) }
+}
+
+/* ---------- taymer ---------- */
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+$$('.timer').forEach(b => {
+  const total = +b.dataset.sec, label = b.textContent.replace(/^▶\s*\S+/, '');
+  let left = total, t = null;
+  const paint = () => { b.textContent = (t ? '❚❚ ' : left === 0 ? '↺ ' : '▶ ') + fmt(left) + label };
+  b.onclick = e => {
+    e.stopPropagation();
+    if (left === 0) { left = total; b.classList.remove('done') }
+    if (t) { clearInterval(t); t = null; b.classList.remove('run') }
+    else {
+      b.classList.add('run');
+      t = setInterval(() => {
+        left--;
+        if (left <= 0) { left = 0; clearInterval(t); t = null; b.classList.remove('run'); b.classList.add('done') }
+        paint();
+      }, 1000);
+    }
+    paint();
+  };
+});
+
+/* ---------- formalar: qoralama localStorage da saqlanadi ---------- */
+function draft(form, key, extra) {
+  const fields = () => $$('input,textarea,select', form).filter(f => !f.closest('.cl-rows'));
+  const save = () => localStorage.setItem(key, JSON.stringify({ v: fields().map(f => f.value), x: extra?.get() }));
+  try {
+    const d = JSON.parse(localStorage.getItem(key) || 'null');
+    if (d) { fields().forEach((f, i) => f.value = d.v[i] ?? ''); if (d.x && extra) extra.set(d.x) }
+  } catch {}
+  form.addEventListener('input', save);
+  return { save, clear() { localStorage.removeItem(key); form.reset() } };
+}
+function bindSend(form, msgEl, check, send, okText, dr) {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = check?.(); if (err) { msgEl.innerHTML = `<span class="no">${err}</span>`; return }
+    msgEl.textContent = 'Yuborilmoqda...';
+    try { await send(); dr.clear(); dr.after?.(); msgEl.innerHTML = `<span class="ok">✓ ${okText}</span>` }
+    catch { msgEl.innerHTML = '<span class="no">Yuborilmadi. Yozganingiz saqlangan. Internetni tekshirib, qayta urinib koʻring.</span>' }
+  });
+}
+const val = id => $('#' + id).value.trim();
+
+/* ---------- telefon: soʻrovnoma (1 — dars boshida, 2 — oxirida) ---------- */
+let pick = 0, phase = 1;
+$('#sorov-pick').innerHTML = OPTS.map((o, i) => `<button type="button" data-v="${i + 1}">${o}</button>`).join('');
+$('#sorov-pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.v; $$('#sorov-pick button').forEach(x => x.classList.toggle('sel', x === b)) };
+$('#sorov-send').onclick = async () => {
+  const m = $('#sorov-msg'), key = 'pulVoted' + phase;
+  if (localStorage[key]) { m.innerHTML = '<span class="ok">Siz allaqachon javob bergansiz ✓</span>'; return }
+  if (!pick) { m.innerHTML = '<span class="no">Bitta javobni tanlang.</span>'; return }
+  m.textContent = 'Yuborilmoqda...';
+  try {
+    await api('pul_poll', { method: 'POST', body: JSON.stringify({ phase, pick }) });
+    localStorage[key] = 1; m.innerHTML = '<span class="ok">✓ Rahmat! Ekranga qarang.</span>';
+  } catch { m.innerHTML = '<span class="no">Yuborilmadi. Internetni tekshirib, qayta urinib koʻring.</span>' }
+};
+
+/* ---------- telefon: tannarx kartasi ---------- */
+let crows = { var: [{ n: '', s: '' }, { n: '', s: '' }, { n: '', s: '' }], fix: [{ n: '', s: '' }] };
+const PH = { var: ['Masalan: un va shakar', 'Quti', 'Lenta'], fix: ['Masalan: stol bezagi'] };
+function cPaint() {
+  ['var', 'fix'].forEach(k => {
+    $('#c-' + k).innerHTML = crows[k].map((r, i) => `<div class="cl" data-k="${k}" data-i="${i}"><input data-f="n" maxlength="40" placeholder="${PH[k][i] || 'Xarajat'}" value="${esc(r.n)}" aria-label="Xarajat nomi"><input data-f="s" type="number" min="0" max="100000000" inputmode="numeric" placeholder="soʻm" value="${esc(r.s)}" aria-label="Summa, soʻm"><button type="button" class="del" aria-label="Oʻchirish">✕</button></div>`).join('');
+  });
+  cCalc();
+}
+const clean = a => a.filter(r => String(r.n).trim() && +r.s >= 0 && r.s !== '').map(r => ({ n: String(r.n).trim().slice(0, 40), s: Math.min(100000000, Math.round(+r.s)) }));
+function cCalc() {
+  const price = +$('#c-price').value || 0, plan = +$('#c-plan').value || 0;
+  const vc = costSum(clean(crows.var)), fc = costSum(clean(crows.fix)), { m, be, pr } = calc(price, vc, fc, plan);
+  $('#c-res').innerHTML = !price ? '<div style="grid-column:1/-1"><span>Narxni yozing — hisob shu yerda chiqadi</span></div>' :
+    `<div><span>Tannarx (1 ta)</span><b>${nf(vc)}</b></div><div><span>Marja (1 ta)</span><b class="${m > 0 ? 'pos' : 'neg'}">${nf(m)}</b></div>
+     <div><span>Zararsizlik nuqtasi</span><b>${isFinite(be) ? be + ' ta' : 'yoʻq'}</b></div><div><span>Rejadagi foyda</span><b class="${pr >= 0 ? 'pos' : 'neg'}">${sg(pr)}</b></div>
+     ${m <= 0 ? '<div style="grid-column:1/-1"><span class="neg">Narx tannarxdan past: har sotuv zarar. Narxni oshiring yoki xarajatni kamaytiring.</span></div>' : isFinite(be) && be > plan ? `<div style="grid-column:1/-1"><span class="neg">Reja zararsizlik nuqtasidan ${be - plan} ta kam.</span></div>` : ''}`;
+}
+const cDraft = draft($('#k-form'), 'pulDraftK', { get: () => crows, set: x => { if (x && Array.isArray(x.var) && Array.isArray(x.fix)) crows = x } });
+cPaint();
+$('#k-form').addEventListener('input', e => {
+  const row = e.target.closest('.cl');
+  if (row) { crows[row.dataset.k][+row.dataset.i][e.target.dataset.f] = e.target.value; cDraft.save() }
+  cCalc();
+});
+$('#k-form').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add) { const k = add.dataset.add; if (crows[k].length < 12) { crows[k].push({ n: '', s: '' }); cPaint(); cDraft.save(); $$(`#c-${k} input[data-f="n"]`).at(-1).focus() } return }
+  if (e.target.classList.contains('del')) { const r = e.target.closest('.cl'); crows[r.dataset.k].splice(+r.dataset.i, 1); cPaint(); cDraft.save() }
+});
+cDraft.after = () => { crows = { var: [{ n: '', s: '' }], fix: [{ n: '', s: '' }] }; cPaint() };
+bindSend($('#k-form'), $('#c-msg'), () => !clean(crows.var).length ? 'Kamida bitta oʻzgaruvchan xarajat yozing.' : '',
+  () => api('pul_karta', { method: 'POST', body: JSON.stringify({ team: val('c-team'), product: val('c-prod'), price: Math.round(+val('c-price')), var_costs: clean(crows.var).map(r => ({ n: r.n, s: r.s })), fixed_costs: clean(crows.fix).map(r => ({ n: r.n, s: r.s })), plan: Math.round(+val('c-plan')) }) }), 'Kartangiz devorda!', cDraft);
+
+/* ---------- xulosa va uyga vazifa ---------- */
+const xDraft = draft($('#x-form'), 'pulDraftX');
+bindSend($('#x-form'), $('#x-msg'), null, () => api('pul_xulosa', { method: 'POST', body: JSON.stringify({ team: val('x-team'), lesson: val('x-lesson'), malika: val('x-malika'), apply: val('x-apply') }) }), 'Xulosa ekranda!', xDraft);
+const uDraft = draft($('#u-form'), 'pulDraftU');
+bindSend($('#u-form'), $('#u-msg'), null, () => api('pul_homework', { method: 'POST', body: JSON.stringify({ author: val('u-author'), answers: { type: val('u-type'), product: val('u-prod'), var: val('u-var'), fixed: val('u-fix'), method: val('u-method'), learn: val('u-learn'), fair: val('u-fair') || null } }) }), 'Vazifa qabul qilindi!', uDraft);
+
+/* ---------- marshrut: #sorov1, #sorov2, #karta, #xulosa, #uy ---------- */
+const VIEWS = ['sorov', 'karta', 'xulosa', 'uy'];
+function route() {
+  let h = location.hash.slice(1);
+  if (h === 'sorov1' || h === 'sorov2') { phase = +h.slice(-1); h = 'sorov' }
+  const v = VIEWS.includes(h);
+  document.body.classList.toggle('v', v);
+  VIEWS.forEach(k => document.body.classList.toggle('v-' + k, h === k));
+  if (v) scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+const qs = +new URLSearchParams(location.search).get('s');
+if (qs) { document.body.classList.add('present'); izoh(false); show(qs - 1) }
+</script>
+</body>
+</html>
